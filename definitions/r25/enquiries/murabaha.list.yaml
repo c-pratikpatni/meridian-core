@@ -1,0 +1,21 @@
+# Live Murabaha finances. Reached by ENQ MURABAHA.LIST (menu "Murabaha Finances") and L on the
+# finance. Schedule runs MURABAHA.SCHEDULE.
+name: MURABAHA.LIST
+title: Murabaha Finances
+application: ISLAMIC.FINANCE
+file: LIVE
+illustrative: true
+illustrativeBasis: Islamic finance (Murabaha) conventions
+columns:
+  - { field: "@ID", label: Finance }
+  - { field: CUSTOMER, label: Customer }
+  - { field: PRODUCT, label: Product }
+  - { field: CURRENCY, label: Currency }
+  - { field: SALE.PRICE, label: Sale Price }
+  - { field: INSTALMENT.AMOUNT, label: Instalment }
+  - { field: MATURITY.DATE, label: Maturity Date }
+  - { field: FIN.STATUS, label: Status }
+selection: [CUSTOMER, "@ID", PRODUCT, CURRENCY]
+drilldowns: [View, Schedule]
+scheduleEnquiry: MURABAHA.SCHEDULE
+open: ISLAMIC.FINANCE

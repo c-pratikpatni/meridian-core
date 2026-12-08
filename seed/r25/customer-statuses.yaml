@@ -1,0 +1,7 @@
+# Customer status codes (code table).
+application: CUSTOMER.STATUS
+records:
+  - { id: "1", DESCRIPTION: Corporate Active }
+  - { id: "2", DESCRIPTION: SME Active }
+  - { id: "3", DESCRIPTION: Under Review }
+  - { id: "4", DESCRIPTION: Dormant }

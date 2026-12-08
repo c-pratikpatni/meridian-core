@@ -1,0 +1,188 @@
+module: CUS
+title: Corporate Customer (CIF)
+order: 20
+intro: >-
+  The corporate customer record is the bank's single customer information file (CIF) for
+  wholesale clients. It holds the customer's identity, legal documents, classification and Sharia
+  screening outcome, and it is shared by every company of the bank, so a customer onboarded in
+  HEAD OFFICE can hold accounts and Islamic deposits in ISLAMIC HEAD OFFICE. Data quality controls
+  in this chapter protect KYC completeness, prevent duplicate customer creation and ensure that
+  customers in prohibited industries are excluded from Islamic products.
+requirements:
+  - id: REQ-CUS-001
+    title: Customer number allocation
+    statement: >-
+      The system shall allocate each new corporate customer the next free number in a single
+      sequence, starting from 100300 for this release, without the user typing a number.
+    type: Functional
+    priority: High
+    source: BRD-CIF-03 §2.1
+    acceptance:
+      - The first corporate customer created in the release receives customer number 100300 and the next one 100301.
+      - The screen title shows the allocated number and the active company, for example Corporate Customer 100300 (HEAD OFFICE).
+  - id: REQ-CUS-002
+    title: Mandatory customer information
+    statement: >-
+      The system shall not accept a corporate customer unless the mnemonic, short name, name,
+      street, sector, account officer, industry, target, nationality, customer status, residence,
+      legal ID, legal document name, legal document expiry date, date of incorporation and
+      language are all present, and shall name each missing item in an INPUT MISSING message.
+    type: Validation
+    priority: High
+    source: BRD-CIF-03 §3.1
+    acceptance:
+      - Committing an empty customer screen lists 16 errors, including MNEMONIC INPUT MISSING, GB SHORT NAME INPUT MISSING, SECTOR INPUT MISSING and LANGUAGE INPUT MISSING.
+      - Nothing is saved; the customer number does not appear in CUSTOMER,CORP E.
+      - A code entered in a classification field that is not on file, for example Industry 9999, is rejected with 9999 MISSING.
+  - id: REQ-CUS-003
+    title: Mnemonic format
+    statement: >-
+      The customer mnemonic shall be between 3 and 10 characters long and shall begin with a
+      letter.
+    type: Validation
+    priority: Medium
+    source: FSD-CIF-03 §4.2
+    acceptance:
+      - Mnemonic AB is rejected with MNEMONIC TOO FEW CHARACTERS.
+      - Mnemonic DANATTRADING (12 characters) is rejected with MNEMONIC TOO MANY CHARACTERS.
+      - Mnemonic 1DANAT is rejected with MNEMONIC FIRST CHARACTER MUST BE ALPHA.
+      - Mnemonic DANATCO is accepted.
+  - id: REQ-CUS-004
+    title: Mnemonic uniqueness
+    statement: >-
+      The system shall reject a customer whose mnemonic is already used by another customer, live
+      or awaiting authorisation, comparing mnemonics without regard to upper or lower case.
+    type: Validation
+    priority: High
+    source: BRD-CIF-03 §3.3
+    acceptance:
+      - With customer 100100 holding mnemonic GULFPETRO, a new customer with mnemonic GULFPETRO is rejected with MNEMONIC ALREADY EXISTS and is not saved.
+      - A new customer with mnemonic gulfpetro is rejected with the same message.
+      - A mnemonic held only by a customer awaiting authorisation is also treated as in use.
+  - id: REQ-CUS-005
+    title: Related customer pairs
+    statement: >-
+      Where a relationship to another customer is recorded, the relation code and the related
+      customer shall both be entered; one without the other shall be rejected.
+    type: Validation
+    priority: Medium
+    source: FSD-CIF-03 §4.5
+    acceptance:
+      - Relation Code entered without Rel Customer is rejected with an INPUT MISSING message against Rel Customer.
+      - Rel Customer 100100 entered without a Relation Code is rejected with an INPUT MISSING message against Relation Code.
+      - A customer with both fields blank is accepted.
+  - id: REQ-CUS-006
+    title: No relationship to itself
+    statement: >-
+      The system shall not allow a customer to be recorded as related to itself.
+    type: Validation
+    priority: Low
+    source: FSD-CIF-03 §4.5
+    acceptance:
+      - Amending customer 100100 with Rel Customer 100100 is rejected with CANNOT RELATE TO ITSELF.
+      - Amending customer 100100 with Rel Customer 100101 is accepted.
+  - id: REQ-CUS-007
+    title: Legal document validity period
+    statement: >-
+      The expiry date of each legal document shall be later than its issue date.
+    type: Validation
+    priority: Medium
+    source: BRD-CIF-03 §3.4
+    acceptance:
+      - Legal Iss Date 01 MAR 2024 with Legal Exp Date 01 JAN 2024 is rejected with LEGAL EXP DATE MUST BE GREATER THAN ISSUE DATE.
+      - Legal Iss Date 01 MAR 2024 with Legal Exp Date 28 FEB 2028 is accepted.
+  - id: REQ-CUS-008
+    title: Expired legal document warning
+    statement: >-
+      Where a legal document has already expired at the business date, the system shall warn the
+      user with the override LEGAL DOCUMENT EXPIRED, which the user may accept to proceed.
+    type: Validation
+    priority: Medium
+    source: BRD-CIF-03 §3.4
+    acceptance:
+      - On business date 03 DEC 2026, Legal Exp Date 30 NOV 2026 raises the override LEGAL DOCUMENT EXPIRED.
+      - Accepting the override commits the customer for authorisation with the override recorded.
+      - Legal Exp Date 03 DEC 2026 raises no override.
+  - id: REQ-CUS-009
+    title: Date of incorporation not in the future
+    statement: >-
+      The date of birth or incorporation shall not be later than the business date.
+    type: Validation
+    priority: Medium
+    source: FSD-CIF-03 §4.3
+    acceptance:
+      - On business date 03 DEC 2026, Birth Incorp Date 04 DEC 2026 is rejected with DATE CANNOT BE IN THE FUTURE.
+      - Birth Incorp Date 03 DEC 2026 and 15 JUN 2009 are accepted.
+  - id: REQ-CUS-010
+    title: Possible duplicate customer warning
+    statement: >-
+      Before a new or amended customer is committed, the system shall warn the user with the
+      override POSSIBLE DUPLICATE CUSTOMER followed by the existing customer number for every live
+      customer that holds the same legal ID or the same short name, ignoring case.
+    type: Validation
+    priority: High
+    source: BRD-CIF-03 §3.5
+    acceptance:
+      - A new customer with short name gulf petrochem trading raises POSSIBLE DUPLICATE CUSTOMER 100100.
+      - A new customer holding the legal ID of an existing live customer raises the override with that customer's number.
+      - Accepting the override commits the customer for authorisation; a customer with a new legal ID and short name raises no override.
+  - id: REQ-CUS-011
+    title: Classification defaults from the sector
+    statement: >-
+      When the sector is entered, the system shall fill the industry, target, nationality,
+      residence and customer status from the sector's default values wherever those fields are
+      still blank, and shall leave any value already entered unchanged.
+    type: Functional
+    priority: High
+    source: BRD-CIF-03 §2.3
+    acceptance:
+      - Entering Sector 1001 (Corporate) fills Industry 1301, Target 1, Nationality BH, Residence BH and Customer Status 1.
+      - Entering Sector 1004 (SME) fills Target 2 and Customer Status 2.
+      - With Industry 1201 already entered, entering Sector 1001 keeps Industry 1201.
+  - id: REQ-CUS-012
+    title: Sharia screening by industry
+    statement: >-
+      The system shall mark a customer as not Sharia compliant whenever its industry is flagged as
+      prohibited, regardless of the value entered by the user, and shall show NOT SHARIA COMPLIANT
+      next to the field. For other industries Sharia Compliant shall default to Y.
+    type: Functional
+    priority: High
+    source: BRD-SHR-02 §2.2
+    acceptance:
+      - Entering Industry 1502 (Tobacco) sets Sharia Compliant to N and shows NOT SHARIA COMPLIANT.
+      - Industry 1301 (Commodity Trading) leaves Sharia Compliant at Y.
+      - A user who sets Sharia Compliant to Y on a customer in Industry 1501 (Alcoholic Beverages) has it stored as N on commit.
+  - id: REQ-CUS-013
+    title: Distinct customer short codes
+    statement: >-
+      No two customer records shall share the same mnemonic; a mnemonic that differs from an
+      existing one only in its use of capital and small letters shall be treated as already in
+      use.
+    type: Validation
+    priority: Medium
+    source: FSD-CIF-03 §4.2
+    acceptance:
+      - With mnemonic GULFPETRO on file, a new customer with mnemonic Gulfpetro is refused with MNEMONIC ALREADY EXISTS.
+      - A new customer with mnemonic DANATCO, not used by any customer, is accepted.
+  - id: REQ-CUS-014
+    title: Customers shared across companies
+    statement: >-
+      A corporate customer shall be created once and shall be available to every company of the
+      bank, conventional and Islamic.
+    type: Functional
+    priority: High
+    source: BRD-CIF-03 §1.4
+    acceptance:
+      - Customer 100102, created in HEAD OFFICE, can be selected on a Wakala deal in ISLAMIC HEAD OFFICE.
+      - Customer Position is available from both the Conventional and the Islamic menu.
+  - id: REQ-CUS-015
+    title: Customer closure with live relationships
+    statement: >-
+      The system shall prevent closing a customer that has live accounts or deposits.
+    type: Validation
+    priority: High
+    source: BRD-CIF-03 §5.2
+    acceptance:
+      - An attempt to close customer 100100, which holds live BHD and USD current accounts, is refused.
+      - An attempt to close customer 100102, which holds live Wakala deposits, is refused.
+      - A customer with no live accounts or deposits can be closed, subject to authorisation.

@@ -1,0 +1,10 @@
+# Currencies: DECIMALS for amounts, DAY.BASIS for profit/interest day counts.
+application: CURRENCY
+records:
+  - { id: BHD, DESCRIPTION: Bahraini Dinar, DECIMALS: 3, DAY.BASIS: 365 }
+  - { id: KWD, DESCRIPTION: Kuwaiti Dinar, DECIMALS: 3, DAY.BASIS: 365 }
+  - { id: USD, DESCRIPTION: US Dollar, DECIMALS: 2, DAY.BASIS: 360 }
+  - { id: EUR, DESCRIPTION: Euro, DECIMALS: 2, DAY.BASIS: 360 }
+  - { id: AED, DESCRIPTION: UAE Dirham, DECIMALS: 2, DAY.BASIS: 365 }
+  - { id: SAR, DESCRIPTION: Saudi Riyal, DECIMALS: 2, DAY.BASIS: 365 }
+  - { id: GBP, DESCRIPTION: Pound Sterling, DECIMALS: 2, DAY.BASIS: 365 }

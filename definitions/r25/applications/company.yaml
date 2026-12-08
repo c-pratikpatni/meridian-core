@@ -1,0 +1,14 @@
+application: COMPANY
+title: Company
+id: { manual: true }
+enrichmentField: NAME
+reqs: [REQ-GEN-010]
+description: Banking entities (companies) a user can sign on to. ISLAMIC Y marks a Sharia-compliant entity.
+tabs:
+  - name: Main
+    fields:
+      - { name: NAME, label: Company Name, type: text, mandatory: true, maxLength: 35 }
+      - { name: MNEMONIC, label: Mnemonic, type: text, mandatory: true, maxLength: 3 }
+      - { name: LEGAL.NAME, label: Legal Name, type: text, maxLength: 50 }
+      - { name: ISLAMIC, label: Islamic, type: select, options: [Y, N], mandatory: true }
+      - { name: LOCAL.CURRENCY, label: Local Currency, type: text, maxLength: 3 }

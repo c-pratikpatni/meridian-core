@@ -1,0 +1,14 @@
+# R27 change to the Wakala deposit: a principal above 5,000,000 in the deal currency needs
+# treasury approval, given by a senior authoriser.
+patch: MM.MONEY.MARKET,WAKALA
+set:
+  description: >-
+    Customer Wakala (agency) deposits, entered in the Islamic company only. The product gives the
+    category, minimum amount, maximum tenor, currencies and permitted profit-rate band. Maturity
+    accepts a tenor (3M, 90D) from the start date. The settlement accounts default to the customer's
+    live account in the deal currency. Every deal carries the override EXPECTED PROFIT RATE IS NOT
+    GUARANTEED; a rate outside the product band, or a principal above 5,000,000, needs a senior
+    authoriser.
+addRules:
+  PRINCIPAL:
+    - { check: wakala.treasuryApproval, value: "5000000", override: "DEPOSIT EXCEEDS 5,000,000 — TREASURY APPROVAL", senior: true, req: REQ-WAK-018 }

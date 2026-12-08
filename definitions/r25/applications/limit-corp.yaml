@@ -1,0 +1,67 @@
+application: LIMIT
+version: CORP
+title: Corporate Limit
+conventional: true
+illustrative: true
+noReverse: true
+id: { manual: true }
+hooks: limit
+reqs: [REQ-LIM-001, REQ-LIM-007, REQ-LIM-008]
+description: >-
+  Corporate credit limits, entered in a conventional company. The id is typed T24 style as
+  <customer>.<limit reference>.<serial>, e.g. 100100.0010000.01; only limit reference 0010000
+  (Term Lending) exists. Total Committed is the commitment of the LIVE loan arrangements on the
+  limit and Available Amount the internal amount less that. A limit can be amended but not
+  reversed, never below its committed amount, and its currency cannot change while loans are
+  committed on it.
+tabs:
+  - name: Limit
+    fields:
+      - { name: LIABILITY.NUMBER, label: Customer, type: display, lookup: CUSTOMER }
+      - name: LIMIT.CURRENCY
+        label: Limit Currency
+        type: lookup
+        lookup: CURRENCY
+        mandatory: true
+        hot: true
+        rules: [{ check: limit.currencyFixed, error: CURRENCY CANNOT CHANGE ON A UTILISED LIMIT, req: REQ-LIM-006 }]
+      - name: APPROVAL.DATE
+        label: Approval Date
+        type: date
+        mandatory: true
+        rules: [{ check: notFuture, error: APPROVAL DATE CANNOT BE IN THE FUTURE, req: REQ-LIM-002 }]
+      - name: OFFERED.UNTIL
+        label: Offered Until
+        type: date
+        rules: [{ check: limit.notAfter, than: EXPIRY.DATE, error: OFFERED UNTIL CANNOT BE AFTER EXPIRY DATE, req: REQ-LIM-003 }]
+      - name: EXPIRY.DATE
+        label: Expiry Date
+        type: date
+        mandatory: true
+        rules: [{ check: after, than: APPROVAL.DATE, error: EXPIRY DATE MUST BE AFTER APPROVAL DATE, req: REQ-LIM-003 }]
+      - name: INTERNAL.AMOUNT
+        label: Internal Amount
+        type: amount
+        decimalsFrom: LIMIT.CURRENCY
+        mandatory: true
+        hot: true
+        rules:
+          - { check: limit.positive, req: REQ-LIM-004 }
+          - { check: limit.coversCommitted, error: INTERNAL AMOUNT BELOW COMMITTED AMOUNT, req: REQ-LIM-005 }
+      - name: ADVISED.AMOUNT
+        label: Advised Amount
+        type: amount
+        decimalsFrom: LIMIT.CURRENCY
+        mandatory: true
+        rules: [{ check: limit.notAbove, than: INTERNAL.AMOUNT, error: ADVISED AMOUNT CANNOT EXCEED INTERNAL AMOUNT, req: REQ-LIM-004 }]
+      - name: FIXED.VARIABLE
+        label: Fixed/Variable
+        type: radio
+        options: [F, V]
+        optionLabels: { F: Fixed, V: Variable }
+        default: F
+      - { name: NOTES, label: Notes, type: text, multi: true, labelIndex: true, maxLength: 35 }
+      - { name: TOTAL.COMMITTED, label: Total Committed, type: display }
+      - { name: AVAIL.AMT, label: Available Amount, type: display }
+rules:
+  - { check: limit.limitId, error: INVALID LIMIT ID, req: REQ-LIM-001 }

@@ -1,0 +1,161 @@
+module: GEN
+title: General Controls — Access, Authorisation and Audit
+order: 10
+intro: >-
+  This chapter covers the controls that apply to every screen of Meridian Core: how users sign
+  on and move between the bank's legal entities, how the menu separates conventional and Islamic
+  business, the four-eyes (maker-checker) principle, record locking, the audit trail kept on every
+  record, and the maintenance of static data and system administration records. These controls
+  support the bank's operational risk framework and the regulator's expectation that no single
+  user can both originate and approve a transaction.
+requirements:
+  - id: REQ-GEN-001
+    title: User sign-on and failed sign-on handling
+    statement: >-
+      The system shall admit a user only when the sign-on name and password match an active user
+      record. On any failed sign-on the system shall display the single message SECURITY VIOLATION
+      and shall not indicate whether the sign-on name or the password was wrong.
+    type: Security
+    priority: High
+    source: BRD-SEC-01 §2.1
+    acceptance:
+      - Sign-on as INPUTTER1 with an incorrect password displays SECURITY VIOLATION; the user remains on the sign-on page and no menu or banner is opened.
+      - Sign-on with an unknown user name such as NOBODY displays the same SECURITY VIOLATION message, worded identically.
+      - A successful sign-on opens the menu and banner in the user's default company (HEAD OFFICE, BH0010001, for INPUTTER1).
+  - id: REQ-GEN-002
+    title: Switching between companies
+    statement: >-
+      The system shall allow a signed-on user to change the active company to any company in the
+      user's permitted company list without signing on again, and shall show the active company in
+      the banner at all times.
+    type: Functional
+    priority: High
+    source: BRD-SEC-01 §2.4
+    acceptance:
+      - INPUTTER1 selects BH0010002 from the Tools menu in the banner; the window reloads and the banner shows GMI — ISLAMIC HEAD OFFICE.
+      - Only the companies held in the user's Companies list (BH0010001, BH0010002 and GB0010001 for INPUTTER1) are offered.
+      - A request to switch to a company outside the user's list leaves the active company unchanged.
+  - id: REQ-GEN-003
+    title: Conventional and Islamic menus
+    statement: >-
+      The system shall present conventional and Islamic business functions in separate menu columns,
+      and shall refuse input or authorisation of an Islamic-only transaction in a conventional
+      company and of a conventional-only transaction in an Islamic company. Viewing an existing
+      record shall remain possible in either company.
+    type: Functional
+    priority: High
+    source: FSD-GEN-02 §3.1
+    acceptance:
+      - The menu shows two columns headed Conventional and Islamic; Wakala Deposit appears only under Islamic ▸ Treasury.
+      - Entering MM.MONEY.MARKET,WAKALA I while signed on to HEAD OFFICE is refused with APPLICATION NOT ALLOWED IN CONVENTIONAL COMPANY.
+      - The same command entered in ISLAMIC HEAD OFFICE opens a new Wakala deal.
+  - id: REQ-GEN-004
+    title: Maker-checker authorisation
+    statement: >-
+      The system shall hold every new, amended or reversed record in the unauthorised file until it
+      is authorised by a second user. A user shall never be able to authorise a record that the
+      same user last input.
+    type: Security
+    priority: High
+    source: BRD-SEC-01 §3.2
+    acceptance:
+      - A customer committed by INPUTTER1 is listed by CUSTOMER,CORP E with status INAU and is not yet available to other transactions.
+      - INPUTTER1 entering CUSTOMER,CORP A for that customer is refused with EB-FUNT.NOT.ALLOWED.APP.
+      - An attempt to authorise a record by the user recorded as its last inputter is refused with EB.RTN.SAME.NAME.AUTHORISER/INPUTTER.
+      - AUTHOR1 authorises the customer; the message line shows Txn Complete with function A and the customer becomes LIVE.
+  - id: REQ-GEN-005
+    title: Senior authorisation of senior overrides
+    statement: >-
+      Where a record has been committed with an override that is designated as requiring senior
+      approval, the system shall permit only a user holding the Senior Authoriser role to authorise
+      it.
+    type: Security
+    priority: High
+    source: BRD-SEC-01 §3.4
+    acceptance:
+      - AUTHOR1 attempting to authorise a Wakala deal carrying the override PROFIT RATE OUTSIDE PERMITTED RANGE is refused with OVERRIDE REQUIRES SENIOR AUTHORISER, and the deal remains unauthorised.
+      - SUPER1 authorises the same deal and it becomes LIVE.
+      - A record without a senior override can be authorised by AUTHOR1.
+  - id: REQ-GEN-006
+    title: Record locking
+    statement: >-
+      The system shall lock a record to the user who opens it for input, authorisation, deletion or
+      reversal, and shall refuse other users with the message RECORD LOCKED BY followed by the
+      holding user. The lock shall be released when the holder completes the action, leaves the
+      record or signs off, and shall lapse after 30 minutes of inactivity.
+    type: Functional
+    priority: Medium
+    source: FSD-GEN-02 §4.3
+    acceptance:
+      - While AUTHOR1 has Wakala deal MM/26337/00001 open for authorisation, SUPER1 opening the same deal receives RECORD LOCKED BY AUTHOR1.
+      - After AUTHOR1 signs off, SUPER1 can open and authorise the deal.
+      - Viewing the deal in See mode is not blocked by the lock.
+  - id: REQ-GEN-007
+    title: Audit trail on every record
+    statement: >-
+      The system shall stamp every committed record with its inputter, the date and time of input,
+      the company code and a current version number, shall stamp the authoriser on authorisation,
+      and shall keep each superseded authorised version in history.
+    type: Functional
+    priority: High
+    source: BRD-SEC-01 §5.1
+    acceptance:
+      - A new customer committed by INPUTTER1 in HEAD OFFICE shows INPUTTER 1_INPUTTER1_BROWSERTC, CO.CODE BH0010001 and CURR.NO 1.
+      - After AUTHOR1 authorises it, AUTHORISER shows 1_AUTHOR1_BROWSERTC.
+      - Amending the live customer as INPUTTER1 and authorising it as AUTHOR1 raises CURR.NO to 2, INPUTTER shows 2_INPUTTER1_BROWSERTC and AUTHORISER shows 2_AUTHOR1_BROWSERTC.
+  - id: REQ-GEN-008
+    title: Functions permitted by role
+    statement: >-
+      The system shall determine the functions a user may perform from the user's role type.
+      Inputters may input, hold, verify, see, delete records awaiting authorisation and run lists and
+      enquiries; Authorisers and Senior Authorisers may authorise, reverse, see, delete and run
+      lists and enquiries; Treasury Dealers hold both rights (input, hold, verify, authorise, see,
+      delete and run lists and enquiries) but, like everyone, never authorise a record they last
+      input. Any other function shall be refused with EB-FUNT.NOT.ALLOWED.APP.
+    type: Security
+    priority: High
+    source: BRD-SEC-01 §3.1
+    acceptance:
+      - INPUTTER1 (role type INPUTTER) using function A on any application is refused with EB-FUNT.NOT.ALLOWED.APP.
+      - AUTHOR1 (role type AUTHORISER) using function I on any application is refused with EB-FUNT.NOT.ALLOWED.APP.
+      - AUTHOR1 can reverse a live record, which is then held with status RNAU for authorisation.
+      - DEALER1 (role type DEALER) can input a record and authorise a record input by another user; authorising a customer DEALER1 input is refused with EB.RTN.SAME.NAME.AUTHORISER/INPUTTER.
+  - id: REQ-GEN-009
+    title: Static data maintained under maker-checker
+    statement: >-
+      The system shall maintain the Sector code table under the same input and authorisation cycle
+      as business records, and a new or amended sector shall take effect only once authorised.
+    type: Functional
+    priority: Medium
+    source: FSD-GEN-02 §6.2
+    acceptance:
+      - A new sector 1005 input by INPUTTER1 is listed under Authorise/Delete Sector with status INAU.
+      - Until it is authorised, a customer committed with Sector 1005 is rejected with 1005 MISSING.
+      - After AUTHOR1 authorises it, sector 1005 appears in the Sector List and can be used on a customer.
+  - id: REQ-GEN-010
+    title: Administration records opened for viewing
+    statement: >-
+      The Company, User and User Role administration screens shall open from the Administration
+      menu in See mode, so that reviewing system administration records cannot by accident amend
+      them. User passwords shall never be displayed.
+    type: Security
+    priority: Medium
+    source: BRD-SEC-01 §6.1
+    acceptance:
+      - Administration ▸ Company opens the Company screen in See mode; viewing BH0010002 shows ISLAMIC HEAD OFFICE with Islamic Y.
+      - Administration ▸ User opens the User screen in See mode; viewing AUTHOR1 shows Role Type AUTHORISER and the permitted companies, and no password field is shown.
+      - Administration ▸ User Role opens the User Role screen in See mode; Role List lists the roles with their Conventional and Islamic menus.
+  - id: REQ-GEN-011
+    title: Transaction completion message and business date
+    statement: >-
+      On every successful input, authorisation, deletion or reversal the system shall confirm the
+      action with a completion line giving the record id, the time, the bank's business date, the
+      application and version, and the function. All date checks and defaults shall use the bank's
+      business date rather than the workstation date.
+    type: Functional
+    priority: Medium
+    source: FSD-GEN-02 §4.1
+    acceptance:
+      - Committing a new customer on business date 03 DEC 2026 shows Txn Complete followed by the customer id, the time, 03 DEC 2026 and CUSTOMER,CORP I.
+      - Authorising it shows the same line ending CUSTOMER,CORP A.
+      - Dates defaulted by the system on business date 03 DEC 2026 show 03 DEC 2026 whatever the workstation clock reads.

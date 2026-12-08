@@ -1,0 +1,23 @@
+# Every Murabaha asset request, LIVE or unauthorised, with the stage its purchase and sale have
+# reached, computed by the Murabaha hooks (murabaha.pipeline). Reached by ENQ MURABAHA.PIPELINE
+# (menu "Murabaha Pipeline") and L on the three Murabaha steps. View opens the request.
+name: MURABAHA.PIPELINE
+title: Murabaha Pipeline
+application: IS.ASSET.REQUEST
+file: LIVE
+compute: murabaha.pipeline
+illustrative: true
+illustrativeBasis: Islamic finance (Murabaha) conventions
+columns:
+  - { field: "@ID", label: Request }
+  - { field: CUSTOMER, label: Customer }
+  - { field: ASSET.TYPE, label: Asset Type }
+  - { field: CURRENCY, label: Currency }
+  - { field: ASSET.VALUE, label: Asset Value }
+  - { field: PURCHASE, label: Purchase }
+  - { field: SALE, label: Sale }
+  - { field: FINANCE, label: Finance }
+  - { field: STAGE, label: Stage }
+selection: [CUSTOMER, "@ID"]
+drilldowns: [View]
+open: IS.ASSET.REQUEST,MURABAHA

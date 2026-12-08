@@ -1,0 +1,28 @@
+module: WAK
+requirements:
+  - id: REQ-WAK-016
+    title: Wakala product parameters
+    statement: >-
+      Each Wakala product shall define its category, minimum amount, maximum tenor, permitted
+      currencies and profit-rate band, and deposits booked under a product must exceed the product
+      minimum amount.
+    type: Functional
+    priority: Medium
+    source: BRD-TRY-07 §6.4
+    acceptance:
+      - CORP.WAKALA has category 21026, minimum 25,000, maximum tenor 60 months, currencies BHD, USD, AED and SAR, and profit-rate band 2.00 to 6.00.
+      - GOLD.MARGIN has category 21027, minimum 50,000, maximum tenor 24 months, currency USD only, and band 1.00 to 4.00.
+      - FI.WAKALA has category 21028, minimum 1,000,000, maximum tenor 12 months, currencies USD and BHD, and band 3.00 to 6.50.
+  - id: REQ-WAK-018
+    title: Treasury approval for large deposits
+    statement: >-
+      The system shall raise the override DEPOSIT EXCEEDS 5,000,000 — TREASURY APPROVAL on a Wakala
+      deposit whose principal is above 5,000,000 in the deal currency. A deposit carrying this
+      override shall be authorised only by a senior authoriser.
+    type: Validation
+    priority: High
+    source: CR-R27-05 (Treasury limits)
+    acceptance:
+      - A CORP.WAKALA deposit of BHD 5,000,000.000 raises no treasury approval override.
+      - A deposit of BHD 5,000,000.001 or BHD 6,000,000.000 raises DEPOSIT EXCEEDS 5,000,000 — TREASURY APPROVAL.
+      - AUTHOR1 authorising the BHD 6,000,000.000 deposit is refused with OVERRIDE REQUIRES SENIOR AUTHORISER; SUPER1 authorises it.

@@ -1,0 +1,19 @@
+# Live loan arrangements. Reached by ENQ LOAN.LIST (menu "Loans by Customer"). Schedule runs LOAN.SCHEDULE.
+name: LOAN.LIST
+title: Loans
+application: AA.ARRANGEMENT
+file: LIVE
+illustrative: true
+columns:
+  - { field: "@ID", label: Arrangement }
+  - { field: CUSTOMER, label: Customer }
+  - { field: PRODUCT, label: Product }
+  - { field: CURRENCY, label: Currency }
+  - { field: COMMITMENT.AMOUNT, label: Commitment }
+  - { field: TOTAL.DISBURSED, label: Disbursed }
+  - { field: UNDRAWN, label: Undrawn }
+  - { field: MATURITY.DATE, label: Maturity Date }
+  - { field: ARR.STATUS, label: Status }
+selection: [CUSTOMER, "@ID", PRODUCT, CURRENCY, ARR.STATUS]
+drilldowns: [View, Schedule]
+open: AA.ARRANGEMENT

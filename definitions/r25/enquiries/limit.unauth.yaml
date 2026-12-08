@@ -1,0 +1,18 @@
+# Authorise/Delete screen for corporate limits. Reached by ENQ LIMIT.UNAUTH, the menu and LIMIT,CORP E.
+name: LIMIT.UNAUTH
+title: Unauthorised Limit
+application: LIMIT
+file: NAU
+layout: authorise
+illustrative: true
+columns:
+  - { field: "@ID", label: Limit }
+  - { field: LIABILITY.NUMBER, label: Customer }
+  - { field: LIMIT.CURRENCY, label: Currency }
+  - { field: INTERNAL.AMOUNT, label: Internal Amount }
+  - { field: RECORD.STATUS, label: Status }
+  - { field: INPUTTER, label: Inputter }
+  - { field: DATE.TIME, label: Date Time }
+selection: []
+drilldowns: [Authorise, Delete]
+open: LIMIT,CORP

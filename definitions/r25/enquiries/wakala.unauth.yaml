@@ -1,0 +1,18 @@
+# Authorise/Delete screen for Wakala deposits. Reached by ENQ WAKALA.UNAUTH, the menu and
+# MM.MONEY.MARKET,WAKALA E.
+name: WAKALA.UNAUTH
+title: Unauthorised Wakala Deposit
+application: MM.MONEY.MARKET
+file: NAU
+layout: authorise
+columns:
+  - { field: "@ID", label: Reference }
+  - { field: CUSTOMER.ID, label: Customer }
+  - { field: CURRENCY, label: Currency }
+  - { field: PRINCIPAL, label: Principal }
+  - { field: RECORD.STATUS, label: Status }
+  - { field: INPUTTER, label: Inputter }
+  - { field: DATE.TIME, label: Date Time }
+selection: []
+drilldowns: [Authorise, Delete]
+open: MM.MONEY.MARKET,WAKALA

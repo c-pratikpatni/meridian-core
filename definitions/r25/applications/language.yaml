@@ -1,0 +1,9 @@
+application: LANGUAGE
+title: Language
+id: { manual: true }
+enrichmentField: DESCRIPTION
+description: Customer languages.
+tabs:
+  - name: Main
+    fields:
+      - { name: DESCRIPTION, label: Description, type: text, mandatory: true, maxLength: 35 }

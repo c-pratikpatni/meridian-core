@@ -1,0 +1,79 @@
+application: IS.ASSET.PURCHASE
+version: MURABAHA
+title: Murabaha Asset Purchase
+islamic: true
+illustrative: true
+illustrativeBasis: Islamic finance (Murabaha) conventions
+noReverse: true
+id: { format: "AP/{YYDDD}/{SEQ5}" }
+enrichmentField: CUSTOMER
+hooks: murabaha
+reqs: [REQ-MUR-001, REQ-MUR-014, REQ-MUR-015, REQ-MUR-016, REQ-MUR-017, REQ-MUR-018, REQ-MUR-019, REQ-MUR-020, REQ-MUR-032, REQ-MUR-033]
+enquiries: { E: ASSET.PURCHASE.UNAUTH, L: MURABAHA.PIPELINE }
+description: >-
+  Second step of a Murabaha: the bank buys the asset the customer asked for. The purchase is made
+  against an authorised asset request that no other purchase holds; the supplier, quantity and
+  unit price come from the request and the cost price is the quantity times the unit price plus
+  the additional costs. The purchase date cannot be in the future, the possession date cannot be
+  before it, and the down payment the customer makes must be less than the cost price. Authorising
+  the purchase moves the request to PURCHASED. A purchase can be amended until a sale refers to
+  it, which is how possession of the asset is confirmed later, and can never be reversed.
+tabs:
+  - name: Purchase
+    fields:
+      - name: ASSET.REQUEST
+        label: Asset Request
+        type: lookup
+        lookup: IS.ASSET.REQUEST
+        lookupCheck: false
+        lookupWhere: { field: STAGE, value: REQUESTED }
+        mandatory: true
+        hot: true
+        rules:
+          - { check: murabaha.requestAuthorised, error: ASSET REQUEST NOT AUTHORISED, req: REQ-MUR-014 }
+          - { check: murabaha.requestUnused, error: ASSET REQUEST ALREADY PURCHASED, req: REQ-MUR-015 }
+          - { check: murabaha.requestUnchanged, error: ASSET REQUEST CANNOT BE CHANGED, req: REQ-MUR-020 }
+      - { name: CUSTOMER, label: Customer, type: display }
+      - { name: CURRENCY, label: Currency, type: display }
+      - { name: ASSET.TYPE, label: Asset Type, type: display }
+      - name: SUPPLIER
+        label: Supplier
+        type: lookup
+        lookup: VENDOR
+        mandatory: true
+        hot: true
+        rules: [{ check: murabaha.supplierNotCustomer, error: SUPPLIER CANNOT BE THE CUSTOMER, req: REQ-MUR-019 }]
+      - { name: QUANTITY, label: Quantity, type: number, mandatory: true, hot: true, rules: [{ check: murabaha.positive, req: REQ-MUR-010 }] }
+      - name: UNIT.PRICE
+        label: Unit Price
+        type: amount
+        decimalsFrom: CURRENCY
+        mandatory: true
+        hot: true
+        rules: [{ check: murabaha.positive, req: REQ-MUR-010 }]
+      - { name: APPROVED.QUOTATION, label: Approved Quotation, type: text, maxLength: 35 }
+      - { name: ADDITIONAL.COSTS, label: Additional Costs, type: amount, decimalsFrom: CURRENCY, default: "0", hot: true }
+      - name: DOWN.PAYMENT
+        label: Down Payment
+        type: amount
+        decimalsFrom: CURRENCY
+        default: "0"
+        rules: [{ check: murabaha.downPaymentBelowCost, error: DOWN PAYMENT MUST BE LESS THAN COST PRICE, req: REQ-MUR-018 }]
+      - { name: COST.PRICE, label: Cost Price, type: display, req: REQ-MUR-016 }
+      - { name: VENDOR.ACCOUNT, label: Vendor Account, type: text, maxLength: 35 }
+      - { name: STAGE, label: Stage, type: display }
+      - { name: SALE.REF, label: Sale Ref, type: display }
+  - name: Possession
+    fields:
+      - name: PURCHASE.DATE
+        label: Purchase Date
+        type: date
+        mandatory: true
+        rules: [{ check: notFuture, error: PURCHASE DATE CANNOT BE IN THE FUTURE, req: REQ-MUR-017 }]
+      - name: POSSESSION.DATE
+        label: Possession Date
+        type: date
+        rules:
+          - { check: murabaha.notBefore, than: PURCHASE.DATE, error: POSSESSION DATE BEFORE PURCHASE DATE, req: REQ-MUR-017 }
+          - { check: murabaha.possessionNotFuture, error: POSSESSION DATE CANNOT BE IN THE FUTURE, req: REQ-MUR-017 }
+      - { name: POSSESSION.CONFIRMED, label: Possession Confirmed, type: radio, options: [Y, N], default: N, mandatory: true }

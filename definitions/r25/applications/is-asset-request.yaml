@@ -1,0 +1,85 @@
+application: IS.ASSET.REQUEST
+version: MURABAHA
+title: Murabaha Asset Request
+islamic: true
+illustrative: true
+illustrativeBasis: Islamic finance (Murabaha) conventions
+noReverse: true
+id: { format: "AR/{YYDDD}/{SEQ5}" }
+enrichmentField: SHORT.TITLE
+hooks: murabaha
+reqs: [REQ-MUR-001, REQ-MUR-002, REQ-MUR-012, REQ-MUR-013, REQ-MUR-032, REQ-MUR-033, REQ-MUR-035]
+enquiries: { E: ASSET.REQUEST.UNAUTH, L: MURABAHA.PIPELINE }
+description: >-
+  First step of a Murabaha: the customer asks the bank to buy an asset and promises to buy it from
+  the bank once the bank owns it. Entered in the Islamic company only. The asset value is the
+  quantity times the unit price, rounded to the currency decimals. The customer must be Sharia
+  compliant, the asset type permissible, the supplier not the customer itself, the promise to
+  purchase signed, and the value, currency and tenor within the product. The request is amended
+  freely until a purchase refers to it and can never be reversed.
+tabs:
+  - name: Request
+    fields:
+      - name: CUSTOMER
+        label: Customer
+        type: lookup
+        lookup: CUSTOMER
+        mandatory: true
+        hot: true
+        rules: [{ check: murabaha.shariaCustomer, error: CUSTOMER NOT SHARIA COMPLIANT, req: REQ-MUR-003 }]
+      - { name: PRODUCT, label: Product, type: lookup, lookup: MURABAHA.PRODUCT, mandatory: true, hot: true }
+      - { name: SHORT.TITLE, label: Short Title, type: text, maxLength: 35 }
+      - name: REQUESTED.TENOR
+        label: Requested Tenor
+        type: number
+        mandatory: true
+        rules:
+          - { check: murabaha.positive, req: REQ-MUR-010 }
+          - { check: murabaha.maxTenor, tenorField: REQUESTED.TENOR, error: TENOR EXCEEDS PRODUCT MAXIMUM, req: REQ-MUR-009 }
+      - name: PROMISE.SIGNED
+        label: Promise Signed
+        type: radio
+        options: [Y, N]
+        default: N
+        mandatory: true
+        rules: [{ check: murabaha.promiseSigned, error: PROMISE TO PURCHASE NOT SIGNED, req: REQ-MUR-006 }]
+      - { name: STAGE, label: Stage, type: display }
+      - { name: PURCHASE.REF, label: Purchase Ref, type: display }
+  - name: Asset
+    fields:
+      - name: ASSET.TYPE
+        label: Asset Type
+        type: lookup
+        lookup: ASSET.TYPE
+        mandatory: true
+        rules: [{ check: murabaha.assetPermissible, error: ASSET TYPE NOT SHARIA PERMISSIBLE, req: REQ-MUR-004 }]
+      - { name: ASSET.DESCRIPTION, label: Asset Description, type: text, maxLength: 65 }
+      - name: QUANTITY
+        label: Quantity
+        type: number
+        mandatory: true
+        hot: true
+        rules: [{ check: murabaha.positive, req: REQ-MUR-010 }]
+      - name: UNIT.PRICE
+        label: Unit Price
+        type: amount
+        decimalsFrom: CURRENCY
+        mandatory: true
+        hot: true
+        rules:
+          - { check: murabaha.positive, req: REQ-MUR-010 }
+          - { check: murabaha.minimum, error: ASSET VALUE BELOW MINIMUM FOR PRODUCT, req: REQ-MUR-007 }
+      - name: CURRENCY
+        label: Currency
+        type: lookup
+        lookup: CURRENCY
+        mandatory: true
+        hot: true
+        rules: [{ check: murabaha.currencyAllowed, error: CURRENCY NOT ALLOWED FOR PRODUCT, req: REQ-MUR-008 }]
+      - { name: ASSET.VALUE, label: Asset Value, type: display, req: REQ-MUR-011 }
+      - name: SUPPLIER
+        label: Supplier
+        type: lookup
+        lookup: VENDOR
+        mandatory: true
+        rules: [{ check: murabaha.supplierNotCustomer, error: SUPPLIER CANNOT BE THE CUSTOMER, req: REQ-MUR-005 }]

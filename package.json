@@ -1,0 +1,28 @@
+{
+  "name": "meridian-core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "test": "node --test test/engine/ test/web/ test/docs/",
+    "e2e": "playwright test",
+    "legacy": "playwright test -c playwright.legacy.config.js --project legacy-r25",
+    "legacy:r27": "playwright test -c playwright.legacy.config.js --project legacy-r27",
+    "start": "node src/main.js",
+    "start:walkthrough": "node scripts/start-walkthrough.js",
+    "reset": "node scripts/reset.js",
+    "guide:shots": "node scripts/guide-screenshots.js",
+    "docs": "node scripts/docs.js",
+    "docs:check": "node scripts/docs.js --check"
+  },
+  "dependencies": {
+    "express": "^5.0.0",
+    "yaml": "^2.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

@@ -1,0 +1,80 @@
+# Authorised Murabaha asset requests (IS.ASSET.REQUEST, LIVE), ISLAMIC HEAD OFFICE, at the stage the
+# journey has reached: REQUESTED (no purchase), PURCHASED (purchase authorised, no sale yet) and
+# FINANCED. ASSET.VALUE is what the hooks compute. Ids are on earlier working days than the
+# business date 03 DEC 2026 (julian 26337), so the allocator never hands them out.
+application: IS.ASSET.REQUEST
+records:
+  # Request only: the starting point for the Asset Purchase demo.
+  - id: AR/26333/00001
+    CUSTOMER: "100110"
+    PRODUCT: MURABAHA.CORP
+    SHORT.TITLE: CNC machining centres
+    ASSET.TYPE: EQUIPMENT
+    ASSET.DESCRIPTION: Four CNC machining centres
+    QUANTITY: "4"
+    UNIT.PRICE: "85000.00"
+    CURRENCY: USD
+    ASSET.VALUE: "340000.00"
+    SUPPLIER: V1001
+    REQUESTED.TENOR: "36"
+    PROMISE.SIGNED: Y
+    STAGE: REQUESTED
+    CO.CODE: BH0010002
+    DATE.TIME: "2611291015"
+  # Request and purchase AP/26329/00001: ready for the Murabaha Sale demo.
+  - id: AR/26326/00001
+    CURR.NO: "2"
+    CUSTOMER: "100102"
+    PRODUCT: MURABAHA.CORP
+    SHORT.TITLE: Delivery truck fleet
+    ASSET.TYPE: VEHICLES
+    ASSET.DESCRIPTION: Ten commercial delivery trucks
+    QUANTITY: "10"
+    UNIT.PRICE: "18000.000"
+    CURRENCY: BHD
+    ASSET.VALUE: "180000.000"
+    SUPPLIER: V1002
+    REQUESTED.TENOR: "48"
+    PROMISE.SIGNED: Y
+    STAGE: PURCHASED
+    PURCHASE.REF: AP/26329/00001
+    CO.CODE: BH0010002
+    DATE.TIME: "2611251100"
+  # Full chain: purchase AP/26322/00001, sale MS/26323/00001, finance AA26323D0004.
+  - id: AR/26320/00001
+    CURR.NO: "3"
+    CUSTOMER: "100111"
+    PRODUCT: MURABAHA.SME
+    SHORT.TITLE: Packaging line equipment
+    ASSET.TYPE: EQUIPMENT
+    ASSET.DESCRIPTION: Six packaging line units
+    QUANTITY: "6"
+    UNIT.PRICE: "9500.000"
+    CURRENCY: BHD
+    ASSET.VALUE: "57000.000"
+    SUPPLIER: V1001
+    REQUESTED.TENOR: "24"
+    PROMISE.SIGNED: Y
+    STAGE: FINANCED
+    PURCHASE.REF: AP/26322/00001
+    CO.CODE: BH0010002
+    DATE.TIME: "2611191000"
+  # Request and purchase AP/26335/00001, whose sale MS/26336/00001 awaits authorisation.
+  - id: AR/26334/00001
+    CURR.NO: "2"
+    CUSTOMER: "100105"
+    PRODUCT: COMMODITY.MURABAHA
+    SHORT.TITLE: LME aluminium
+    ASSET.TYPE: LME.ALUMINIUM
+    ASSET.DESCRIPTION: Two hundred tonnes of LME aluminium
+    QUANTITY: "200"
+    UNIT.PRICE: "2450.00"
+    CURRENCY: USD
+    ASSET.VALUE: "490000.00"
+    SUPPLIER: V1004
+    REQUESTED.TENOR: "12"
+    PROMISE.SIGNED: Y
+    STAGE: PURCHASED
+    PURCHASE.REF: AP/26335/00001
+    CO.CODE: BH0010002
+    DATE.TIME: "2612011015"

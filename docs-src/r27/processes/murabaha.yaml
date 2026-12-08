@@ -1,0 +1,30 @@
+title: Murabaha finance
+illustrative: true
+intro: How a Murabaha is arranged. The bank buys an asset the customer has asked for and sells it to the customer at cost plus an agreed profit, repaid in instalments. Murabaha is booked in the Islamic company, so the user first switches company. Each of the three steps (asset request, asset purchase, Murabaha sale) is entered by one user and released by a different authoriser, and each can start only from the previous authorised step.
+steps:
+  - role: INPUTTER
+    text: "Tools ▸ change company to ISLAMIC HEAD OFFICE"
+  - role: INPUTTER
+    command: "IS.ASSET.REQUEST,MURABAHA I F3"
+    text: Enter the asset request with customer, product, asset type, supplier, currency, quantity, unit price, tenor, the promise to purchase and the Sharia approval reference, then commit the deal.
+  - role: AUTHORISER
+    command: "ENQ ASSET.REQUEST.UNAUTH"
+    text: Open the asset request awaiting authorisation, review it and authorise it.
+  - role: INPUTTER
+    command: "IS.ASSET.PURCHASE,MURABAHA I F3"
+    text: Enter the purchase of the asset against the authorised request, with the purchase and possession dates and any down payment, then commit the deal.
+  - role: AUTHORISER
+    command: "ENQ ASSET.PURCHASE.UNAUTH"
+    text: Authorise the asset purchase.
+  - role: INPUTTER
+    command: "IS.MURABAHA.SALE,MURABAHA I F3"
+    text: Enter the sale of the asset to the customer with sale date, first repayment date, tenor, repayment frequency, profit rate and settlement account, confirm the asset is in the bank's possession and commit the deal.
+  - role: SENIOR
+    command: "ENQ MURABAHA.SALE.UNAUTH"
+    text: Authorise the sale. When a profit rate outside the product band was accepted as an override, a senior authoriser is needed; otherwise an ordinary authoriser can authorise. Authorising creates the Murabaha finance.
+  - role: INPUTTER
+    command: "ENQ MURABAHA.LIST"
+    text: List the live Murabaha finances, then use the Schedule action on the new finance to review its instalments.
+  - role: INPUTTER
+    command: "ENQ MURABAHA.PIPELINE"
+    text: Review every asset request and the stage it has reached, from request to financed.

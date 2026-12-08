@@ -1,0 +1,5 @@
+name: r25
+label: R25
+bankName: Gulf Meridian Bank
+# Engine-wide behaviour (sign-on, menus, maker-checker, locks, audit, roles) traced to requirements.
+reqs: [REQ-GEN-001, REQ-GEN-002, REQ-GEN-003, REQ-GEN-004, REQ-GEN-005, REQ-GEN-006, REQ-GEN-007, REQ-GEN-008, REQ-GEN-011]

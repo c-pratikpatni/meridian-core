@@ -1,0 +1,9 @@
+# Account officers (DEPT.ACCT.OFFICER code table). Fictional desks, no real people.
+application: DEPT.ACCT.OFFICER
+records:
+  - { id: "1", NAME: Head Office General }
+  - { id: "101", NAME: Corporate Banking Team 1 }
+  - { id: "102", NAME: Corporate Banking Team 2 }
+  - { id: "201", NAME: Government and GRE Desk }
+  - { id: "301", NAME: Financial Institutions Desk }
+  - { id: "401", NAME: SME Banking Team }

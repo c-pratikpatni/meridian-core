@@ -1,0 +1,9 @@
+# Murabaha suppliers. Payment accounts are fictional text, not real IBANs. V1005 is also our
+# customer 100105 (the 'Inah test: a request cannot name its own customer as supplier).
+application: VENDOR
+records:
+  - { id: V1001, NAME: Gulf Industrial Equipment Co, COUNTRY: BH, PAYMENT.ACCOUNT: GMB-VND-1001-0001 }
+  - { id: V1002, NAME: Arabian Motors Trading, COUNTRY: SA, PAYMENT.ACCOUNT: GMB-VND-1002-0001 }
+  - { id: V1003, NAME: Bahrain Building Materials, COUNTRY: BH, PAYMENT.ACCOUNT: GMB-VND-1003-0001 }
+  - { id: V1004, NAME: Thames Metals Brokerage, COUNTRY: GB, PAYMENT.ACCOUNT: GMB-VND-1004-0001 }
+  - { id: V1005, NAME: Gulf Commodities Trading House, COUNTRY: BH, CUSTOMER: "100105", PAYMENT.ACCOUNT: GMB-VND-1005-0001 }

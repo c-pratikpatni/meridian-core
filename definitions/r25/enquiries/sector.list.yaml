@@ -1,0 +1,12 @@
+# Live sectors. Reached by ENQ SECTOR.LIST and by SECTOR L.
+name: SECTOR.LIST
+title: Sectors
+application: SECTOR
+file: LIVE
+columns:
+  - { field: "@ID", label: ID }
+  - { field: DESCRIPTION, label: Description }
+  - { field: SHORT.NAME, label: Short Name }
+selection: ["@ID", DESCRIPTION, SHORT.NAME]
+drilldowns: [View]
+open: SECTOR

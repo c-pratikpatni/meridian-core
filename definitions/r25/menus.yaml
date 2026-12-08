@@ -1,0 +1,59 @@
+# Menu trees for the menu frame. Avoid the words "Conventional" and "Islamic" in labels:
+# they are the column headings.
+conventional:
+  - label: Static Data
+    children:
+      - { label: Sector, command: "SECTOR I" }
+      - { label: Sector List, command: "ENQ SECTOR.LIST" }
+      - { label: Authorise/Delete Sector, command: "ENQ SECTOR.UNAUTH" }
+  - label: Customer
+    children:
+      - { label: Corporate Customer, command: "CUSTOMER,CORP I F3" }
+      - { label: Authorise/Delete Customer, command: "ENQ CUSTOMER.UNAUTH" }
+      - { label: Find Customer, command: "ENQ CUSTOMER.LIST" }
+      - { label: Customer Position, command: "ENQ CUSTOMER.POSITION" }
+  - label: Accounts
+    children:
+      - { label: Corporate Account, command: "ACCOUNT,CORP I F3" }
+      - { label: Authorise/Delete Account, command: "ENQ ACCOUNT.UNAUTH" }
+      - { label: Account List, command: "ENQ ACCOUNT.LIST" }
+  - label: Lending
+    children:
+      - { label: Limit, command: "LIMIT,CORP I" }
+      - { label: Authorise/Delete Limit, command: "ENQ LIMIT.UNAUTH" }
+      - { label: Limit List, command: "ENQ LIMIT.LIST" }
+      - { label: New Loan, command: "AA.ARRANGEMENT.ACTIVITY,LENDING.NEW I F3" }
+      - { label: Disburse Loan, command: "AA.ARRANGEMENT.ACTIVITY,LENDING.DISBURSE I F3" }
+      - { label: Authorise/Delete Loan Activity, command: "ENQ LOAN.ACTIVITY.UNAUTH" }
+      - { label: Loans by Customer, command: "ENQ LOAN.LIST" }
+      - { label: Loan Schedule, command: "ENQ LOAN.SCHEDULE" }
+  - label: Administration
+    children:
+      - { label: Company, command: "COMPANY S" }
+      - { label: User, command: "USER S" }
+      - { label: User Role, command: "ROLE S" }
+      - { label: Role List, command: "ENQ ROLE.LIST" }
+islamic:
+  - label: Static Data
+    children:
+      - { label: Sector, command: "SECTOR I" }
+      - { label: Authorise/Delete Sector, command: "ENQ SECTOR.UNAUTH" }
+  - label: Treasury
+    children:
+      - { label: Wakala Deposit, command: "MM.MONEY.MARKET,WAKALA I F3" }
+      - { label: Authorise/Delete Wakala, command: "ENQ WAKALA.UNAUTH" }
+      - { label: Wakala Deposits by Customer, command: "ENQ WAKALA.LIST" }
+  - label: Customer
+    children:
+      - { label: Customer Position, command: "ENQ CUSTOMER.POSITION" }
+  - label: Murabaha
+    children:
+      - { label: Asset Request, command: "IS.ASSET.REQUEST,MURABAHA I F3" }
+      - { label: Authorise/Delete Asset Request, command: "ENQ ASSET.REQUEST.UNAUTH" }
+      - { label: Asset Purchase, command: "IS.ASSET.PURCHASE,MURABAHA I F3" }
+      - { label: Authorise/Delete Asset Purchase, command: "ENQ ASSET.PURCHASE.UNAUTH" }
+      - { label: Murabaha Sale, command: "IS.MURABAHA.SALE,MURABAHA I F3" }
+      - { label: Authorise/Delete Murabaha Sale, command: "ENQ MURABAHA.SALE.UNAUTH" }
+      - { label: Murabaha Finances, command: "ENQ MURABAHA.LIST" }
+      - { label: Murabaha Pipeline, command: "ENQ MURABAHA.PIPELINE" }
+      - { label: Murabaha Schedule, command: "ENQ MURABAHA.SCHEDULE" }

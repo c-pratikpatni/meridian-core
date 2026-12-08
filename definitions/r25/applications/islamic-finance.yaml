@@ -1,0 +1,44 @@
+application: ISLAMIC.FINANCE
+title: Murabaha Finance Overview
+islamic: true
+seeOnly: true
+illustrative: true
+illustrativeBasis: Islamic finance (Murabaha) conventions
+reqs: [REQ-MUR-030, REQ-MUR-031, REQ-MUR-034, REQ-MUR-036]
+id: { format: "AA{YYDDD}{X5}", sequence: AA.ARRANGEMENT }
+enrichmentField: CUSTOMER
+enquiries: { L: MURABAHA.LIST }
+description: >-
+  Murabaha finances. See-only: a finance is created, with status CURRENT, when its Murabaha sale is
+  authorised, under the finance reference the sale was given on commit. It carries the request,
+  purchase and sale it came from and the terms of the sale; the repayment schedule is worked out
+  from these terms. Finance references come from the same sequence as loan arrangements, so a
+  finance and a loan never share a reference.
+tabs:
+  - name: Finance
+    fields:
+      - { name: CUSTOMER, label: Customer, type: display, lookup: CUSTOMER }
+      - { name: PRODUCT, label: Product, type: display, lookup: MURABAHA.PRODUCT }
+      - { name: CURRENCY, label: Currency, type: display, lookup: CURRENCY }
+      - { name: ASSET.REQUEST, label: Asset Request, type: display, lookup: IS.ASSET.REQUEST }
+      - { name: ASSET.PURCHASE, label: Asset Purchase, type: display, lookup: IS.ASSET.PURCHASE }
+      - { name: ORIG.SALE, label: Murabaha Sale, type: display, lookup: IS.MURABAHA.SALE }
+      - { name: ASSET.TYPE, label: Asset Type, type: display, lookup: ASSET.TYPE }
+      - { name: FIN.STATUS, label: Fin Status, type: display }
+  - name: Terms
+    fields:
+      - { name: COST.PRICE, label: Cost Price, type: display }
+      - { name: DOWN.PAYMENT, label: Down Payment, type: display }
+      - { name: FINANCED.AMOUNT, label: Financed Amount, type: display }
+      - { name: PROFIT.METHOD, label: Profit Method, type: display }
+      - { name: PROFIT.RATE, label: Profit Rate, type: display }
+      - { name: PROFIT.AMOUNT, label: Profit Amount, type: display }
+      - { name: SALE.PRICE, label: Sale Price, type: display }
+      - { name: SALE.DATE, label: Sale Date, type: display, format: date }
+      - { name: TENOR, label: Tenor, type: display }
+      - { name: REPAYMENT.FREQ, label: Repayment Freq, type: display }
+      - { name: FIRST.REPAY.DATE, label: First Repay Date, type: display, format: date }
+      - { name: NO.OF.INSTALMENTS, label: No Of Instalments, type: display }
+      - { name: INSTALMENT.AMOUNT, label: Instalment Amount, type: display }
+      - { name: MATURITY.DATE, label: Maturity Date, type: display, format: date }
+      - { name: SETTLEMENT.ACCOUNT, label: Settlement Account, type: display, lookup: ACCOUNT }

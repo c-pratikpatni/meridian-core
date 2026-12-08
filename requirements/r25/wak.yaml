@@ -1,0 +1,214 @@
+module: WAK
+title: Wakala Deposits
+order: 40
+intro: >-
+  Under a Wakala (agency) deposit the customer appoints the bank's Islamic entity as its agent to
+  invest funds for a fixed period at an expected, not guaranteed, profit rate. Wakala deposits are
+  booked by the Islamic treasury desk in ISLAMIC HEAD OFFICE only, under products that set the
+  category, minimum amount, maximum tenor, permitted currencies and permitted profit-rate band.
+  The controls in this chapter enforce the product parameters, Sharia eligibility of the customer,
+  correct profit calculation and the availability of settlement accounts.
+requirements:
+  - id: REQ-WAK-001
+    title: Islamic company only
+    statement: >-
+      The system shall allow Wakala deposits to be input and authorised only in an Islamic company.
+      Existing deposits may be viewed from any company.
+    type: Functional
+    priority: High
+    source: BRD-TRY-07 §1.3
+    acceptance:
+      - In HEAD OFFICE, MM.MONEY.MARKET,WAKALA I is refused with APPLICATION NOT ALLOWED IN CONVENTIONAL COMPANY.
+      - In ISLAMIC HEAD OFFICE, Treasury ▸ Wakala Deposit opens a new deal.
+      - Deal MM/26330/00003 can be opened in See mode from HEAD OFFICE.
+  - id: REQ-WAK-002
+    title: Deal reference
+    statement: >-
+      The system shall allocate each new Wakala deal a reference made of MM, the business date in
+      year and day-of-year form and a five-digit sequence for that day.
+    type: Functional
+    priority: Medium
+    source: FSD-TRY-07 §2.1
+    acceptance:
+      - The first deal booked on business date 03 DEC 2026 is MM/26337/00001 and the next MM/26337/00002.
+      - The screen title shows the reference and the company, for example Wakala Deposit MM/26337/00001 (ISLAMIC HEAD OFFICE).
+  - id: REQ-WAK-003
+    title: Sharia-compliant customers only
+    statement: >-
+      The system shall reject a Wakala deposit for a customer that is not Sharia compliant.
+    type: Validation
+    priority: High
+    source: BRD-SHR-02 §3.1
+    acceptance:
+      - Customer 100108 (Nile Commercial Bank, Sharia Compliant N) is rejected with CUSTOMER NOT SHARIA COMPLIANT.
+      - Customer 100102 (National Construction, Sharia Compliant Y) is accepted.
+  - id: REQ-WAK-004
+    title: Minimum placement amount
+    statement: >-
+      The system shall reject a Wakala deposit whose principal is below the product minimum; a
+      principal at least equal to the product minimum shall be accepted.
+    type: Validation
+    priority: High
+    source: BRD-TRY-07 §3.2
+    acceptance:
+      - A CORP.WAKALA deposit of exactly BHD 10,000.000 is accepted.
+      - A deposit of BHD 9,999.999 is rejected with PRINCIPAL BELOW MINIMUM FOR PRODUCT.
+      - An FI.WAKALA deposit of USD 999,999.99 is rejected; USD 1,000,000.00 is accepted.
+  - id: REQ-WAK-005
+    title: Currencies permitted by the product
+    statement: >-
+      The deal currency shall be one of the currencies permitted for the selected product.
+    type: Validation
+    priority: High
+    source: BRD-TRY-07 §3.3
+    acceptance:
+      - A CORP.WAKALA deal in KWD is rejected with CURRENCY NOT ALLOWED FOR PRODUCT.
+      - A GOLD.MARGIN deal in BHD is rejected with CURRENCY NOT ALLOWED FOR PRODUCT.
+      - A CORP.WAKALA deal in USD is accepted.
+  - id: REQ-WAK-006
+    title: Start date
+    statement: >-
+      The start date shall default to the business date and shall not be earlier than the
+      business date.
+    type: Validation
+    priority: High
+    source: FSD-TRY-07 §2.3
+    acceptance:
+      - On business date 03 DEC 2026 a new deal shows Deal Date and Start Date 03 DEC 2026.
+      - Start Date 02 DEC 2026 is rejected with START DATE CANNOT BE IN THE PAST.
+      - Start Date 03 DEC 2026 is accepted whatever the date on the dealer's workstation.
+  - id: REQ-WAK-007
+    title: Maturity date and tenor entry
+    statement: >-
+      The dealer shall be able to enter the maturity either as a date or as a tenor in months or
+      days from the start date, and the maturity shall be later than the start date.
+    type: Functional
+    priority: High
+    source: FSD-TRY-07 §2.4
+    acceptance:
+      - With Start Date 03 DEC 2026, Maturity Date 3M becomes 03 MAR 2027 and 90D becomes 03 MAR 2027.
+      - Maturity Date 03 DEC 2026 with Start Date 03 DEC 2026 is rejected with MATURITY DATE MUST BE AFTER START DATE.
+  - id: REQ-WAK-008
+    title: Maximum tenor
+    statement: >-
+      The maturity shall not be later than the product's maximum tenor, counted in months from the
+      start date.
+    type: Validation
+    priority: High
+    source: BRD-TRY-07 §3.4
+    acceptance:
+      - An FI.WAKALA deal (maximum 12 months) with Maturity Date 13M is rejected with TENOR EXCEEDS PRODUCT MAXIMUM.
+      - A CORP.WAKALA deal (maximum 60 months) with Maturity Date 61M is rejected with the same message.
+      - A CORP.WAKALA deal with Maturity Date 3M is accepted.
+  - id: REQ-WAK-009
+    title: Maturity on a non-business day
+    statement: >-
+      A maturity date that falls on a holiday or weekend shall roll to the next business day.
+    type: Functional
+    priority: Medium
+    source: FSD-TRY-07 §2.5
+    acceptance:
+      - A deal entered with Maturity Date 16 DEC 2026 (National Day) is stored with maturity 20 DEC 2026, the next business day.
+      - A deal entered with Maturity Date 08 JAN 2027 (a Friday) is stored with maturity 10 JAN 2027.
+      - A deal maturing on Wednesday 03 MAR 2027 keeps that date.
+  - id: REQ-WAK-010
+    title: Profit rate according to rate type
+    statement: >-
+      For a fixed profit rate type the dealer shall enter a profit rate, for a floating rate type a
+      profit key, and for a no-profit rate type neither; the profit rate and the profit key shall
+      never both be entered.
+    type: Validation
+    priority: Medium
+    source: FSD-TRY-07 §2.6
+    acceptance:
+      - Rate type 1 (fixed) without a profit rate is rejected with an INPUT MISSING message against the profit rate.
+      - Rate type 3 (floating) without a profit key is rejected with an INPUT MISSING message against the profit key.
+      - Rate type 9 with a profit rate or a profit key entered is rejected with INPUT NOT ALLOWED.
+      - A profit rate and a profit key entered together are rejected with ONLY ONE OF RATE OR KEY ALLOWED.
+  - id: REQ-WAK-011
+    title: Profit rate outside the product band
+    statement: >-
+      Where the profit rate is outside the product's permitted band, the system shall raise the
+      override PROFIT RATE OUTSIDE PERMITTED RANGE, and the deal shall require a senior authoriser.
+    type: Validation
+    priority: High
+    source: BRD-TRY-07 §3.5
+    acceptance:
+      - A CORP.WAKALA deal (band 2.00 to 6.00) at 7.5 raises PROFIT RATE OUTSIDE PERMITTED RANGE.
+      - After the override is accepted, AUTHOR1 cannot authorise the deal and SUPER1 can.
+      - A CORP.WAKALA deal at 4.25 raises no rate override.
+  - id: REQ-WAK-012
+    title: Expected profit calculation
+    statement: >-
+      The system shall calculate the expected profit as principal × profit rate × number of days
+      from start to maturity ÷ the days in the year of the profit basis (365 for Actual/365, 360
+      for Actual/360), rounded half up to the currency's decimal places. The profit basis shall
+      default from the currency's day basis, and a no-profit rate type shall give zero profit.
+    type: Calculation
+    priority: High
+    source: BRD-TRY-07 §4.1
+    acceptance:
+      - BHD 250,000.000 at 4.25 from 03 DEC 2026 to 03 MAR 2027 (90 days, Actual/365) gives expected profit 2,619.863.
+      - USD 100,000.00 at 4.00 for 90 days defaults to Actual/360 and gives expected profit 1,000.00.
+      - Changing the currency from USD to BHD changes the profit basis from Actual/360 to Actual/365.
+      - Rate type 9 gives expected profit 0.000 on a BHD deal.
+  - id: REQ-WAK-013
+    title: Product-driven defaults
+    statement: >-
+      When the product is entered, the system shall set the deal category from the product, and
+      shall set the profit period start and end to the start and maturity dates.
+    type: Functional
+    priority: Medium
+    source: FSD-TRY-07 §2.2
+    acceptance:
+      - Product CORP.WAKALA sets Category 21026 (Customer Wakala Deposits).
+      - Product FI.WAKALA sets Category 21028 (Interbank Wakala).
+      - A deal from 03 DEC 2026 to 03 MAR 2027 shows Profit Start Dt 03 DEC 2026 and Profit End Dt 03 MAR 2027.
+  - id: REQ-WAK-014
+    title: Settlement accounts
+    statement: >-
+      The system shall default the drawdown, principal liquidation and profit liquidation accounts
+      to the customer's live account in the deal currency, and shall reject the deal when the
+      customer has no live account in that currency.
+    type: Validation
+    priority: High
+    source: BRD-TRY-07 §5.1
+    acceptance:
+      - Customer 100102 in BHD fills all three settlement accounts with 1000000060.
+      - Customer 100102 in AED is rejected with NO SETTLEMENT ACCOUNT FOR CUSTOMER IN AED.
+      - A settlement account of another customer or currency is replaced by the customer's own account in the deal currency.
+  - id: REQ-WAK-015
+    title: Customer's existing deposits shown to the dealer
+    statement: >-
+      When the customer is entered, the system shall show the dealer a side panel of that
+      customer's other Wakala deposits, live and awaiting authorisation, with reference, currency,
+      principal, maturity and status.
+    type: Usability
+    priority: Medium
+    source: FSD-TRY-07 §6.1
+    acceptance:
+      - Entering Customer 100102 shows the panel Existing Wakala Deposits — National Construction, listing MM/26330/00003 with currency BHD, principal 250000 and maturity 25 FEB 2027.
+      - A deposit awaiting authorisation is listed with its record status.
+      - The deal on the screen is not listed in its own panel.
+  - id: REQ-WAK-016
+    title: Wakala product parameters
+    statement: >-
+      Each Wakala product shall define its category, minimum amount, maximum tenor, permitted
+      currencies and profit-rate band, and deposits booked under a product must exceed the product
+      minimum amount.
+    type: Functional
+    priority: Medium
+    source: BRD-TRY-07 §6.4
+    acceptance:
+      - CORP.WAKALA has category 21026, minimum 10,000, maximum tenor 60 months, currencies BHD, USD, AED and SAR, and profit-rate band 2.00 to 6.00.
+      - GOLD.MARGIN has category 21027, minimum 50,000, maximum tenor 24 months, currency USD only, and band 1.00 to 4.00.
+      - FI.WAKALA has category 21028, minimum 1,000,000, maximum tenor 12 months, currencies USD and BHD, and band 3.00 to 6.50.
+  - id: REQ-WAK-017
+    title: Deal validation performance
+    statement: >-
+      Deal validation shall respond quickly.
+    type: Usability
+    priority: Medium
+    source: BRD-TRY-07 §7.2
+    acceptance:
+      - Validation results are shown to the dealer without noticeable delay.

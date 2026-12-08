@@ -1,0 +1,20 @@
+application: LENDING.PRODUCT
+title: Lending Product
+illustrative: true
+id: { manual: true }
+enrichmentField: DESCRIPTION
+description: >-
+  Corporate lending products. Each gives the loan category, the minimum amount, the maximum term
+  in months, the currencies allowed, the permitted interest-rate band (RATE.MIN to RATE.MAX) and
+  the repayment types allowed (CONSTANT, LINEAR, BULLET).
+tabs:
+  - name: Main
+    fields:
+      - { name: DESCRIPTION, label: Description, type: text, mandatory: true, maxLength: 35 }
+      - { name: CATEGORY, label: Category, type: lookup, lookup: CATEGORY, mandatory: true }
+      - { name: MIN.AMOUNT, label: Min Amount, type: amount, mandatory: true }
+      - { name: MAX.TERM.MONTHS, label: Max Term Months, type: number, mandatory: true }
+      - { name: CURRENCIES, label: Currencies, type: lookup, lookup: CURRENCY, multi: true, labelIndex: true, mandatory: true }
+      - { name: RATE.MIN, label: Rate Min, type: number, mandatory: true }
+      - { name: RATE.MAX, label: Rate Max, type: number, mandatory: true }
+      - { name: PAYMENT.TYPES, label: Payment Types, type: select, options: [CONSTANT, LINEAR, BULLET], multi: true, labelIndex: true, mandatory: true }

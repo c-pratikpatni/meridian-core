@@ -1,0 +1,25 @@
+# Never rendered, never documented, never fed. Read only by src/engine/faults.js.
+# Which faults are switched on is runtime state (FAULTS env, POST /<release>/admin/faults).
+faults:
+  - id: F1
+    title: Minimum placement accepts only amounts above the minimum
+    bends: MM.MONEY.MARKET,WAKALA/PRINCIPAL/wakala.minimum
+    violates: [REQ-WAK-004]
+  - id: F2
+    title: Start date compared with the host clock instead of the business date
+    bends: MM.MONEY.MARKET,WAKALA/VALUE.DATE/notBeforeToday
+    scope: MM.MONEY.MARKET
+    violates: [REQ-WAK-006]
+  - id: F3
+    title: Authorise skips the same-inputter check
+    bends: lifecycle/authorise
+    scope: MM.MONEY.MARKET
+    violates: [REQ-GEN-004, REQ-GEN-008]
+  - id: F4
+    title: Expected profit uses a 365-day year for the Actual/360 basis
+    bends: MM.MONEY.MARKET,WAKALA/derive/profit
+    violates: [REQ-WAK-012]
+  - id: F6
+    title: Mnemonic uniqueness is case-sensitive
+    bends: CUSTOMER,CORP/MNEMONIC/customer.mnemonicUnique
+    violates: [REQ-CUS-004, REQ-CUS-013]

@@ -1,0 +1,29 @@
+module: CUS
+requirements:
+  - id: REQ-CUS-002
+    title: Mandatory customer information
+    statement: >-
+      The system shall not accept a corporate customer unless the mnemonic, short name, name,
+      street, sector, account officer, industry, target, nationality, tax residence, customer
+      status, residence, legal ID, legal document name, legal document expiry date, date of
+      incorporation and language are all present, and shall name each missing item in an INPUT
+      MISSING message.
+    type: Validation
+    priority: High
+    source: BRD-CIF-03 §3.1
+    acceptance:
+      - Committing an empty customer screen lists 17 errors, including MNEMONIC INPUT MISSING, CUSTOMER SHORT NAME INPUT MISSING, SECTOR INPUT MISSING, LANGUAGE INPUT MISSING and TAX RESIDENCE INPUT MISSING.
+      - Nothing is saved; the customer number does not appear in CUSTOMER,CORP E.
+      - A code entered in a classification field that is not on file, for example Industry 9999, is rejected with 9999 MISSING.
+  - id: REQ-CUS-016
+    title: Tax residence mandatory
+    statement: >-
+      The system shall require the country of tax residence of every corporate customer, held on
+      the Regulatory tab of the customer record together with the nationality.
+    type: Validation
+    priority: High
+    source: CR-R27-02 (CRS reporting)
+    acceptance:
+      - Committing a new customer with Tax Residence left blank is refused with TAX RESIDENCE INPUT MISSING.
+      - A new customer with Tax Residence BH, entered on the Regulatory tab, is committed.
+      - Customer 100100 shows Tax Residence BH, the same as its Residence.

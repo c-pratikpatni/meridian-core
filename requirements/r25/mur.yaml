@@ -1,0 +1,509 @@
+module: MUR
+title: Murabaha Finance
+order: 45
+illustrative: true
+intro: >-
+  A Murabaha is a cost-plus sale: the bank buys an asset that the customer has asked for and then
+  sells it to the customer at its cost plus an agreed profit, payable in instalments. It is booked
+  in three maker-checker steps in the Islamic company only: the customer's asset request, the
+  bank's purchase of the asset from a supplier, and the sale to the customer, which creates the
+  finance. This chapter covers the three steps, the finance and the reference tables behind them.
+  The controls in it keep every request within Sharia principles (a permissible asset, a signed
+  promise to purchase, a supplier that is not the customer itself) and within the parameters of the
+  Murabaha product. The purchase must then follow an authorised request, once, with dates and a
+  down payment that make sense, and the sale must follow an authorised purchase of an asset the
+  bank owns and holds: an asset is never sold before it is in the bank's possession. Once a later
+  step refers to a record, the record can no longer be amended.
+requirements:
+  - id: REQ-MUR-001
+    title: Islamic company only
+    statement: >-
+      The system shall allow the Murabaha steps (asset request, asset purchase and Murabaha sale) to
+      be input and authorised only in an Islamic company. Existing records may be viewed from any
+      company.
+    type: Functional
+    priority: High
+    source: BRD-ISL-09 §1.3
+    acceptance:
+      - In HEAD OFFICE, IS.ASSET.REQUEST,MURABAHA I is refused with APPLICATION NOT ALLOWED IN CONVENTIONAL COMPANY.
+      - In ISLAMIC HEAD OFFICE, IS.ASSET.REQUEST,MURABAHA I opens a new request; so does Islamic ▸ Murabaha ▸ Asset Request in the menu.
+      - Request AR/26333/00001 can be opened in See mode from HEAD OFFICE.
+      - In HEAD OFFICE, IS.ASSET.PURCHASE,MURABAHA I and IS.MURABAHA.SALE,MURABAHA I are refused with the same message.
+  - id: REQ-MUR-002
+    title: Asset request reference
+    statement: >-
+      The system shall allocate each new asset request a reference made of AR, the business date in
+      year and day-of-year form and a five-digit sequence for that day.
+    type: Functional
+    priority: Medium
+    source: FSD-ISL-09 §2.1
+    acceptance:
+      - The first request entered on business date 03 DEC 2026 is AR/26337/00001 and the next AR/26337/00002.
+      - The screen title shows the reference and the company, for example Murabaha Asset Request AR/26337/00001 (ISLAMIC HEAD OFFICE).
+      - The new request appears in Islamic ▸ Murabaha ▸ Authorise/Delete Asset Request under that reference until it is authorised.
+  - id: REQ-MUR-003
+    title: Sharia-compliant customers only
+    statement: >-
+      The system shall reject an asset request for a customer that is not Sharia compliant.
+    type: Validation
+    priority: High
+    source: BRD-SHR-02 §3.1
+    acceptance:
+      - Customer 100113 (Gulf Spirits Distribution, Sharia Compliant N) is rejected with CUSTOMER NOT SHARIA COMPLIANT.
+      - Customer 100102 (National Construction, Sharia Compliant Y) is accepted.
+  - id: REQ-MUR-004
+    title: Sharia-permissible assets only
+    statement: >-
+      The system shall reject an asset request whose asset type is not marked Sharia permissible.
+      Gold bullion shall be treated as not permissible, because a deferred sale of gold is not
+      allowed.
+    type: Validation
+    priority: High
+    source: BRD-SHR-02 §4.2
+    acceptance:
+      - Asset type ALCOHOL (Alcoholic Beverages) is rejected with ASSET TYPE NOT SHARIA PERMISSIBLE; so are TOBACCO, PORK and GOLD.BULLION.
+      - Asset types EQUIPMENT, VEHICLES, RAW.MATERIALS, LME.ALUMINIUM, LME.COPPER and BUILDING.MATERIALS are accepted.
+  - id: REQ-MUR-005
+    title: Supplier cannot be the customer
+    statement: >-
+      The system shall reject an asset request whose supplier is a vendor that is also the
+      requesting customer, so that the customer cannot sell the bank an asset the bank then sells
+      back to the customer (an 'Inah sale).
+    type: Validation
+    priority: High
+    source: BRD-SHR-02 §4.4
+    acceptance:
+      - Customer 100105 (Gulf Commodities) with supplier V1005 (Gulf Commodities Trading House, customer 100105) is rejected with SUPPLIER CANNOT BE THE CUSTOMER.
+      - Customer 100102 with supplier V1005 is accepted.
+      - Customer 100105 with supplier V1004 (Thames Metals Brokerage) is accepted.
+  - id: REQ-MUR-006
+    title: Promise to purchase
+    statement: >-
+      The system shall require the customer's promise to purchase to be signed before an asset
+      request is accepted. The promise shall default to not signed.
+    type: Validation
+    priority: High
+    source: BRD-SHR-02 §5.1
+    acceptance:
+      - A new request shows Promise Signed N.
+      - A request with Promise Signed N is rejected with PROMISE TO PURCHASE NOT SIGNED.
+      - The same request with Promise Signed Y is accepted.
+  - id: REQ-MUR-007
+    title: Minimum asset value
+    statement: >-
+      The asset value of a request shall be at least the minimum amount of the selected product; a
+      value equal to the minimum shall be accepted.
+    type: Validation
+    priority: High
+    source: BRD-ISL-09 §3.2
+    acceptance:
+      - A MURABAHA.SME request for 2 units at BHD 5,000.000 (value BHD 10,000.000) is accepted.
+      - The same request at BHD 4,999.999 per unit (value BHD 9,999.998) is rejected with ASSET VALUE BELOW MINIMUM FOR PRODUCT.
+      - A COMMODITY.MURABAHA request of USD 249,999.99 is rejected with the same message; USD 250,000.00 is accepted.
+  - id: REQ-MUR-008
+    title: Currencies permitted by the product
+    statement: >-
+      The request currency shall be one of the currencies permitted for the selected product.
+    type: Validation
+    priority: High
+    source: BRD-ISL-09 §3.3
+    acceptance:
+      - A MURABAHA.SME request in SAR is rejected with CURRENCY NOT ALLOWED FOR PRODUCT.
+      - A COMMODITY.MURABAHA request in BHD is rejected with the same message.
+      - A MURABAHA.CORP request in SAR is accepted.
+  - id: REQ-MUR-009
+    title: Maximum tenor
+    statement: >-
+      The requested tenor, in months, shall not exceed the maximum tenor of the selected product.
+    type: Validation
+    priority: High
+    source: BRD-ISL-09 §3.4
+    acceptance:
+      - A MURABAHA.SME request (maximum 60 months) with Requested Tenor 61 is rejected with TENOR EXCEEDS PRODUCT MAXIMUM; Requested Tenor 60 is accepted.
+      - A MURABAHA.CORP request (maximum 84 months) with Requested Tenor 85 is rejected with the same message.
+      - A COMMODITY.MURABAHA request (maximum 36 months) with Requested Tenor 37 is rejected with the same message.
+  - id: REQ-MUR-010
+    title: Quantity, unit price and tenor above zero
+    statement: >-
+      The quantity, the unit price and the requested tenor of a request shall each be greater than
+      zero.
+    type: Validation
+    priority: Medium
+    source: FSD-ISL-09 §2.4
+    acceptance:
+      - Quantity 0 is rejected with QUANTITY MUST BE GREATER THAN ZERO.
+      - Unit Price 0 is rejected with UNIT PRICE MUST BE GREATER THAN ZERO.
+      - Requested Tenor 0 is rejected with REQUESTED TENOR MUST BE GREATER THAN ZERO.
+  - id: REQ-MUR-011
+    title: Asset value and request stage
+    statement: >-
+      The system shall calculate the asset value as the quantity times the unit price, rounded half
+      up to the decimal places of the request currency, and shall reject a unit price with more
+      decimal places than the currency allows. A new request shall show the stage REQUESTED.
+    type: Calculation
+    priority: High
+    source: FSD-ISL-09 §2.2
+    acceptance:
+      - 3 units at BHD 12,000 give Asset Value 36000.000 and Stage REQUESTED.
+      - 200.5 units at USD 2,450.00 give Asset Value 491225.00.
+      - A USD Unit Price of 1.0005 is rejected with UNIT PRICE TOO MANY DECIMALS FOR CURRENCY.
+      - 0.5 units at BHD 0.001 give Asset Value 0.001 (0.0005 rounded half up).
+  - id: REQ-MUR-012
+    title: Murabaha reference tables
+    statement: >-
+      The system shall hold the asset types, the vendors and the Murabaha products as reference
+      tables. Each asset type shall be marked Sharia permissible or not; a vendor may carry the
+      customer number under which it is also a customer; each product shall define its category,
+      minimum amount, maximum tenor, permitted currencies and profit-rate band.
+    type: Functional
+    priority: Medium
+    source: BRD-ISL-09 §6.4
+    acceptance:
+      - Asset types ALCOHOL, TOBACCO, PORK and GOLD.BULLION are marked not permissible; the other six are permissible.
+      - Vendors V1001 to V1005 exist, and only V1005 carries a customer number (100105).
+      - MURABAHA.SME has category 21060, minimum 10,000, maximum tenor 60 months, currencies BHD and USD, and band 4.00 to 9.00.
+      - MURABAHA.CORP has category 21061, minimum 100,000, maximum tenor 84 months, currencies BHD, USD, SAR and AED, and band 3.00 to 8.00.
+      - COMMODITY.MURABAHA has category 21062, minimum 250,000, maximum tenor 36 months, currency USD only, and band 2.50 to 6.00.
+  - id: REQ-MUR-013
+    title: Amending and reversing a request
+    statement: >-
+      An authorised asset request may be amended until a purchase, authorised or not, refers to it;
+      after that the amendment shall be refused. An asset request shall never be reversed once
+      authorised.
+    type: Functional
+    priority: High
+    source: FSD-ISL-09 §3.1
+    acceptance:
+      - Request AR/26333/00001, which no purchase refers to, can be opened for amendment with IS.ASSET.REQUEST,MURABAHA I AR/26333/00001. View on the Islamic ▸ Murabaha ▸ Murabaha Pipeline row shows it read-only.
+      - Once an asset purchase refers to a request, amending it is refused with ASSET REQUEST ALREADY PURCHASED.
+      - AUTHOR1 reversing an authorised request is refused with EB-FUNT.NOT.ALLOWED.APP.
+  - id: REQ-MUR-014
+    title: Purchase only against an authorised request
+    statement: >-
+      The system shall allow an asset purchase only against an asset request that is authorised,
+      meaning live and with no unauthorised amendment pending. A request that exists only
+      unauthorised, or that has a pending amendment, shall be refused, and a request that does not
+      exist shall be reported as missing.
+    type: Validation
+    priority: High
+    source: FSD-ISL-09 §3.2
+    acceptance:
+      - A purchase on the unauthorised request AR/26336/00001 is rejected with ASSET REQUEST NOT AUTHORISED.
+      - After AR/26333/00001 is amended and left unauthorised, a purchase on it is rejected with ASSET REQUEST NOT AUTHORISED.
+      - A purchase on AR/26999/00009 is rejected with ASSET REQUEST AR/26999/00009 MISSING.
+      - A purchase on the authorised request AR/26333/00001 is accepted.
+  - id: REQ-MUR-015
+    title: One purchase per request
+    statement: >-
+      The system shall allow at most one asset purchase, authorised or not, for an asset request. A
+      second purchase on a request that another purchase holds shall be rejected. The purchase that
+      holds the request may itself be amended.
+    type: Validation
+    priority: High
+    source: FSD-ISL-09 §3.2
+    acceptance:
+      - A purchase on AR/26326/00001, which AP/26329/00001 holds, is rejected with ASSET REQUEST ALREADY PURCHASED.
+      - While a new purchase AP/26337/00001 on AR/26333/00001 awaits authorisation, a second purchase on the same request is rejected with ASSET REQUEST ALREADY PURCHASED.
+      - AP/26337/00001 can be re-opened, changed and committed again without that message.
+  - id: REQ-MUR-016
+    title: Purchase defaults and cost price
+    statement: >-
+      The system shall default the supplier, quantity and unit price of a purchase from its asset
+      request, again whenever the request is changed, and the vendor account from the supplier's
+      payment account. It shall show the customer, currency and asset type of the request and
+      calculate the cost price as the quantity times the unit price, rounded half up to the
+      currency decimal places, plus the additional costs. Additional costs and down payment start
+      at 0, the purchase date at the business date, possession confirmed at N and the stage at
+      PURCHASED.
+    type: Calculation
+    priority: High
+    source: FSD-ISL-09 §3.2
+    acceptance:
+      - A purchase on AR/26333/00001 shows Supplier V1001, Quantity 4, Unit Price 85000.00, Customer 100110, Currency USD and Cost Price 340000.00.
+      - Additional Costs 1500 on that purchase give Cost Price 341500.00.
+      - The Vendor Account is the payment account of V1001, GMB-VND-1001-0001.
+      - Changing the Asset Request to AR/26326/00001 gives Supplier V1002, Quantity 10 and Unit Price 18000.000.
+  - id: REQ-MUR-017
+    title: Purchase and possession dates
+    statement: >-
+      The system shall reject a purchase date in the future, a possession date before the purchase
+      date, and, once possession is confirmed, a possession date in the future. A planned
+      possession date in the future is accepted while possession is not confirmed.
+    type: Validation
+    priority: Medium
+    source: FSD-ISL-09 §3.2
+    acceptance:
+      - Purchase Date 04 DEC 2026, with business date 03 DEC 2026, is rejected with PURCHASE DATE CANNOT BE IN THE FUTURE.
+      - Possession Date 02 DEC 2026 with Purchase Date 03 DEC 2026 is rejected with POSSESSION DATE BEFORE PURCHASE DATE.
+      - Possession Date 05 DEC 2026 with Possession Confirmed Y is rejected with POSSESSION DATE CANNOT BE IN THE FUTURE.
+      - Possession Date 05 DEC 2026 with Possession Confirmed N is accepted.
+  - id: REQ-MUR-018
+    title: Down payment below cost price
+    statement: >-
+      The system shall reject a down payment that is equal to or more than the cost price of the
+      purchase, so that part of the cost is always financed.
+    type: Validation
+    priority: High
+    source: FSD-ISL-09 §3.2
+    acceptance:
+      - On a purchase with Cost Price 340000.00, Down Payment 340000.00 is rejected with DOWN PAYMENT MUST BE LESS THAN COST PRICE.
+      - Down Payment 339999.99 is accepted.
+  - id: REQ-MUR-019
+    title: Purchase supplier is not the customer
+    statement: >-
+      The system shall reject a purchase whose supplier is a vendor registered under the customer
+      number of the request's customer, as on the request itself.
+    type: Validation
+    priority: High
+    source: BRD-SHR-02 §3.4
+    acceptance:
+      - On a new, authorised asset request for customer 100105 with Supplier V1004, a purchase with the Supplier changed to V1005 is rejected with SUPPLIER CANNOT BE THE CUSTOMER.
+      - The same purchase with Supplier V1004 is accepted.
+  - id: REQ-MUR-020
+    title: Authorising a purchase updates the request
+    statement: >-
+      The system shall, when an asset purchase is authorised, move its asset request to the stage
+      PURCHASED with the purchase as its purchase reference, keeping the earlier version of the
+      request in history. A purchase authorised again after an amendment shall not change the
+      request again. If the request was bought by another purchase in the meantime the
+      authorisation shall be refused and rolled back. A purchase can be amended until a sale refers
+      to it, which is how possession is confirmed later, and can never be reversed. The asset
+      request of an authorised purchase cannot be changed, so that no request is left marked as
+      purchased by a purchase that no longer refers to it.
+    type: Functional
+    priority: High
+    source: FSD-ISL-09 §3.3
+    acceptance:
+      - After AP/26337/00001 on AR/26333/00001 is authorised, the request is at version 2 with Stage PURCHASED and Purchase Ref AP/26337/00001, and version 1 is in history.
+      - Amending the purchase to confirm possession and authorising it again leaves the request at version 2 and the purchase at version 2.
+      - Amending purchase AP/26322/00001, which sale MS/26323/00001 refers to, is refused with ASSET ALREADY SOLD; so is amending AP/26335/00001, which the unauthorised sale MS/26336/00001 refers to.
+      - AUTHOR1 reversing an authorised purchase is refused with EB-FUNT.NOT.ALLOWED.APP.
+      - Amending authorised purchase AP/26329/00001 to point at another authorised request is refused with ASSET REQUEST CANNOT BE CHANGED.
+  - id: REQ-MUR-021
+    title: Sale only of an asset in the bank's possession
+    statement: >-
+      The system shall allow a Murabaha sale only on an asset purchase that is authorised, meaning
+      live and with no unauthorised amendment pending, and whose possession is confirmed, so that
+      the bank never sells an asset it does not own and hold. A purchase that does not exist shall
+      be reported as missing.
+    type: Validation
+    priority: High
+    source: BRD-SHR-02 §5.3
+    acceptance:
+      - A sale on an authorised purchase with Possession Confirmed N is rejected with ASSET NOT IN BANK POSSESSION.
+      - A sale on a purchase that exists only unauthorised is rejected with the same message.
+      - After AP/26329/00001 is amended and left unauthorised, a sale on it is rejected with the same message.
+      - A sale on AP/26999/00009 is rejected with ASSET PURCHASE AP/26999/00009 MISSING.
+      - A sale on AP/26329/00001 (authorised, Possession Confirmed Y) is accepted.
+  - id: REQ-MUR-022
+    title: One sale per purchase
+    statement: >-
+      The system shall allow at most one Murabaha sale, authorised or not, for an asset purchase. A
+      sale on a purchase that is already sold, or that another sale holds, shall be rejected. The
+      sale that holds the purchase may itself be changed while it awaits authorisation.
+    type: Validation
+    priority: High
+    source: FSD-ISL-09 §3.4
+    acceptance:
+      - A sale on AP/26322/00001, sold by MS/26323/00001, is rejected with ASSET ALREADY SOLD.
+      - While a new sale MS/26337/00001 on AP/26329/00001 awaits authorisation, a second sale on the same purchase is rejected with ASSET ALREADY SOLD.
+      - MS/26337/00001 can be re-opened, changed to Profit Rate 5.50 and committed again, giving Profit Amount 35750.000.
+  - id: REQ-MUR-023
+    title: Sale defaults and carried values
+    statement: >-
+      The system shall show on a sale the customer, currency, cost price, down payment and
+      possession date of its purchase. The sale date shall default to the business date, the tenor
+      to the requested tenor of the asset request (again whenever the purchase is changed), the
+      repayment frequency to M, the first repayment date to one repayment period after the sale
+      date (again whenever the sale date or the frequency is changed), the settlement account to
+      the customer's account in the currency, the charity undertaking to N and the finance
+      reference to NEW until the sale is committed.
+    type: Functional
+    priority: High
+    source: FSD-ISL-09 §3.4
+    acceptance:
+      - A sale on AP/26329/00001 shows Customer 100102, Currency BHD, Cost Price 182500.000, Down Payment 20000.000 and Possession Date 26 NOV 2026.
+      - It shows Sale Date 03 DEC 2026, Tenor 48, Repayment Freq M, First Repay Date 03 JAN 2027, Settlement Account 1000000060 and Finance Ref NEW.
+      - Changing the Repayment Freq to Q gives First Repay Date 03 MAR 2027; changing the Sale Date to 10 DEC 2026 gives 10 JAN 2027.
+      - A First Repay Date typed as 15 JAN 2027 is kept when another field is changed.
+  - id: REQ-MUR-024
+    title: Sale and first repayment dates
+    statement: >-
+      The system shall reject a sale date before the possession date of the purchase or before the
+      business date, and a first repayment date that is not after the sale date. When possession was
+      confirmed without a possession date, the purchase date shall stand for the possession date.
+    type: Validation
+    priority: High
+    source: BRD-SHR-02 §5.4
+    acceptance:
+      - On AP/26329/00001 (possession 26 NOV 2026), Sale Date 25 NOV 2026 is rejected with SALE DATE BEFORE POSSESSION DATE and SALE DATE CANNOT BE IN THE PAST.
+      - Sale Date 04 DEC 2026 is accepted.
+      - First Repay Date equal to the Sale Date is rejected with FIRST REPAYMENT DATE MUST BE AFTER SALE DATE.
+      - On a purchase authorised with Possession Confirmed Y, no possession date and Purchase Date 01 DEC 2026, Sale Date 30 NOV 2026 is rejected with SALE DATE BEFORE POSSESSION DATE and SALE DATE CANNOT BE IN THE PAST.
+  - id: REQ-MUR-025
+    title: Tenor and repayment frequency
+    statement: >-
+      The tenor of a sale, in months, shall be greater than zero, a whole number of repayment
+      periods (one month for M, three months for Q) and no more than the maximum tenor of the
+      product of the asset request.
+    type: Validation
+    priority: High
+    source: BRD-ISL-09 §3.4
+    acceptance:
+      - Tenor 10 with Repayment Freq Q is rejected with TENOR NOT A MULTIPLE OF REPAYMENT FREQUENCY; Tenor 12 with Q is accepted.
+      - On AP/26329/00001 (MURABAHA.CORP, maximum 84 months) Tenor 90 is rejected with TENOR EXCEEDS PRODUCT MAXIMUM; Tenor 84 is accepted.
+      - Tenor 0 is rejected with TENOR MUST BE GREATER THAN ZERO.
+  - id: REQ-MUR-026
+    title: Profit rate
+    statement: >-
+      The profit rate of a sale shall be greater than zero. A rate outside the rate band of the
+      product of the asset request shall raise an override that only a senior authoriser can
+      approve.
+    type: Validation
+    priority: High
+    source: BRD-ISL-09 §3.5
+    acceptance:
+      - Profit Rate 0 is rejected with PROFIT RATE MUST BE GREATER THAN ZERO.
+      - On a MURABAHA.CORP sale (band 3.00 to 8.00), Profit Rate 8.50 raises the override PROFIT RATE OUTSIDE PERMITTED RANGE; 8.00 raises none.
+      - AUTHOR1 authorising that sale is refused with OVERRIDE REQUIRES SENIOR AUTHORISER; SUPER1 authorises it.
+  - id: REQ-MUR-027
+    title: Late payment charity undertaking
+    statement: >-
+      The system shall require the customer's undertaking to give any late payment charge to
+      charity before a sale is accepted, since the bank may not profit from late payment. The
+      undertaking shall default to N.
+    type: Validation
+    priority: High
+    source: BRD-SHR-02 §5.6
+    acceptance:
+      - A new sale shows Charity Undertaking N.
+      - A sale with Charity Undertaking N is rejected with LATE PAYMENT CHARITY UNDERTAKING REQUIRED; with Y it is accepted.
+  - id: REQ-MUR-028
+    title: Settlement account for the sale
+    statement: >-
+      The system shall reject a sale when the customer has no live account in the currency of the
+      sale, from which the instalments would be settled.
+    type: Validation
+    priority: Medium
+    source: FSD-ISL-09 §3.4
+    acceptance:
+      - A BHD sale for customer 100102 defaults the Settlement Account to 1000000060.
+      - Without a live BHD account for the customer, the sale is rejected with NO SETTLEMENT ACCOUNT FOR CUSTOMER IN BHD.
+  - id: REQ-MUR-029
+    title: Financed amount, profit, sale price and instalments
+    statement: >-
+      The system shall calculate the financed amount as the cost price less the down payment, and
+      the profit, sale price, number of instalments, instalment amount and maturity date from the
+      profit method, profit rate, tenor, repayment frequency and first repayment date, rounded half
+      up to the currency decimal places. Flat profit is the financed amount times the rate times the
+      tenor in years; reducing profit is charged each period on the principal still outstanding, at
+      the rate times the period in years, with a level instalment. The sale price is the financed
+      amount plus the profit. Instalments fall one repayment period apart from the first repayment
+      date, and the maturity date is the last of them.
+    type: Calculation
+    priority: High
+    source: FSD-ISL-09 §4.1
+    acceptance:
+      - On AP/26329/00001 the Financed Amount is BHD 162500.000.
+      - FLAT at 5.00 over 48 months, monthly, gives Profit Amount 32500.000, Sale Price 195000.000, 48 instalments of 4062.500, First Repay Date 03 JAN 2027 and Maturity Date 03 DEC 2030.
+      - On AP/26335/00001 (Financed Amount USD 450000.00), REDUCING at 4.75 over 12 months, quarterly, gives Profit Amount 13438.23, Sale Price 463438.23, 4 instalments of 115859.56 and Maturity Date 03 DEC 2027.
+      - While the profit method is blank, the profit, sale price, instalments and maturity date are blank.
+  - id: REQ-MUR-030
+    title: Authorising a sale creates the finance
+    statement: >-
+      The system shall give a sale its finance reference when it is committed, made of AA, the
+      business date in year and day-of-year form and five characters from the same sequence as
+      loan arrangements, so that a finance and a loan never share a reference. When the sale is
+      authorised it shall create the Murabaha finance under that reference, with status CURRENT,
+      the request, purchase and sale it came from, the terms of the sale and its audit trail, and
+      shall move the purchase to stage SOLD with the sale as its sale reference and the request to
+      stage FINANCED, keeping the earlier versions in history. If the finance already exists, or the
+      asset was sold or left the bank's possession in the meantime, the authorisation shall be
+      refused and rolled back.
+    type: Functional
+    priority: High
+    source: FSD-ISL-09 §4.2
+    acceptance:
+      - The first sale committed on business date 03 DEC 2026 gets Finance Ref AA2633700001; a new loan committed afterwards gets arrangement AA2633700002.
+      - After that sale on AP/26329/00001 is authorised, finance AA2633700001 exists with Fin Status CURRENT and the sale's terms, the purchase is at version 2 with Stage SOLD, and request AR/26326/00001 is at version 3 with Stage FINANCED.
+      - AUTHOR1 authorising the unauthorised sale MS/26336/00001 creates finance AA26336E0005 with Sale Price 463438.23.
+      - If finance AA2633700001 already exists, authorising the sale is refused with FINANCE AA2633700001 ALREADY CREATED and the sale stays unauthorised.
+  - id: REQ-MUR-031
+    title: Murabaha finance is see-only
+    statement: >-
+      The system shall show a Murabaha finance in See mode only; it cannot be input, amended,
+      authorised or reversed by a user.
+    type: Functional
+    priority: Medium
+    source: FSD-ISL-09 §4.3
+    acceptance:
+      - ISLAMIC.FINANCE I AA26323D0004 is refused with EB-FUNT.NOT.ALLOWED.APP.
+      - ISLAMIC.FINANCE S AA26323D0004 shows Fin Status CURRENT.
+  - id: REQ-MUR-032
+    title: No amendment once a later step refers to a record
+    statement: >-
+      An authorised sale shall never be amended or reversed, since its finance exists. An amendment
+      of a request or purchase that was entered before a later step came to refer to it shall be
+      refused when it is authorised, as it would be when entered.
+    type: Functional
+    priority: High
+    source: FSD-ISL-09 §3.5
+    acceptance:
+      - Amending sale MS/26323/00001 is refused with FINANCE AA26323D0004 ALREADY CREATED.
+      - AUTHOR1 reversing sale MS/26323/00001 is refused with EB-FUNT.NOT.ALLOWED.APP.
+      - An amendment of AP/26329/00001 left unauthorised, then referred to by a sale that INPUTTER2 puts on hold, is refused on authorisation with ASSET ALREADY SOLD, and the purchase keeps its authorised values.
+      - An amendment of AR/26333/00001 left unauthorised, then referred to by a purchase that INPUTTER2 puts on hold, is refused on authorisation with ASSET REQUEST ALREADY PURCHASED; once that purchase is deleted, the amendment is authorised.
+  - id: REQ-MUR-033
+    title: Authorise and delete each Murabaha step from the menu
+    statement: >-
+      The system shall list the unauthorised asset requests, asset purchases and Murabaha sales in
+      one Authorise/Delete screen for each step, reached from the Murabaha group of the Islamic
+      menu. Each row opens its record in the version of its step, to be authorised or deleted.
+    type: Functional
+    priority: High
+    source: FSD-ISL-09 §5.1
+    acceptance:
+      - Islamic ▸ Murabaha ▸ Authorise/Delete Asset Request lists AR/26336/00001.
+      - Islamic ▸ Murabaha ▸ Authorise/Delete Murabaha Sale lists MS/26336/00001.
+      - Islamic ▸ Murabaha ▸ Authorise/Delete Asset Purchase lists no record while no purchase awaits authorisation.
+      - The Murabaha group appears in the Islamic column of the menu only.
+  - id: REQ-MUR-034
+    title: Murabaha finances and their schedule
+    statement: >-
+      The system shall list the live Murabaha finances by customer, product, currency or reference,
+      and show for any finance its instalment schedule: due date, principal, profit, instalment
+      and the deferred sale price still outstanding. The schedule shall be worked out from the
+      terms stored on the finance. An unknown finance shall be refused with RECORD NOT FOUND and a
+      blank reference with ID INPUT MISSING.
+    type: Functional
+    priority: High
+    source: FSD-ISL-09 §5.2
+    acceptance:
+      - Islamic ▸ Murabaha ▸ Murabaha Finances lists AA26323D0004 for customer 100111.
+      - The Schedule action on that row shows 24 instalments; the first falls on 19 DEC 2026 with principal 2083.333, profit 250.000, instalment 2333.333 and outstanding 53666.667.
+      - Islamic ▸ Murabaha ▸ Murabaha Schedule with AA99999Z9999 entered in the ID field (or `ENQ MURABAHA.SCHEDULE @ID EQ AA99999Z9999` on the command line) is refused with RECORD NOT FOUND, and a blank ID field with ID INPUT MISSING.
+  - id: REQ-MUR-035
+    title: Murabaha pipeline
+    statement: >-
+      The system shall show every asset request, authorised or not, with the stage it has reached,
+      worked out from the records themselves: request unauthorised, requested, purchase
+      unauthorised, purchased, sale unauthorised or financed. It may be narrowed by customer or
+      request reference only; any other selection shall be refused with the message <FIELD> INVALID FIELD.
+    type: Functional
+    priority: Medium
+    source: FSD-ISL-09 §5.3
+    acceptance:
+      - Islamic ▸ Murabaha ▸ Murabaha Pipeline lists AR/26320/00001 FINANCED, AR/26326/00001 PURCHASED, AR/26333/00001 REQUESTED, AR/26334/00001 SALE UNAUTHORISED and AR/26336/00001 REQUEST UNAUTHORISED.
+      - Selecting customer 100102 lists AR/26326/00001 and AR/26336/00001 only.
+      - Typing ENQ MURABAHA.PIPELINE STAGE EQ FINANCED on the command line (the selection screen offers only customer and reference) is refused with STAGE INVALID FIELD.
+  - id: REQ-MUR-036
+    title: Murabaha finances on the customer position
+    statement: >-
+      The system shall show the customer's live Murabaha finances on the customer position, after
+      the loans, with product, currency, sale price, instalment, maturity date and status.
+    type: Functional
+    priority: Medium
+    source: FSD-ISL-09 §5.4
+    acceptance:
+      - Customer Position for 100111 shows a Murabaha Finances section with AA26323D0004.
+      - Customer Position for 100100 shows the section empty.

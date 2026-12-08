@@ -1,0 +1,87 @@
+application: CUSTOMER
+version: CORP
+title: Corporate Customer
+id: { format: "{SEQ}", start: 100300 }
+enrichmentField: SHORT.NAME
+hooks: customer
+reqs: [REQ-CUS-001, REQ-CUS-002, REQ-CUS-011, REQ-CUS-012, REQ-CUS-014]
+description: >-
+  Corporate customers (CIF). Customers are shared across companies. Entering SECTOR defaults
+  Industry, Target, Nationality, Residence and Customer Status; a prohibited Industry forces
+  Sharia Compliant to N.
+tabs:
+  - name: Customer
+    fields:
+      - name: MNEMONIC
+        label: Mnemonic
+        type: text
+        mandatory: true
+        rules:
+          - { check: minLength, n: 3, req: REQ-CUS-003 }
+          - { check: maxLength, n: 10, req: REQ-CUS-003 }
+          - { check: firstAlpha, req: REQ-CUS-003 }
+          - { check: customer.mnemonicUnique, caseInsensitive: true, req: [REQ-CUS-004, REQ-CUS-013] }
+      - { name: SHORT.NAME, label: GB Short Name, type: text, multi: true, mandatory: true, maxLength: 35 }
+      - { name: NAME.1, label: GB Name 1, type: text, multi: true, mandatory: true, maxLength: 35 }
+      - { name: NAME.2, label: GB Name 2, type: text, multi: true, maxLength: 35 }
+      - { name: STREET, label: GB Street, type: text, multi: true, mandatory: true, maxLength: 35 }
+      - { name: ADDRESS, label: GB Address, type: text, multi: true, sub: true, labelIndex: true, maxLength: 35 }
+      - { name: TOWN.COUNTRY, label: GB Town Country, type: text, multi: true, maxLength: 35 }
+      - { name: POST.CODE, label: GB Post Code, type: text, multi: true, maxLength: 35 }
+      - { name: COUNTRY, label: GB Country, type: text, multi: true, maxLength: 35 }
+      - name: RELATION.CODE
+        label: Relation Code
+        type: lookup
+        lookup: RELATION
+        multi: true
+        labelIndex: true
+        rules: [{ check: bothOrNeither, other: REL.CUSTOMER, req: REQ-CUS-005 }]
+      - name: REL.CUSTOMER
+        label: Rel Customer
+        type: lookup
+        lookup: CUSTOMER
+        multi: true
+        labelIndex: true
+        rules: [{ check: customer.notSelf, req: REQ-CUS-006 }]
+      - { name: SECTOR, label: Sector, type: lookup, lookup: SECTOR, mandatory: true, hot: true }
+      - { name: ACCOUNT.OFFICER, label: Account Officer, type: lookup, lookup: DEPT.ACCT.OFFICER, mandatory: true }
+      - { name: INDUSTRY, label: Industry, type: lookup, lookup: INDUSTRY, mandatory: true, hot: true }
+      - { name: TARGET, label: Target, type: lookup, lookup: TARGET, mandatory: true }
+      - { name: NATIONALITY, label: Nationality, type: lookup, lookup: COUNTRY, mandatory: true }
+      - { name: CUSTOMER.STATUS, label: Customer Status, type: lookup, lookup: CUSTOMER.STATUS, mandatory: true }
+      - { name: RESIDENCE, label: Residence, type: lookup, lookup: COUNTRY, mandatory: true }
+      - { name: LEGAL.ID, label: Legal ID, type: text, multi: true, labelIndex: true, mandatory: true, maxLength: 20 }
+      - name: LEGAL.DOC.NAME
+        label: Legal Doc Name
+        type: select
+        options: [COMMERCIAL.REG, TRADE.LICENCE, CPR]
+        optionLabels: { COMMERCIAL.REG: Commercial Registration, TRADE.LICENCE: Trade Licence, CPR: CPR Card }
+        multi: true
+        labelIndex: true
+        mandatory: true
+      - { name: LEGAL.HOLDER.NAME, label: Legal Holder Name, type: text, multi: true, labelIndex: true, maxLength: 35 }
+      - { name: LEGAL.ISS.AUTH, label: Legal Iss Auth, type: text, multi: true, labelIndex: true, maxLength: 35 }
+      - { name: LEGAL.ISS.DATE, label: Legal Iss Date, type: date, multi: true, labelIndex: true }
+      - name: LEGAL.EXP.DATE
+        label: Legal Exp Date
+        type: date
+        multi: true
+        labelIndex: true
+        mandatory: true
+        rules:
+          - { check: after, than: LEGAL.ISS.DATE, error: LEGAL EXP DATE MUST BE GREATER THAN ISSUE DATE, req: REQ-CUS-007 }
+          - { check: beforeToday, override: LEGAL DOCUMENT EXPIRED, req: REQ-CUS-008 }
+      - { name: OFF.PHONE, label: Off Phone, type: text, multi: true, labelIndex: true, maxLength: 20 }
+      - { name: BIRTH.INCORP.DATE, label: Birth Incorp Date, type: date, mandatory: true, rules: [{ check: notFuture, req: REQ-CUS-009 }] }
+      - { name: LANGUAGE, label: Language, type: lookup, lookup: LANGUAGE, mandatory: true }
+      - name: POSTING.RESTRICT
+        label: Posting Restrict
+        type: select
+        options: ["1", "2", "9"]
+        optionLabels: { "1": Debit block, "2": Credit block, "9": Full block }
+        multi: true
+        labelIndex: true
+      - { name: SHARIA.COMPLIANT, label: Sharia Compliant, type: radio, options: [Y, N] }
+      - { name: ISLAMIC.CUSTOMER, label: Islamic Customer, type: radio, options: [Y, N], default: N }
+rules:
+  - { check: customer.duplicate, override: POSSIBLE DUPLICATE CUSTOMER <id>, req: REQ-CUS-010 }

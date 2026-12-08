@@ -1,0 +1,9 @@
+application: CUSTOMER.STATUS
+title: Customer Status
+id: { manual: true }
+enrichmentField: DESCRIPTION
+description: Customer status codes.
+tabs:
+  - name: Main
+    fields:
+      - { name: DESCRIPTION, label: Description, type: text, mandatory: true, maxLength: 35 }

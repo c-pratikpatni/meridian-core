@@ -1,0 +1,14 @@
+# Business date (TODAY) and sequence starts for release r25.
+# sequences: { "<APP>:<resolved prefix>": <next value to allocate> }
+today: 20261203
+sequences:
+  "CUSTOMER:": 100300
+  # Wakala deals booked today (20261203 = julian 26337) start at MM/26337/00001.
+  "MM.MONEY.MARKET:MM/26337/": 1
+  # Lending activities and arrangements booked today start at AAACT2633700001 / AA2633700001.
+  "AA.ARRANGEMENT.ACTIVITY:AAACT26337": 1
+  "AA.ARRANGEMENT:AA26337": 1
+  # Murabaha steps booked today start at AR/26337/00001, AP/26337/00001 and MS/26337/00001.
+  "IS.ASSET.REQUEST:AR/26337/": 1
+  "IS.ASSET.PURCHASE:AP/26337/": 1
+  "IS.MURABAHA.SALE:MS/26337/": 1

@@ -1,0 +1,12 @@
+# Product categories for accounts and deals.
+application: CATEGORY
+records:
+  - { id: "1001", DESCRIPTION: Current Account }
+  - { id: "21026", DESCRIPTION: Customer Wakala Deposits }
+  - { id: "21027", DESCRIPTION: Gold Margin Wakala }
+  - { id: "21028", DESCRIPTION: Interbank Wakala }
+  - { id: "21050", DESCRIPTION: Corporate Term Loans }
+  - { id: "21055", DESCRIPTION: Bridge Loans }
+  - { id: "21060", DESCRIPTION: SME Murabaha }
+  - { id: "21061", DESCRIPTION: Corporate Murabaha }
+  - { id: "21062", DESCRIPTION: Commodity Murabaha }

@@ -1,0 +1,36 @@
+# One current account (category 1001) per live customer in BHD and USD. Ids come from the
+# ACCOUNT allocator in file order (10 digits, mod-11 check digit), so they are deterministic.
+# Accounts of Islamic customers belong to BH0010002 (ISLAMIC HEAD OFFICE).
+application: ACCOUNT
+allocateIds: true
+records:
+  - { CUSTOMER: "100100", CATEGORY: "1001", CURRENCY: BHD, ACCOUNT.TITLE.1: "Gulf Petrochem Trading WLL", SHORT.TITLE: "Gulf Petrochem Trading", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100100", CATEGORY: "1001", CURRENCY: USD, ACCOUNT.TITLE.1: "Gulf Petrochem Trading WLL", SHORT.TITLE: "Gulf Petrochem Trading", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100101", CATEGORY: "1001", CURRENCY: BHD, ACCOUNT.TITLE.1: "Bahrain Aluminium Smelting Co.", SHORT.TITLE: "Bahrain Aluminium Smelting", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100101", CATEGORY: "1001", CURRENCY: USD, ACCOUNT.TITLE.1: "Bahrain Aluminium Smelting Co.", SHORT.TITLE: "Bahrain Aluminium Smelting", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100102", CATEGORY: "1001", CURRENCY: BHD, ACCOUNT.TITLE.1: "National Construction Contracting", SHORT.TITLE: "National Construction", CO.CODE: BH0010002 }
+  - { CUSTOMER: "100102", CATEGORY: "1001", CURRENCY: USD, ACCOUNT.TITLE.1: "National Construction Contracting", SHORT.TITLE: "National Construction", CO.CODE: BH0010002 }
+  - { CUSTOMER: "100103", CATEGORY: "1001", CURRENCY: BHD, ACCOUNT.TITLE.1: "Arabian Oil Services Affiliate", SHORT.TITLE: "Arabian Oil Services", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100103", CATEGORY: "1001", CURRENCY: USD, ACCOUNT.TITLE.1: "Arabian Oil Services Affiliate", SHORT.TITLE: "Arabian Oil Services", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100104", CATEGORY: "1001", CURRENCY: BHD, ACCOUNT.TITLE.1: "Manama Real Estate Developers", SHORT.TITLE: "Manama Real Estate", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100104", CATEGORY: "1001", CURRENCY: USD, ACCOUNT.TITLE.1: "Manama Real Estate Developers", SHORT.TITLE: "Manama Real Estate", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100105", CATEGORY: "1001", CURRENCY: BHD, ACCOUNT.TITLE.1: "Gulf Commodities Trading House", SHORT.TITLE: "Gulf Commodities", CO.CODE: BH0010002 }
+  - { CUSTOMER: "100105", CATEGORY: "1001", CURRENCY: USD, ACCOUNT.TITLE.1: "Gulf Commodities Trading House", SHORT.TITLE: "Gulf Commodities", CO.CODE: BH0010002 }
+  - { CUSTOMER: "100106", CATEGORY: "1001", CURRENCY: BHD, ACCOUNT.TITLE.1: "Al Waha Food Importers WLL", SHORT.TITLE: "Al Waha Food Importers", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100106", CATEGORY: "1001", CURRENCY: USD, ACCOUNT.TITLE.1: "Al Waha Food Importers WLL", SHORT.TITLE: "Al Waha Food Importers", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100107", CATEGORY: "1001", CURRENCY: BHD, ACCOUNT.TITLE.1: "Ministry of Works", SHORT.TITLE: "Ministry of Works Projects", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100107", CATEGORY: "1001", CURRENCY: USD, ACCOUNT.TITLE.1: "Ministry of Works", SHORT.TITLE: "Ministry of Works Projects", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100108", CATEGORY: "1001", CURRENCY: BHD, ACCOUNT.TITLE.1: "Nile Commercial Bank S.A.E.", SHORT.TITLE: "Nile Commercial Bank", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100108", CATEGORY: "1001", CURRENCY: USD, ACCOUNT.TITLE.1: "Nile Commercial Bank S.A.E.", SHORT.TITLE: "Nile Commercial Bank", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100109", CATEGORY: "1001", CURRENCY: BHD, ACCOUNT.TITLE.1: "Bosphorus Islamic Bank A.S.", SHORT.TITLE: "Bosphorus Islamic Bank", CO.CODE: BH0010002 }
+  - { CUSTOMER: "100109", CATEGORY: "1001", CURRENCY: USD, ACCOUNT.TITLE.1: "Bosphorus Islamic Bank A.S.", SHORT.TITLE: "Bosphorus Islamic Bank", CO.CODE: BH0010002 }
+  - { CUSTOMER: "100110", CATEGORY: "1001", CURRENCY: BHD, ACCOUNT.TITLE.1: "Indus Power & Water SPV", SHORT.TITLE: "Indus Power & Water", CO.CODE: BH0010002 }
+  - { CUSTOMER: "100110", CATEGORY: "1001", CURRENCY: USD, ACCOUNT.TITLE.1: "Indus Power & Water SPV", SHORT.TITLE: "Indus Power & Water", CO.CODE: BH0010002 }
+  - { CUSTOMER: "100111", CATEGORY: "1001", CURRENCY: BHD, ACCOUNT.TITLE.1: "Dilmun Logistics WLL", SHORT.TITLE: "Dilmun Logistics", CO.CODE: BH0010002 }
+  - { CUSTOMER: "100111", CATEGORY: "1001", CURRENCY: USD, ACCOUNT.TITLE.1: "Dilmun Logistics WLL", SHORT.TITLE: "Dilmun Logistics", CO.CODE: BH0010002 }
+  - { CUSTOMER: "100112", CATEGORY: "1001", CURRENCY: BHD, ACCOUNT.TITLE.1: "Seef Healthcare Group BSC (c)", SHORT.TITLE: "Seef Healthcare Group", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100112", CATEGORY: "1001", CURRENCY: USD, ACCOUNT.TITLE.1: "Seef Healthcare Group BSC (c)", SHORT.TITLE: "Seef Healthcare Group", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100113", CATEGORY: "1001", CURRENCY: BHD, ACCOUNT.TITLE.1: "Gulf Spirits Distribution WLL", SHORT.TITLE: "Gulf Spirits Distribution", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100113", CATEGORY: "1001", CURRENCY: USD, ACCOUNT.TITLE.1: "Gulf Spirits Distribution WLL", SHORT.TITLE: "Gulf Spirits Distribution", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100114", CATEGORY: "1001", CURRENCY: BHD, ACCOUNT.TITLE.1: "Pearl Tobacco Importers WLL", SHORT.TITLE: "Pearl Tobacco Importers", CO.CODE: BH0010001 }
+  - { CUSTOMER: "100114", CATEGORY: "1001", CURRENCY: USD, ACCOUNT.TITLE.1: "Pearl Tobacco Importers WLL", SHORT.TITLE: "Pearl Tobacco Importers", CO.CODE: BH0010001 }

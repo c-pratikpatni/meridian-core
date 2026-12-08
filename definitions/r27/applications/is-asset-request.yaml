@@ -1,0 +1,16 @@
+# R27 change to the Murabaha asset request: the Sharia supervisory board's approval reference is
+# mandatory, entered after the promise to purchase.
+patch: IS.ASSET.REQUEST,MURABAHA
+set:
+  description: >-
+    First step of a Murabaha: the customer asks the bank to buy an asset and promises to buy it from
+    the bank once the bank owns it. Entered in the Islamic company only. The asset value is the
+    quantity times the unit price, rounded to the currency decimals. The customer must be Sharia
+    compliant, the asset type permissible, the supplier not the customer itself, the promise to
+    purchase signed, the Sharia approval reference given, and the value, currency and tenor within
+    the product. The request is amended freely until a purchase refers to it and can never be
+    reversed.
+addFields:
+  - tab: Request
+    after: PROMISE.SIGNED
+    field: { name: SHARIA.APPROVAL.REF, label: Sharia Approval Ref, type: text, maxLength: 20, mandatory: true, req: REQ-MUR-037 }

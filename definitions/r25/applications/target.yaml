@@ -1,0 +1,9 @@
+application: TARGET
+title: Target
+id: { manual: true }
+enrichmentField: DESCRIPTION
+description: Marketing targets (segments) for customers.
+tabs:
+  - name: Main
+    fields:
+      - { name: DESCRIPTION, label: Description, type: text, mandatory: true, maxLength: 35 }

@@ -1,0 +1,6 @@
+# Customer languages.
+application: LANGUAGE
+records:
+  - { id: "1", DESCRIPTION: English }
+  - { id: "2", DESCRIPTION: Arabic }
+  - { id: "3", DESCRIPTION: French }

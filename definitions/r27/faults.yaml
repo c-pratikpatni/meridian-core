@@ -1,0 +1,7 @@
+# Never rendered, never documented, never fed. Read only by src/engine/faults.js.
+# R27 inherits r25's faults and adds F5.
+faults:
+  - id: F5
+    title: Holiday maturity override never raised
+    bends: MM.MONEY.MARKET,WAKALA/MATURITY.DATE/wakala.holiday
+    violates: [REQ-WAK-009]

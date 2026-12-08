@@ -1,0 +1,6 @@
+# Release R27: the upgrade under test, built on R25. Everything not given here (bank name, the
+# engine-wide requirement links, menus, enquiries, other applications) is inherited from r25.
+name: r27
+label: R27
+base: r25
+toolbar: { VALIDATE: Validate }

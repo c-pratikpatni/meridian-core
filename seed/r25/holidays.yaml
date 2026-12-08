@@ -1,0 +1,15 @@
+# Bahrain public holidays 2026-2027 (weekends, Friday and Saturday, are implicit).
+# The 2027 Islamic holidays depend on the moon sighting: their dates are approximate.
+application: HOLIDAY
+records:
+  - { id: "20261216", DESCRIPTION: National Day }
+  - { id: "20261217", DESCRIPTION: National Day }
+  - { id: "20270101", DESCRIPTION: New Year's Day }
+  - { id: "20270310", DESCRIPTION: Eid al-Fitr (approximate) }
+  - { id: "20270311", DESCRIPTION: Eid al-Fitr (approximate) }
+  - { id: "20270501", DESCRIPTION: Labour Day }
+  - { id: "20270516", DESCRIPTION: Arafat Day (approximate) }
+  - { id: "20270517", DESCRIPTION: Eid al-Adha (approximate) }
+  - { id: "20270518", DESCRIPTION: Eid al-Adha (approximate) }
+  - { id: "20270606", DESCRIPTION: Islamic New Year (approximate) }
+  - { id: "20270615", DESCRIPTION: Ashura (approximate) }

@@ -1,0 +1,15 @@
+# Live accounts. Reached by ENQ ACCOUNT.LIST and by ACCOUNT,CORP L.
+name: ACCOUNT.LIST
+title: Accounts
+application: ACCOUNT
+file: LIVE
+columns:
+  - { field: "@ID", label: Account }
+  - { field: CUSTOMER, label: Customer }
+  - { field: CATEGORY, label: Category }
+  - { field: CURRENCY, label: Currency }
+  - { field: SHORT.TITLE, label: Short Title }
+  - { field: CO.CODE, label: Company }
+selection: ["@ID", CUSTOMER, CURRENCY, CATEGORY]
+drilldowns: [View]
+open: ACCOUNT,CORP

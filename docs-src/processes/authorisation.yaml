@@ -1,0 +1,14 @@
+title: Authorising a record
+intro: Every record entered in the system waits for a second user, who must not be the user who entered it. The same steps apply to every application; the enquiry named below is for customers.
+steps:
+  - role: INPUTTER
+    command: "CUSTOMER,CORP I F3"
+    text: Enter and commit a record. It is saved as awaiting authorisation.
+  - role: AUTHORISER
+    command: "ENQ CUSTOMER.UNAUTH"
+    text: Open the list of records awaiting authorisation and select the record.
+  - role: AUTHORISER
+    text: Review the details, then authorise. An authoriser cannot authorise a record they entered themselves.
+  - role: INPUTTER
+    command: "ENQ CUSTOMER.LIST"
+    text: Find the record to confirm it is now live.

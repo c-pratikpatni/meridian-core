@@ -1,0 +1,4 @@
+# R27: the CORP.WAKALA minimum placement rises from 10,000 to 25,000.
+application: WAKALA.PRODUCT
+records:
+  - { id: CORP.WAKALA, MIN.AMOUNT: "25000" }

@@ -1,0 +1,14 @@
+# Live corporate customers ("Find Customer"). Reached by ENQ CUSTOMER.LIST and by CUSTOMER,CORP L.
+name: CUSTOMER.LIST
+title: Customers
+application: CUSTOMER
+file: LIVE
+columns:
+  - { field: "@ID", label: ID }
+  - { field: MNEMONIC, label: Mnemonic }
+  - { field: SHORT.NAME, label: Short Name }
+  - { field: SECTOR, label: Sector }
+  - { field: SHARIA.COMPLIANT, label: Sharia }
+selection: ["@ID", MNEMONIC, SHORT.NAME, SECTOR]
+drilldowns: [View]
+open: CUSTOMER,CORP

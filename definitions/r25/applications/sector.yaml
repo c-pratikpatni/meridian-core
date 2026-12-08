@@ -1,0 +1,18 @@
+application: SECTOR
+title: Sector
+id: { manual: true }
+enrichmentField: DESCRIPTION
+reqs: [REQ-GEN-004, REQ-GEN-009, REQ-CUS-011]
+description: >-
+  Customer sectors. The DEFAULT.* fields are the values a new customer in the sector gets when
+  those fields are blank.
+tabs:
+  - name: Main
+    fields:
+      - { name: DESCRIPTION, label: Description, type: text, mandatory: true, maxLength: 35 }
+      - { name: SHORT.NAME, label: Short Name, type: text }
+      - { name: DEFAULT.INDUSTRY, label: Default Industry, type: lookup, lookup: INDUSTRY }
+      - { name: DEFAULT.TARGET, label: Default Target, type: lookup, lookup: TARGET }
+      - { name: DEFAULT.NATIONALITY, label: Default Nationality, type: lookup, lookup: COUNTRY }
+      - { name: DEFAULT.RESIDENCE, label: Default Residence, type: lookup, lookup: COUNTRY }
+      - { name: DEFAULT.CUSTOMER.STATUS, label: Default Customer Status, type: lookup, lookup: CUSTOMER.STATUS }

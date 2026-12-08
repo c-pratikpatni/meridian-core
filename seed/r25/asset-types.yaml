@@ -1,0 +1,13 @@
+# Asset types a Murabaha request can name (PERMISSIBLE N = not Sharia permissible).
+application: ASSET.TYPE
+records:
+  - { id: EQUIPMENT, DESCRIPTION: Industrial Equipment, PERMISSIBLE: Y }
+  - { id: VEHICLES, DESCRIPTION: Commercial Vehicles, PERMISSIBLE: Y }
+  - { id: RAW.MATERIALS, DESCRIPTION: Raw Materials, PERMISSIBLE: Y }
+  - { id: LME.ALUMINIUM, DESCRIPTION: LME Aluminium, PERMISSIBLE: Y }
+  - { id: LME.COPPER, DESCRIPTION: LME Copper, PERMISSIBLE: Y }
+  - { id: BUILDING.MATERIALS, DESCRIPTION: Building Materials, PERMISSIBLE: Y }
+  - { id: ALCOHOL, DESCRIPTION: Alcoholic Beverages, PERMISSIBLE: N }
+  - { id: TOBACCO, DESCRIPTION: Tobacco Products, PERMISSIBLE: N }
+  - { id: PORK, DESCRIPTION: Pork Products, PERMISSIBLE: N }
+  - { id: GOLD.BULLION, DESCRIPTION: Gold Bullion, PERMISSIBLE: N }

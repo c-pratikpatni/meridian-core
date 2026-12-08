@@ -1,0 +1,21 @@
+application: COMPANY
+records:
+  - id: BH0010001
+    NAME: HEAD OFFICE
+    MNEMONIC: GMB
+    LEGAL.NAME: Gulf Meridian Bank
+    ISLAMIC: N
+    LOCAL.CURRENCY: BHD
+  - id: BH0010002
+    NAME: ISLAMIC HEAD OFFICE
+    MNEMONIC: GMI
+    LEGAL.NAME: Gulf Meridian Islamic Bank (E.C.)
+    ISLAMIC: Y
+    LOCAL.CURRENCY: BHD
+  - id: GB0010001
+    NAME: LONDON
+    MNEMONIC: LDN
+    LEGAL.NAME: Gulf Meridian Bank London Branch
+    ISLAMIC: N
+    LOCAL.CURRENCY: GBP
+    CO.CODE: GB0010001

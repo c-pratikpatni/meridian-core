@@ -1,0 +1,18 @@
+# Repayment schedule of a loan arrangement, computed by the lending hooks (lending.schedule).
+# Reached by ENQ LOAN.SCHEDULE (menu "Loan Schedule") and the Schedule drill-down of LOAN.LIST.
+name: LOAN.SCHEDULE
+title: Loan Schedule
+application: AA.ARRANGEMENT
+file: LIVE
+compute: lending.schedule
+illustrative: true
+columns:
+  - { field: NO, label: No }
+  - { field: PAYMENT.DATE, label: Payment Date }
+  - { field: PRINCIPAL, label: Principal }
+  - { field: INTEREST, label: Interest }
+  - { field: TOTAL.DUE, label: Total Due }
+  - { field: OUTSTANDING, label: Outstanding }
+selection: ["@ID"]
+mandatory: ["@ID"]
+drilldowns: []

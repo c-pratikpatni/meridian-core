@@ -1,0 +1,99 @@
+application: MM.MONEY.MARKET
+version: WAKALA
+title: Wakala Deposit
+islamic: true
+id: { format: "MM/{YYDDD}/{SEQ5}" }
+enrichmentField: CUSTOMER.ID
+hooks: wakala
+reqs: [REQ-WAK-001, REQ-WAK-002, REQ-WAK-006, REQ-WAK-007, REQ-WAK-012, REQ-WAK-013, REQ-WAK-014, REQ-WAK-015, REQ-WAK-016, REQ-WAK-017]
+enquiries: { L: WAKALA.LIST, E: WAKALA.UNAUTH }
+description: >-
+  Customer Wakala (agency) deposits, entered in the Islamic company only. The product gives the
+  category, minimum amount, maximum tenor, currencies and permitted profit-rate band. Maturity
+  accepts a tenor (3M, 90D) from the start date. The settlement accounts default to the customer's
+  live account in the deal currency. Every deal carries the override EXPECTED PROFIT RATE IS NOT
+  GUARANTEED; a rate outside the product band needs a senior authoriser.
+tabs:
+  - name: Deal
+    fields:
+      - name: CUSTOMER.ID
+        label: Customer
+        type: lookup
+        lookup: CUSTOMER
+        mandatory: true
+        hot: true
+        rules: [{ check: wakala.shariaCustomer, error: CUSTOMER NOT SHARIA COMPLIANT, req: REQ-WAK-003 }]
+      - { name: DEAL.DATE, label: Deal Date, type: display, format: date }
+      - { name: CATEGORY, label: Category, type: display, lookup: CATEGORY }
+      - { name: PRODUCT.TYPE, label: Product Type, type: lookup, lookup: WAKALA.PRODUCT, mandatory: true, hot: true }
+      - name: CURRENCY
+        label: Currency
+        type: lookup
+        lookup: CURRENCY
+        mandatory: true
+        hot: true
+        rules: [{ check: wakala.currencyAllowed, error: CURRENCY NOT ALLOWED FOR PRODUCT, req: REQ-WAK-005 }]
+      - name: PRINCIPAL
+        label: Principal
+        type: amount
+        decimalsFrom: CURRENCY
+        mandatory: true
+        rules: [{ check: wakala.minimum, error: PRINCIPAL BELOW MINIMUM FOR PRODUCT, req: [REQ-WAK-004, REQ-WAK-016] }]
+      - name: VALUE.DATE
+        label: Start Date
+        type: date
+        rules: [{ check: notBeforeToday, error: START DATE CANNOT BE IN THE PAST, req: REQ-WAK-006 }]
+      - name: MATURITY.DATE
+        label: Maturity Date
+        type: date
+        mandatory: true
+        hot: true
+        rules:
+          - { check: after, than: VALUE.DATE, error: MATURITY DATE MUST BE AFTER START DATE, req: REQ-WAK-007 }
+          - { check: wakala.maxTenor, error: TENOR EXCEEDS PRODUCT MAXIMUM, req: REQ-WAK-008 }
+          - { check: wakala.holiday, override: MATURITY DATE FALLS ON A HOLIDAY, req: REQ-WAK-009 }
+      - { name: INT.RATE.TYPE, label: Profit Rate type, type: radio, options: ["1", "3", "9"], default: "1" }
+      - name: INTEREST.BASIS
+        label: Profit Basis
+        type: select
+        options: [A, B]
+        optionLabels: { A: Actual/365, B: Actual/360 }
+      - name: INTEREST.RATE
+        label: Profit Rate (Fixed)
+        type: number
+        rules:
+          - { check: wakala.requiredForRateType, types: ["1"], req: REQ-WAK-010 }
+          - { check: wakala.blankForRateType, types: ["9"], req: REQ-WAK-010 }
+          - { check: wakala.rateOrKey, error: ONLY ONE OF RATE OR KEY ALLOWED, req: REQ-WAK-010 }
+          - { check: wakala.rateBand, override: PROFIT RATE OUTSIDE PERMITTED RANGE, senior: true, req: REQ-WAK-011 }
+      - name: INTEREST.KEY
+        label: Profit Key
+        type: text
+        maxLength: 20
+        rules:
+          - { check: wakala.requiredForRateType, types: ["3"], req: REQ-WAK-010 }
+          - { check: wakala.blankForRateType, types: ["9"], req: REQ-WAK-010 }
+      - { name: TOTAL.INTEREST.AMT, label: Total Profit Amt, type: display }
+      - { name: INT.PERIOD.START, label: Profit Start Dt, type: display, format: date }
+      - { name: INT.PERIOD.END, label: Profit End Dt, type: display, format: date }
+      - name: PLEDGE.STATUS
+        label: Pledge Status
+        type: radio
+        options: [CC, P, U]
+        optionDisplay: { CC: Cc }
+      - { name: OUR.REMARKS, label: Diary / Our Remarks, type: text, multi: true, labelIndex: true, maxLength: 35 }
+      - { name: CHARGE.CODE, label: Charge Code, type: text, multi: true, labelIndex: true, maxLength: 20, section: Charge Details }
+      - { name: CHARGE.AMOUNT, label: Charge Amount, type: amount, decimalsFrom: CURRENCY, multi: true, labelIndex: true }
+      - { name: CHRG.LIQ.ACCT, label: Chrg Liq Acct, type: lookup, lookup: ACCOUNT }
+      - { name: CHG.TAX.CODE, label: Chg Tax Code, type: display, multi: true, labelIndex: true, section: Tax Details }
+      - { name: CHG.TAX.AMT, label: Chg Tax Amt, type: display, multi: true, labelIndex: true }
+      - { name: CHG.TAX.AMT.LCY, label: Chg Tax Amt Lcy, type: display, multi: true, labelIndex: true }
+      - { name: TOTAL.TAX.ON.CHG, label: Total Tax On Chg, type: display }
+  - name: Settlement
+    fields:
+      - { name: DRAWDOWN.ACCOUNT, label: Drawdown Account, type: lookup, lookup: ACCOUNT }
+      - { name: PRIN.LIQ.ACCT, label: Principal Liq Acct, type: lookup, lookup: ACCOUNT }
+      - { name: INT.LIQ.ACCT, label: Profit Liq Acct, type: lookup, lookup: ACCOUNT }
+rules:
+  - { check: wakala.settlementAccount, error: NO SETTLEMENT ACCOUNT FOR CUSTOMER IN <CCY>, req: REQ-WAK-014 }
+  - { check: wakala.always, override: EXPECTED PROFIT RATE IS NOT GUARANTEED }

@@ -1,0 +1,22 @@
+# Customer industries (code table). PROHIBITED Y = not Sharia compliant (forces SHARIA.COMPLIANT N).
+application: INDUSTRY
+records:
+  - { id: "1101", DESCRIPTION: Oil and Gas Services, PROHIBITED: N }
+  - { id: "1102", DESCRIPTION: Petrochemicals, PROHIBITED: N }
+  - { id: "1103", DESCRIPTION: Aluminium and Metals, PROHIBITED: N }
+  - { id: "1201", DESCRIPTION: Construction and Contracting, PROHIBITED: N }
+  - { id: "1202", DESCRIPTION: Real Estate Development, PROHIBITED: N }
+  - { id: "1301", DESCRIPTION: Commodity Trading, PROHIBITED: N }
+  - { id: "1302", DESCRIPTION: Food Import and Distribution, PROHIBITED: N }
+  - { id: "1401", DESCRIPTION: Government and Public Sector, PROHIBITED: N }
+  - { id: "1402", DESCRIPTION: Islamic Banking and Finance, PROHIBITED: N }
+  - { id: "1403", DESCRIPTION: Power and Water Utilities, PROHIBITED: N }
+  - { id: "1404", DESCRIPTION: Logistics and Transport, PROHIBITED: N }
+  - { id: "1405", DESCRIPTION: Healthcare, PROHIBITED: N }
+  - { id: "1501", DESCRIPTION: Alcoholic Beverages, PROHIBITED: Y }
+  - { id: "1502", DESCRIPTION: Tobacco, PROHIBITED: Y }
+  - { id: "1503", DESCRIPTION: Gambling, PROHIBITED: Y }
+  - { id: "1504", DESCRIPTION: Pork Products, PROHIBITED: Y }
+  - { id: "1505", DESCRIPTION: Adult Entertainment, PROHIBITED: Y }
+  - { id: "1506", DESCRIPTION: Weapons, PROHIBITED: Y }
+  - { id: "1507", DESCRIPTION: Conventional Finance, PROHIBITED: Y }

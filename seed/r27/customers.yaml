@@ -1,0 +1,18 @@
+# R27: Tax Residence on every live customer, equal to its Residence.
+application: CUSTOMER
+records:
+  - { id: "100100", TAX.RESIDENCE: BH }
+  - { id: "100101", TAX.RESIDENCE: BH }
+  - { id: "100102", TAX.RESIDENCE: BH }
+  - { id: "100103", TAX.RESIDENCE: BH }
+  - { id: "100104", TAX.RESIDENCE: BH }
+  - { id: "100105", TAX.RESIDENCE: BH }
+  - { id: "100106", TAX.RESIDENCE: BH }
+  - { id: "100107", TAX.RESIDENCE: BH }
+  - { id: "100108", TAX.RESIDENCE: EG }
+  - { id: "100109", TAX.RESIDENCE: TR }
+  - { id: "100110", TAX.RESIDENCE: BH }
+  - { id: "100111", TAX.RESIDENCE: BH }
+  - { id: "100112", TAX.RESIDENCE: BH }
+  - { id: "100113", TAX.RESIDENCE: BH }
+  - { id: "100114", TAX.RESIDENCE: BH }

@@ -1,0 +1,16 @@
+application: VENDOR
+title: Vendor
+id: { manual: true }
+reqs: [REQ-MUR-012]
+enrichmentField: NAME
+description: >-
+  Suppliers from whom the bank buys the asset of a Murabaha. A vendor that is also a customer of
+  the bank carries that customer number, so that a request cannot name the customer as its own
+  supplier. The payment account is free text.
+tabs:
+  - name: Main
+    fields:
+      - { name: NAME, label: Name, type: text, mandatory: true, maxLength: 35 }
+      - { name: COUNTRY, label: Country, type: lookup, lookup: COUNTRY, mandatory: true }
+      - { name: CUSTOMER, label: Customer, type: lookup, lookup: CUSTOMER }
+      - { name: PAYMENT.ACCOUNT, label: Payment Account, type: text, maxLength: 34 }

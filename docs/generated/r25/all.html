@@ -1,0 +1,2908 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gulf Meridian Bank — Wholesale Core documentation, release R25</title>
+<style>
+@page { size: A4; margin: 20mm; }
+body { font-family: Georgia, "Times New Roman", serif; font-size: 11pt; line-height: 1.45; color: #111; margin: 0 auto; max-width: 190mm; }
+h1 { font-size: 20pt; margin: 0 0 12pt; }
+h2 { font-size: 15pt; margin: 18pt 0 6pt; }
+h3 { font-size: 12.5pt; margin: 14pt 0 4pt; }
+h4 { font-size: 11pt; margin: 10pt 0 4pt; }
+code { font-family: Menlo, Consolas, monospace; font-size: 9.5pt; background: #f2f2f2; padding: 0 2pt; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9.5pt; }
+th, td { border: 1px solid #888; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+th { background: #e8e8e8; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3pt solid #888; background: #f6f6f6; }
+section { page-break-before: always; }
+section.first, nav + section { page-break-before: auto; }
+nav ol { padding-left: 18pt; }
+a { color: inherit; }
+</style>
+</head>
+<body>
+<h1>Gulf Meridian Bank — Wholesale Core documentation, release R25</h1>
+<nav>
+<h2>Contents</h2>
+<ol>
+<li><a href="#index">Gulf Meridian Bank — Wholesale Core documentation, release R25</a></li>
+<li><a href="#functional-specification">Gulf Meridian Bank — Wholesale Core Functional Specification, release R25</a></li>
+<li><a href="#guides-aa-arrangement-activity-lending-disburse">Disburse Corporate Loan (AA.ARRANGEMENT.ACTIVITY,LENDING.DISBURSE)</a></li>
+<li><a href="#guides-aa-arrangement-activity-lending-new">New Corporate Loan (AA.ARRANGEMENT.ACTIVITY,LENDING.NEW)</a></li>
+<li><a href="#guides-aa-arrangement">Loan Arrangement Overview (AA.ARRANGEMENT)</a></li>
+<li><a href="#guides-account-corp">Corporate Account (ACCOUNT,CORP)</a></li>
+<li><a href="#guides-company">Company (COMPANY)</a></li>
+<li><a href="#guides-customer-corp">Corporate Customer (CUSTOMER,CORP)</a></li>
+<li><a href="#guides-is-asset-purchase-murabaha">Murabaha Asset Purchase (IS.ASSET.PURCHASE,MURABAHA)</a></li>
+<li><a href="#guides-is-asset-request-murabaha">Murabaha Asset Request (IS.ASSET.REQUEST,MURABAHA)</a></li>
+<li><a href="#guides-is-murabaha-sale-murabaha">Murabaha Sale (IS.MURABAHA.SALE,MURABAHA)</a></li>
+<li><a href="#guides-islamic-finance">Murabaha Finance Overview (ISLAMIC.FINANCE)</a></li>
+<li><a href="#guides-limit-corp">Corporate Limit (LIMIT,CORP)</a></li>
+<li><a href="#guides-mm-money-market-wakala">Wakala Deposit (MM.MONEY.MARKET,WAKALA)</a></li>
+<li><a href="#guides-role">User Role (ROLE)</a></li>
+<li><a href="#guides-sector">Sector (SECTOR)</a></li>
+<li><a href="#guides-user">User (USER)</a></li>
+<li><a href="#processes-authorisation">Authorising a record</a></li>
+<li><a href="#processes-customer-onboarding">Customer onboarding</a></li>
+<li><a href="#processes-murabaha">Murabaha finance</a></li>
+<li><a href="#processes-term-loan">Term loan</a></li>
+<li><a href="#processes-wakala-placement">Wakala placement</a></li>
+<li><a href="#code-tables">Code tables</a></li>
+</ol>
+</nav>
+<section id="index">
+<h1>Gulf Meridian Bank — Wholesale Core documentation, release R25</h1>
+<h2>Functional specification</h2>
+<ul>
+<li><a href="#functional-specification">Gulf Meridian Bank — Wholesale Core Functional Specification, release R25</a></li>
+</ul>
+<h2>Screen guides</h2>
+<ul>
+<li><a href="#guides-company">Company (COMPANY)</a></li>
+<li><a href="#guides-account-corp">Corporate Account (ACCOUNT,CORP)</a></li>
+<li><a href="#guides-customer-corp">Corporate Customer (CUSTOMER,CORP)</a></li>
+<li><a href="#guides-limit-corp">Corporate Limit (LIMIT,CORP)</a></li>
+<li><a href="#guides-aa-arrangement-activity-lending-disburse">Disburse Corporate Loan (AA.ARRANGEMENT.ACTIVITY,LENDING.DISBURSE)</a></li>
+<li><a href="#guides-aa-arrangement">Loan Arrangement Overview (AA.ARRANGEMENT)</a></li>
+<li><a href="#guides-is-asset-purchase-murabaha">Murabaha Asset Purchase (IS.ASSET.PURCHASE,MURABAHA)</a></li>
+<li><a href="#guides-is-asset-request-murabaha">Murabaha Asset Request (IS.ASSET.REQUEST,MURABAHA)</a></li>
+<li><a href="#guides-islamic-finance">Murabaha Finance Overview (ISLAMIC.FINANCE)</a></li>
+<li><a href="#guides-is-murabaha-sale-murabaha">Murabaha Sale (IS.MURABAHA.SALE,MURABAHA)</a></li>
+<li><a href="#guides-aa-arrangement-activity-lending-new">New Corporate Loan (AA.ARRANGEMENT.ACTIVITY,LENDING.NEW)</a></li>
+<li><a href="#guides-sector">Sector (SECTOR)</a></li>
+<li><a href="#guides-user">User (USER)</a></li>
+<li><a href="#guides-role">User Role (ROLE)</a></li>
+<li><a href="#guides-mm-money-market-wakala">Wakala Deposit (MM.MONEY.MARKET,WAKALA)</a></li>
+</ul>
+<h2>Processes</h2>
+<ul>
+<li><a href="#processes-authorisation">Authorising a record</a></li>
+<li><a href="#processes-customer-onboarding">Customer onboarding</a></li>
+<li><a href="#processes-murabaha">Murabaha finance</a></li>
+<li><a href="#processes-term-loan">Term loan</a></li>
+<li><a href="#processes-wakala-placement">Wakala placement</a></li>
+</ul>
+<h2>Code tables</h2>
+<ul>
+<li><a href="#code-tables">Code tables</a></li>
+</ul>
+<h2>Complete documentation</h2>
+<ul>
+<li><a href="all.html">all.html</a></li>
+<li><a href="all.pdf">all.pdf</a></li>
+</ul>
+</section>
+<section id="functional-specification">
+<h1>Gulf Meridian Bank — Wholesale Core Functional Specification, release R25</h1>
+<h2>Document control</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Document ID</td><td>FS-WCB-R25</td></tr>
+<tr><td>Version</td><td>1.0</td></tr>
+<tr><td>Date</td><td>03 DEC 2026</td></tr>
+<tr><td>Owner</td><td>Core Banking Change Office, Gulf Meridian Bank</td></tr>
+<tr><td>Status</td><td>Approved for testing</td></tr>
+</tbody>
+</table>
+<h2>1. Scope</h2>
+<p>This document specifies the functional requirements of the Gulf Meridian Bank Wholesale Core release R25. It is organised in the following chapters.</p>
+<ul>
+<li>2. General Controls — Access, Authorisation and Audit</li>
+<li>3. Corporate Customer (CIF)</li>
+<li>4. Corporate Current Accounts</li>
+<li>5. Wakala Deposits</li>
+<li>6. Murabaha Finance</li>
+<li>7. Corporate Credit Limits</li>
+<li>8. Corporate Term Loans</li>
+</ul>
+<h2>2. General Controls — Access, Authorisation and Audit</h2>
+<p>This chapter covers the controls that apply to every screen of Meridian Core: how users sign on and move between the bank's legal entities, how the menu separates conventional and Islamic business, the four-eyes (maker-checker) principle, record locking, the audit trail kept on every record, and the maintenance of static data and system administration records. These controls support the bank's operational risk framework and the regulator's expectation that no single user can both originate and approve a transaction.</p>
+<h3>REQ-GEN-001 — User sign-on and failed sign-on handling</h3>
+<p>The system shall admit a user only when the sign-on name and password match an active user record. On any failed sign-on the system shall display the single message SECURITY VIOLATION and shall not indicate whether the sign-on name or the password was wrong.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Security</td><td>High</td><td>BRD-SEC-01 §2.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Sign-on as INPUTTER1 with an incorrect password displays SECURITY VIOLATION; the user remains on the sign-on page and no menu or banner is opened.</li>
+<li>Sign-on with an unknown user name such as NOBODY displays the same SECURITY VIOLATION message, worded identically.</li>
+<li>A successful sign-on opens the menu and banner in the user's default company (HEAD OFFICE, BH0010001, for INPUTTER1).</li>
+</ol>
+<h3>REQ-GEN-002 — Switching between companies</h3>
+<p>The system shall allow a signed-on user to change the active company to any company in the user's permitted company list without signing on again, and shall show the active company in the banner at all times.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>BRD-SEC-01 §2.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>INPUTTER1 selects BH0010002 from the Tools menu in the banner; the window reloads and the banner shows GMI — ISLAMIC HEAD OFFICE.</li>
+<li>Only the companies held in the user's Companies list (BH0010001, BH0010002 and GB0010001 for INPUTTER1) are offered.</li>
+<li>A request to switch to a company outside the user's list leaves the active company unchanged.</li>
+</ol>
+<h3>REQ-GEN-003 — Conventional and Islamic menus</h3>
+<p>The system shall present conventional and Islamic business functions in separate menu columns, and shall refuse input or authorisation of an Islamic-only transaction in a conventional company and of a conventional-only transaction in an Islamic company. Viewing an existing record shall remain possible in either company.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>FSD-GEN-02 §3.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>The menu shows two columns headed Conventional and Islamic; Wakala Deposit appears only under Islamic ▸ Treasury.</li>
+<li>Entering MM.MONEY.MARKET,WAKALA I while signed on to HEAD OFFICE is refused with APPLICATION NOT ALLOWED IN CONVENTIONAL COMPANY.</li>
+<li>The same command entered in ISLAMIC HEAD OFFICE opens a new Wakala deal.</li>
+</ol>
+<h3>REQ-GEN-004 — Maker-checker authorisation</h3>
+<p>The system shall hold every new, amended or reversed record in the unauthorised file until it is authorised by a second user. A user shall never be able to authorise a record that the same user last input.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Security</td><td>High</td><td>BRD-SEC-01 §3.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A customer committed by INPUTTER1 is listed by CUSTOMER,CORP E with status INAU and is not yet available to other transactions.</li>
+<li>INPUTTER1 entering CUSTOMER,CORP A for that customer is refused with EB-FUNT.NOT.ALLOWED.APP.</li>
+<li>An attempt to authorise a record by the user recorded as its last inputter is refused with EB.RTN.SAME.NAME.AUTHORISER/INPUTTER.</li>
+<li>AUTHOR1 authorises the customer; the message line shows Txn Complete with function A and the customer becomes LIVE.</li>
+</ol>
+<h3>REQ-GEN-005 — Senior authorisation of senior overrides</h3>
+<p>Where a record has been committed with an override that is designated as requiring senior approval, the system shall permit only a user holding the Senior Authoriser role to authorise it.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Security</td><td>High</td><td>BRD-SEC-01 §3.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>AUTHOR1 attempting to authorise a Wakala deal carrying the override PROFIT RATE OUTSIDE PERMITTED RANGE is refused with OVERRIDE REQUIRES SENIOR AUTHORISER, and the deal remains unauthorised.</li>
+<li>SUPER1 authorises the same deal and it becomes LIVE.</li>
+<li>A record without a senior override can be authorised by AUTHOR1.</li>
+</ol>
+<h3>REQ-GEN-006 — Record locking</h3>
+<p>The system shall lock a record to the user who opens it for input, authorisation, deletion or reversal, and shall refuse other users with the message RECORD LOCKED BY followed by the holding user. The lock shall be released when the holder completes the action, leaves the record or signs off, and shall lapse after 30 minutes of inactivity.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>Medium</td><td>FSD-GEN-02 §4.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>While AUTHOR1 has Wakala deal MM/26337/00001 open for authorisation, SUPER1 opening the same deal receives RECORD LOCKED BY AUTHOR1.</li>
+<li>After AUTHOR1 signs off, SUPER1 can open and authorise the deal.</li>
+<li>Viewing the deal in See mode is not blocked by the lock.</li>
+</ol>
+<h3>REQ-GEN-007 — Audit trail on every record</h3>
+<p>The system shall stamp every committed record with its inputter, the date and time of input, the company code and a current version number, shall stamp the authoriser on authorisation, and shall keep each superseded authorised version in history.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>BRD-SEC-01 §5.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A new customer committed by INPUTTER1 in HEAD OFFICE shows INPUTTER 1_INPUTTER1_BROWSERTC, CO.CODE BH0010001 and CURR.NO 1.</li>
+<li>After AUTHOR1 authorises it, AUTHORISER shows 1_AUTHOR1_BROWSERTC.</li>
+<li>Amending the live customer as INPUTTER1 and authorising it as AUTHOR1 raises CURR.NO to 2, INPUTTER shows 2_INPUTTER1_BROWSERTC and AUTHORISER shows 2_AUTHOR1_BROWSERTC.</li>
+</ol>
+<h3>REQ-GEN-008 — Functions permitted by role</h3>
+<p>The system shall determine the functions a user may perform from the user's role type. Inputters may input, hold, verify, see, delete records awaiting authorisation and run lists and enquiries; Authorisers and Senior Authorisers may authorise, reverse, see, delete and run lists and enquiries; Treasury Dealers hold both rights (input, hold, verify, authorise, see, delete and run lists and enquiries) but, like everyone, never authorise a record they last input. Any other function shall be refused with EB-FUNT.NOT.ALLOWED.APP.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Security</td><td>High</td><td>BRD-SEC-01 §3.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>INPUTTER1 (role type INPUTTER) using function A on any application is refused with EB-FUNT.NOT.ALLOWED.APP.</li>
+<li>AUTHOR1 (role type AUTHORISER) using function I on any application is refused with EB-FUNT.NOT.ALLOWED.APP.</li>
+<li>AUTHOR1 can reverse a live record, which is then held with status RNAU for authorisation.</li>
+<li>DEALER1 (role type DEALER) can input a record and authorise a record input by another user; authorising a customer DEALER1 input is refused with EB.RTN.SAME.NAME.AUTHORISER/INPUTTER.</li>
+</ol>
+<h3>REQ-GEN-009 — Static data maintained under maker-checker</h3>
+<p>The system shall maintain the Sector code table under the same input and authorisation cycle as business records, and a new or amended sector shall take effect only once authorised.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>Medium</td><td>FSD-GEN-02 §6.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A new sector 1005 input by INPUTTER1 is listed under Authorise/Delete Sector with status INAU.</li>
+<li>Until it is authorised, a customer committed with Sector 1005 is rejected with 1005 MISSING.</li>
+<li>After AUTHOR1 authorises it, sector 1005 appears in the Sector List and can be used on a customer.</li>
+</ol>
+<h3>REQ-GEN-010 — Administration records opened for viewing</h3>
+<p>The Company, User and User Role administration screens shall open from the Administration menu in See mode, so that reviewing system administration records cannot by accident amend them. User passwords shall never be displayed.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Security</td><td>Medium</td><td>BRD-SEC-01 §6.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Administration ▸ Company opens the Company screen in See mode; viewing BH0010002 shows ISLAMIC HEAD OFFICE with Islamic Y.</li>
+<li>Administration ▸ User opens the User screen in See mode; viewing AUTHOR1 shows Role Type AUTHORISER and the permitted companies, and no password field is shown.</li>
+<li>Administration ▸ User Role opens the User Role screen in See mode; Role List lists the roles with their Conventional and Islamic menus.</li>
+</ol>
+<h3>REQ-GEN-011 — Transaction completion message and business date</h3>
+<p>On every successful input, authorisation, deletion or reversal the system shall confirm the action with a completion line giving the record id, the time, the bank's business date, the application and version, and the function. All date checks and defaults shall use the bank's business date rather than the workstation date.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>Medium</td><td>FSD-GEN-02 §4.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Committing a new customer on business date 03 DEC 2026 shows Txn Complete followed by the customer id, the time, 03 DEC 2026 and CUSTOMER,CORP I.</li>
+<li>Authorising it shows the same line ending CUSTOMER,CORP A.</li>
+<li>Dates defaulted by the system on business date 03 DEC 2026 show 03 DEC 2026 whatever the workstation clock reads.</li>
+</ol>
+<h2>3. Corporate Customer (CIF)</h2>
+<p>The corporate customer record is the bank's single customer information file (CIF) for wholesale clients. It holds the customer's identity, legal documents, classification and Sharia screening outcome, and it is shared by every company of the bank, so a customer onboarded in HEAD OFFICE can hold accounts and Islamic deposits in ISLAMIC HEAD OFFICE. Data quality controls in this chapter protect KYC completeness, prevent duplicate customer creation and ensure that customers in prohibited industries are excluded from Islamic products.</p>
+<h3>REQ-CUS-001 — Customer number allocation</h3>
+<p>The system shall allocate each new corporate customer the next free number in a single sequence, starting from 100300 for this release, without the user typing a number.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>BRD-CIF-03 §2.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>The first corporate customer created in the release receives customer number 100300 and the next one 100301.</li>
+<li>The screen title shows the allocated number and the active company, for example Corporate Customer 100300 (HEAD OFFICE).</li>
+</ol>
+<h3>REQ-CUS-002 — Mandatory customer information</h3>
+<p>The system shall not accept a corporate customer unless the mnemonic, short name, name, street, sector, account officer, industry, target, nationality, customer status, residence, legal ID, legal document name, legal document expiry date, date of incorporation and language are all present, and shall name each missing item in an INPUT MISSING message.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-CIF-03 §3.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Committing an empty customer screen lists 16 errors, including MNEMONIC INPUT MISSING, GB SHORT NAME INPUT MISSING, SECTOR INPUT MISSING and LANGUAGE INPUT MISSING.</li>
+<li>Nothing is saved; the customer number does not appear in CUSTOMER,CORP E.</li>
+<li>A code entered in a classification field that is not on file, for example Industry 9999, is rejected with 9999 MISSING.</li>
+</ol>
+<h3>REQ-CUS-003 — Mnemonic format</h3>
+<p>The customer mnemonic shall be between 3 and 10 characters long and shall begin with a letter.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Medium</td><td>FSD-CIF-03 §4.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Mnemonic AB is rejected with MNEMONIC TOO FEW CHARACTERS.</li>
+<li>Mnemonic DANATTRADING (12 characters) is rejected with MNEMONIC TOO MANY CHARACTERS.</li>
+<li>Mnemonic 1DANAT is rejected with MNEMONIC FIRST CHARACTER MUST BE ALPHA.</li>
+<li>Mnemonic DANATCO is accepted.</li>
+</ol>
+<h3>REQ-CUS-004 — Mnemonic uniqueness</h3>
+<p>The system shall reject a customer whose mnemonic is already used by another customer, live or awaiting authorisation, comparing mnemonics without regard to upper or lower case.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-CIF-03 §3.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>With customer 100100 holding mnemonic GULFPETRO, a new customer with mnemonic GULFPETRO is rejected with MNEMONIC ALREADY EXISTS and is not saved.</li>
+<li>A new customer with mnemonic gulfpetro is rejected with the same message.</li>
+<li>A mnemonic held only by a customer awaiting authorisation is also treated as in use.</li>
+</ol>
+<h3>REQ-CUS-005 — Related customer pairs</h3>
+<p>Where a relationship to another customer is recorded, the relation code and the related customer shall both be entered; one without the other shall be rejected.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Medium</td><td>FSD-CIF-03 §4.5</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Relation Code entered without Rel Customer is rejected with an INPUT MISSING message against Rel Customer.</li>
+<li>Rel Customer 100100 entered without a Relation Code is rejected with an INPUT MISSING message against Relation Code.</li>
+<li>A customer with both fields blank is accepted.</li>
+</ol>
+<h3>REQ-CUS-006 — No relationship to itself</h3>
+<p>The system shall not allow a customer to be recorded as related to itself.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Low</td><td>FSD-CIF-03 §4.5</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Amending customer 100100 with Rel Customer 100100 is rejected with CANNOT RELATE TO ITSELF.</li>
+<li>Amending customer 100100 with Rel Customer 100101 is accepted.</li>
+</ol>
+<h3>REQ-CUS-007 — Legal document validity period</h3>
+<p>The expiry date of each legal document shall be later than its issue date.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Medium</td><td>BRD-CIF-03 §3.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Legal Iss Date 01 MAR 2024 with Legal Exp Date 01 JAN 2024 is rejected with LEGAL EXP DATE MUST BE GREATER THAN ISSUE DATE.</li>
+<li>Legal Iss Date 01 MAR 2024 with Legal Exp Date 28 FEB 2028 is accepted.</li>
+</ol>
+<h3>REQ-CUS-008 — Expired legal document warning</h3>
+<p>Where a legal document has already expired at the business date, the system shall warn the user with the override LEGAL DOCUMENT EXPIRED, which the user may accept to proceed.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Medium</td><td>BRD-CIF-03 §3.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>On business date 03 DEC 2026, Legal Exp Date 30 NOV 2026 raises the override LEGAL DOCUMENT EXPIRED.</li>
+<li>Accepting the override commits the customer for authorisation with the override recorded.</li>
+<li>Legal Exp Date 03 DEC 2026 raises no override.</li>
+</ol>
+<h3>REQ-CUS-009 — Date of incorporation not in the future</h3>
+<p>The date of birth or incorporation shall not be later than the business date.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Medium</td><td>FSD-CIF-03 §4.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>On business date 03 DEC 2026, Birth Incorp Date 04 DEC 2026 is rejected with DATE CANNOT BE IN THE FUTURE.</li>
+<li>Birth Incorp Date 03 DEC 2026 and 15 JUN 2009 are accepted.</li>
+</ol>
+<h3>REQ-CUS-010 — Possible duplicate customer warning</h3>
+<p>Before a new or amended customer is committed, the system shall warn the user with the override POSSIBLE DUPLICATE CUSTOMER followed by the existing customer number for every live customer that holds the same legal ID or the same short name, ignoring case.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-CIF-03 §3.5</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A new customer with short name gulf petrochem trading raises POSSIBLE DUPLICATE CUSTOMER 100100.</li>
+<li>A new customer holding the legal ID of an existing live customer raises the override with that customer's number.</li>
+<li>Accepting the override commits the customer for authorisation; a customer with a new legal ID and short name raises no override.</li>
+</ol>
+<h3>REQ-CUS-011 — Classification defaults from the sector</h3>
+<p>When the sector is entered, the system shall fill the industry, target, nationality, residence and customer status from the sector's default values wherever those fields are still blank, and shall leave any value already entered unchanged.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>BRD-CIF-03 §2.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Entering Sector 1001 (Corporate) fills Industry 1301, Target 1, Nationality BH, Residence BH and Customer Status 1.</li>
+<li>Entering Sector 1004 (SME) fills Target 2 and Customer Status 2.</li>
+<li>With Industry 1201 already entered, entering Sector 1001 keeps Industry 1201.</li>
+</ol>
+<h3>REQ-CUS-012 — Sharia screening by industry</h3>
+<p>The system shall mark a customer as not Sharia compliant whenever its industry is flagged as prohibited, regardless of the value entered by the user, and shall show NOT SHARIA COMPLIANT next to the field. For other industries Sharia Compliant shall default to Y.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>BRD-SHR-02 §2.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Entering Industry 1502 (Tobacco) sets Sharia Compliant to N and shows NOT SHARIA COMPLIANT.</li>
+<li>Industry 1301 (Commodity Trading) leaves Sharia Compliant at Y.</li>
+<li>A user who sets Sharia Compliant to Y on a customer in Industry 1501 (Alcoholic Beverages) has it stored as N on commit.</li>
+</ol>
+<h3>REQ-CUS-013 — Distinct customer short codes</h3>
+<p>No two customer records shall share the same mnemonic; a mnemonic that differs from an existing one only in its use of capital and small letters shall be treated as already in use.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Medium</td><td>FSD-CIF-03 §4.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>With mnemonic GULFPETRO on file, a new customer with mnemonic Gulfpetro is refused with MNEMONIC ALREADY EXISTS.</li>
+<li>A new customer with mnemonic DANATCO, not used by any customer, is accepted.</li>
+</ol>
+<h3>REQ-CUS-014 — Customers shared across companies</h3>
+<p>A corporate customer shall be created once and shall be available to every company of the bank, conventional and Islamic.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>BRD-CIF-03 §1.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Customer 100102, created in HEAD OFFICE, can be selected on a Wakala deal in ISLAMIC HEAD OFFICE.</li>
+<li>Customer Position is available from both the Conventional and the Islamic menu.</li>
+</ol>
+<h3>REQ-CUS-015 — Customer closure with live relationships</h3>
+<p>The system shall prevent closing a customer that has live accounts or deposits.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-CIF-03 §5.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>An attempt to close customer 100100, which holds live BHD and USD current accounts, is refused.</li>
+<li>An attempt to close customer 100102, which holds live Wakala deposits, is refused.</li>
+<li>A customer with no live accounts or deposits can be closed, subject to authorisation.</li>
+</ol>
+<h2>4. Corporate Current Accounts</h2>
+<blockquote>Illustrative: this chapter is modelled on standard T24 behaviour and is not taken from the bank's own walkthrough.</blockquote>
+<p>Corporate current accounts are opened for authorised customers and are the settlement accounts for treasury and lending business. An account belongs to the company in which it was opened and carries a check-digit account number, so that keying errors in payment and settlement instructions are caught before posting.</p>
+<h3>REQ-ACC-001 — Account number with check digit</h3>
+<p>The system shall allocate each new account a 10-digit account number whose last digit is a modulus-11 check digit of the first nine digits, and shall refuse a typed account number that fails the check.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>BRD-ACC-02 §2.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A new Corporate Account receives a 10-digit number without the user typing one.</li>
+<li>The tenth digit of every allocated number equals the modulus-11 check digit of the first nine.</li>
+<li>ACCOUNT,CORP I with a typed 10-digit number whose check digit is wrong is refused with INVALID ID.</li>
+</ol>
+<h3>REQ-ACC-002 — Accounts only for authorised customers</h3>
+<p>The system shall open an account only for a customer that has been authorised; a customer still awaiting authorisation shall be treated as not on file.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-ACC-02 §2.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Customer 100115, still awaiting authorisation, is rejected with 100115 MISSING and nothing is saved.</li>
+<li>Customer 100100, which is live, is accepted and the account is committed for authorisation.</li>
+</ol>
+<h3>REQ-ACC-003 — Account titles from the customer</h3>
+<p>When the customer is entered, the system shall default the account title and short title from the customer's name and short name wherever they are blank.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>Medium</td><td>FSD-ACC-02 §3.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Entering Customer 100100 fills Account Title 1 with Gulf Petrochem Trading WLL and Short Title with Gulf Petrochem Trading.</li>
+<li>A title typed by the user before the customer is entered is kept.</li>
+</ol>
+<h3>REQ-ACC-004 — Account category and currency</h3>
+<p>Each account shall carry a product category, defaulting to 1001 Current Account, and a currency; both shall be codes on file.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>FSD-ACC-02 §3.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A new account screen shows Category 1001.</li>
+<li>Committing without a currency is rejected with CURRENCY INPUT MISSING.</li>
+<li>Currency XYZ is rejected with XYZ MISSING; currency BHD is accepted.</li>
+</ol>
+<h3>REQ-ACC-005 — Unique account mnemonic</h3>
+<p>An account mnemonic is optional; where entered, it shall not be used by any other account, comparing without regard to upper or lower case.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Low</td><td>FSD-ACC-02 §3.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>With an account holding mnemonic GPTBHD, a second account with mnemonic gptbhd is rejected with MNEMONIC ALREADY EXISTS.</li>
+<li>An account with the mnemonic left blank is accepted.</li>
+</ol>
+<h3>REQ-ACC-006 — Account owned by the opening company</h3>
+<p>An account shall belong to the company in which it was opened, recorded in its company code.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>Medium</td><td>BRD-ACC-02 §1.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>An account opened in HEAD OFFICE carries CO.CODE BH0010001.</li>
+<li>An account opened in ISLAMIC HEAD OFFICE carries CO.CODE BH0010002.</li>
+</ol>
+<h2>5. Wakala Deposits</h2>
+<p>Under a Wakala (agency) deposit the customer appoints the bank's Islamic entity as its agent to invest funds for a fixed period at an expected, not guaranteed, profit rate. Wakala deposits are booked by the Islamic treasury desk in ISLAMIC HEAD OFFICE only, under products that set the category, minimum amount, maximum tenor, permitted currencies and permitted profit-rate band. The controls in this chapter enforce the product parameters, Sharia eligibility of the customer, correct profit calculation and the availability of settlement accounts.</p>
+<h3>REQ-WAK-001 — Islamic company only</h3>
+<p>The system shall allow Wakala deposits to be input and authorised only in an Islamic company. Existing deposits may be viewed from any company.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>BRD-TRY-07 §1.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>In HEAD OFFICE, MM.MONEY.MARKET,WAKALA I is refused with APPLICATION NOT ALLOWED IN CONVENTIONAL COMPANY.</li>
+<li>In ISLAMIC HEAD OFFICE, Treasury ▸ Wakala Deposit opens a new deal.</li>
+<li>Deal MM/26330/00003 can be opened in See mode from HEAD OFFICE.</li>
+</ol>
+<h3>REQ-WAK-002 — Deal reference</h3>
+<p>The system shall allocate each new Wakala deal a reference made of MM, the business date in year and day-of-year form and a five-digit sequence for that day.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>Medium</td><td>FSD-TRY-07 §2.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>The first deal booked on business date 03 DEC 2026 is MM/26337/00001 and the next MM/26337/00002.</li>
+<li>The screen title shows the reference and the company, for example Wakala Deposit MM/26337/00001 (ISLAMIC HEAD OFFICE).</li>
+</ol>
+<h3>REQ-WAK-003 — Sharia-compliant customers only</h3>
+<p>The system shall reject a Wakala deposit for a customer that is not Sharia compliant.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-SHR-02 §3.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Customer 100108 (Nile Commercial Bank, Sharia Compliant N) is rejected with CUSTOMER NOT SHARIA COMPLIANT.</li>
+<li>Customer 100102 (National Construction, Sharia Compliant Y) is accepted.</li>
+</ol>
+<h3>REQ-WAK-004 — Minimum placement amount</h3>
+<p>The system shall reject a Wakala deposit whose principal is below the product minimum; a principal at least equal to the product minimum shall be accepted.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-TRY-07 §3.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A CORP.WAKALA deposit of exactly BHD 10,000.000 is accepted.</li>
+<li>A deposit of BHD 9,999.999 is rejected with PRINCIPAL BELOW MINIMUM FOR PRODUCT.</li>
+<li>An FI.WAKALA deposit of USD 999,999.99 is rejected; USD 1,000,000.00 is accepted.</li>
+</ol>
+<h3>REQ-WAK-005 — Currencies permitted by the product</h3>
+<p>The deal currency shall be one of the currencies permitted for the selected product.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-TRY-07 §3.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A CORP.WAKALA deal in KWD is rejected with CURRENCY NOT ALLOWED FOR PRODUCT.</li>
+<li>A GOLD.MARGIN deal in BHD is rejected with CURRENCY NOT ALLOWED FOR PRODUCT.</li>
+<li>A CORP.WAKALA deal in USD is accepted.</li>
+</ol>
+<h3>REQ-WAK-006 — Start date</h3>
+<p>The start date shall default to the business date and shall not be earlier than the business date.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>FSD-TRY-07 §2.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>On business date 03 DEC 2026 a new deal shows Deal Date and Start Date 03 DEC 2026.</li>
+<li>Start Date 02 DEC 2026 is rejected with START DATE CANNOT BE IN THE PAST.</li>
+<li>Start Date 03 DEC 2026 is accepted whatever the date on the dealer's workstation.</li>
+</ol>
+<h3>REQ-WAK-007 — Maturity date and tenor entry</h3>
+<p>The dealer shall be able to enter the maturity either as a date or as a tenor in months or days from the start date, and the maturity shall be later than the start date.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>FSD-TRY-07 §2.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>With Start Date 03 DEC 2026, Maturity Date 3M becomes 03 MAR 2027 and 90D becomes 03 MAR 2027.</li>
+<li>Maturity Date 03 DEC 2026 with Start Date 03 DEC 2026 is rejected with MATURITY DATE MUST BE AFTER START DATE.</li>
+</ol>
+<h3>REQ-WAK-008 — Maximum tenor</h3>
+<p>The maturity shall not be later than the product's maximum tenor, counted in months from the start date.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-TRY-07 §3.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>An FI.WAKALA deal (maximum 12 months) with Maturity Date 13M is rejected with TENOR EXCEEDS PRODUCT MAXIMUM.</li>
+<li>A CORP.WAKALA deal (maximum 60 months) with Maturity Date 61M is rejected with the same message.</li>
+<li>A CORP.WAKALA deal with Maturity Date 3M is accepted.</li>
+</ol>
+<h3>REQ-WAK-009 — Maturity on a non-business day</h3>
+<p>A maturity date that falls on a holiday or weekend shall roll to the next business day.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>Medium</td><td>FSD-TRY-07 §2.5</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A deal entered with Maturity Date 16 DEC 2026 (National Day) is stored with maturity 20 DEC 2026, the next business day.</li>
+<li>A deal entered with Maturity Date 08 JAN 2027 (a Friday) is stored with maturity 10 JAN 2027.</li>
+<li>A deal maturing on Wednesday 03 MAR 2027 keeps that date.</li>
+</ol>
+<h3>REQ-WAK-010 — Profit rate according to rate type</h3>
+<p>For a fixed profit rate type the dealer shall enter a profit rate, for a floating rate type a profit key, and for a no-profit rate type neither; the profit rate and the profit key shall never both be entered.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Medium</td><td>FSD-TRY-07 §2.6</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Rate type 1 (fixed) without a profit rate is rejected with an INPUT MISSING message against the profit rate.</li>
+<li>Rate type 3 (floating) without a profit key is rejected with an INPUT MISSING message against the profit key.</li>
+<li>Rate type 9 with a profit rate or a profit key entered is rejected with INPUT NOT ALLOWED.</li>
+<li>A profit rate and a profit key entered together are rejected with ONLY ONE OF RATE OR KEY ALLOWED.</li>
+</ol>
+<h3>REQ-WAK-011 — Profit rate outside the product band</h3>
+<p>Where the profit rate is outside the product's permitted band, the system shall raise the override PROFIT RATE OUTSIDE PERMITTED RANGE, and the deal shall require a senior authoriser.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-TRY-07 §3.5</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A CORP.WAKALA deal (band 2.00 to 6.00) at 7.5 raises PROFIT RATE OUTSIDE PERMITTED RANGE.</li>
+<li>After the override is accepted, AUTHOR1 cannot authorise the deal and SUPER1 can.</li>
+<li>A CORP.WAKALA deal at 4.25 raises no rate override.</li>
+</ol>
+<h3>REQ-WAK-012 — Expected profit calculation</h3>
+<p>The system shall calculate the expected profit as principal × profit rate × number of days from start to maturity ÷ the days in the year of the profit basis (365 for Actual/365, 360 for Actual/360), rounded half up to the currency's decimal places. The profit basis shall default from the currency's day basis, and a no-profit rate type shall give zero profit.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Calculation</td><td>High</td><td>BRD-TRY-07 §4.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>BHD 250,000.000 at 4.25 from 03 DEC 2026 to 03 MAR 2027 (90 days, Actual/365) gives expected profit 2,619.863.</li>
+<li>USD 100,000.00 at 4.00 for 90 days defaults to Actual/360 and gives expected profit 1,000.00.</li>
+<li>Changing the currency from USD to BHD changes the profit basis from Actual/360 to Actual/365.</li>
+<li>Rate type 9 gives expected profit 0.000 on a BHD deal.</li>
+</ol>
+<h3>REQ-WAK-013 — Product-driven defaults</h3>
+<p>When the product is entered, the system shall set the deal category from the product, and shall set the profit period start and end to the start and maturity dates.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>Medium</td><td>FSD-TRY-07 §2.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Product CORP.WAKALA sets Category 21026 (Customer Wakala Deposits).</li>
+<li>Product FI.WAKALA sets Category 21028 (Interbank Wakala).</li>
+<li>A deal from 03 DEC 2026 to 03 MAR 2027 shows Profit Start Dt 03 DEC 2026 and Profit End Dt 03 MAR 2027.</li>
+</ol>
+<h3>REQ-WAK-014 — Settlement accounts</h3>
+<p>The system shall default the drawdown, principal liquidation and profit liquidation accounts to the customer's live account in the deal currency, and shall reject the deal when the customer has no live account in that currency.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-TRY-07 §5.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Customer 100102 in BHD fills all three settlement accounts with 1000000060.</li>
+<li>Customer 100102 in AED is rejected with NO SETTLEMENT ACCOUNT FOR CUSTOMER IN AED.</li>
+<li>A settlement account of another customer or currency is replaced by the customer's own account in the deal currency.</li>
+</ol>
+<h3>REQ-WAK-015 — Customer's existing deposits shown to the dealer</h3>
+<p>When the customer is entered, the system shall show the dealer a side panel of that customer's other Wakala deposits, live and awaiting authorisation, with reference, currency, principal, maturity and status.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Usability</td><td>Medium</td><td>FSD-TRY-07 §6.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Entering Customer 100102 shows the panel Existing Wakala Deposits — National Construction, listing MM/26330/00003 with currency BHD, principal 250000 and maturity 25 FEB 2027.</li>
+<li>A deposit awaiting authorisation is listed with its record status.</li>
+<li>The deal on the screen is not listed in its own panel.</li>
+</ol>
+<h3>REQ-WAK-016 — Wakala product parameters</h3>
+<p>Each Wakala product shall define its category, minimum amount, maximum tenor, permitted currencies and profit-rate band, and deposits booked under a product must exceed the product minimum amount.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>Medium</td><td>BRD-TRY-07 §6.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>CORP.WAKALA has category 21026, minimum 10,000, maximum tenor 60 months, currencies BHD, USD, AED and SAR, and profit-rate band 2.00 to 6.00.</li>
+<li>GOLD.MARGIN has category 21027, minimum 50,000, maximum tenor 24 months, currency USD only, and band 1.00 to 4.00.</li>
+<li>FI.WAKALA has category 21028, minimum 1,000,000, maximum tenor 12 months, currencies USD and BHD, and band 3.00 to 6.50.</li>
+</ol>
+<h3>REQ-WAK-017 — Deal validation performance</h3>
+<p>Deal validation shall respond quickly.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Usability</td><td>Medium</td><td>BRD-TRY-07 §7.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Validation results are shown to the dealer without noticeable delay.</li>
+</ol>
+<h2>6. Murabaha Finance</h2>
+<blockquote>Illustrative: this chapter is modelled on standard T24 behaviour and is not taken from the bank's own walkthrough.</blockquote>
+<p>A Murabaha is a cost-plus sale: the bank buys an asset that the customer has asked for and then sells it to the customer at its cost plus an agreed profit, payable in instalments. It is booked in three maker-checker steps in the Islamic company only: the customer's asset request, the bank's purchase of the asset from a supplier, and the sale to the customer, which creates the finance. This chapter covers the three steps, the finance and the reference tables behind them. The controls in it keep every request within Sharia principles (a permissible asset, a signed promise to purchase, a supplier that is not the customer itself) and within the parameters of the Murabaha product. The purchase must then follow an authorised request, once, with dates and a down payment that make sense, and the sale must follow an authorised purchase of an asset the bank owns and holds: an asset is never sold before it is in the bank's possession. Once a later step refers to a record, the record can no longer be amended.</p>
+<h3>REQ-MUR-001 — Islamic company only</h3>
+<p>The system shall allow the Murabaha steps (asset request, asset purchase and Murabaha sale) to be input and authorised only in an Islamic company. Existing records may be viewed from any company.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>BRD-ISL-09 §1.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>In HEAD OFFICE, IS.ASSET.REQUEST,MURABAHA I is refused with APPLICATION NOT ALLOWED IN CONVENTIONAL COMPANY.</li>
+<li>In ISLAMIC HEAD OFFICE, IS.ASSET.REQUEST,MURABAHA I opens a new request; so does Islamic ▸ Murabaha ▸ Asset Request in the menu.</li>
+<li>Request AR/26333/00001 can be opened in See mode from HEAD OFFICE.</li>
+<li>In HEAD OFFICE, IS.ASSET.PURCHASE,MURABAHA I and IS.MURABAHA.SALE,MURABAHA I are refused with the same message.</li>
+</ol>
+<h3>REQ-MUR-002 — Asset request reference</h3>
+<p>The system shall allocate each new asset request a reference made of AR, the business date in year and day-of-year form and a five-digit sequence for that day.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>Medium</td><td>FSD-ISL-09 §2.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>The first request entered on business date 03 DEC 2026 is AR/26337/00001 and the next AR/26337/00002.</li>
+<li>The screen title shows the reference and the company, for example Murabaha Asset Request AR/26337/00001 (ISLAMIC HEAD OFFICE).</li>
+<li>The new request appears in Islamic ▸ Murabaha ▸ Authorise/Delete Asset Request under that reference until it is authorised.</li>
+</ol>
+<h3>REQ-MUR-003 — Sharia-compliant customers only</h3>
+<p>The system shall reject an asset request for a customer that is not Sharia compliant.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-SHR-02 §3.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Customer 100113 (Gulf Spirits Distribution, Sharia Compliant N) is rejected with CUSTOMER NOT SHARIA COMPLIANT.</li>
+<li>Customer 100102 (National Construction, Sharia Compliant Y) is accepted.</li>
+</ol>
+<h3>REQ-MUR-004 — Sharia-permissible assets only</h3>
+<p>The system shall reject an asset request whose asset type is not marked Sharia permissible. Gold bullion shall be treated as not permissible, because a deferred sale of gold is not allowed.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-SHR-02 §4.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Asset type ALCOHOL (Alcoholic Beverages) is rejected with ASSET TYPE NOT SHARIA PERMISSIBLE; so are TOBACCO, PORK and GOLD.BULLION.</li>
+<li>Asset types EQUIPMENT, VEHICLES, RAW.MATERIALS, LME.ALUMINIUM, LME.COPPER and BUILDING.MATERIALS are accepted.</li>
+</ol>
+<h3>REQ-MUR-005 — Supplier cannot be the customer</h3>
+<p>The system shall reject an asset request whose supplier is a vendor that is also the requesting customer, so that the customer cannot sell the bank an asset the bank then sells back to the customer (an 'Inah sale).</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-SHR-02 §4.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Customer 100105 (Gulf Commodities) with supplier V1005 (Gulf Commodities Trading House, customer 100105) is rejected with SUPPLIER CANNOT BE THE CUSTOMER.</li>
+<li>Customer 100102 with supplier V1005 is accepted.</li>
+<li>Customer 100105 with supplier V1004 (Thames Metals Brokerage) is accepted.</li>
+</ol>
+<h3>REQ-MUR-006 — Promise to purchase</h3>
+<p>The system shall require the customer's promise to purchase to be signed before an asset request is accepted. The promise shall default to not signed.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-SHR-02 §5.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A new request shows Promise Signed N.</li>
+<li>A request with Promise Signed N is rejected with PROMISE TO PURCHASE NOT SIGNED.</li>
+<li>The same request with Promise Signed Y is accepted.</li>
+</ol>
+<h3>REQ-MUR-007 — Minimum asset value</h3>
+<p>The asset value of a request shall be at least the minimum amount of the selected product; a value equal to the minimum shall be accepted.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-ISL-09 §3.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A MURABAHA.SME request for 2 units at BHD 5,000.000 (value BHD 10,000.000) is accepted.</li>
+<li>The same request at BHD 4,999.999 per unit (value BHD 9,999.998) is rejected with ASSET VALUE BELOW MINIMUM FOR PRODUCT.</li>
+<li>A COMMODITY.MURABAHA request of USD 249,999.99 is rejected with the same message; USD 250,000.00 is accepted.</li>
+</ol>
+<h3>REQ-MUR-008 — Currencies permitted by the product</h3>
+<p>The request currency shall be one of the currencies permitted for the selected product.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-ISL-09 §3.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A MURABAHA.SME request in SAR is rejected with CURRENCY NOT ALLOWED FOR PRODUCT.</li>
+<li>A COMMODITY.MURABAHA request in BHD is rejected with the same message.</li>
+<li>A MURABAHA.CORP request in SAR is accepted.</li>
+</ol>
+<h3>REQ-MUR-009 — Maximum tenor</h3>
+<p>The requested tenor, in months, shall not exceed the maximum tenor of the selected product.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-ISL-09 §3.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A MURABAHA.SME request (maximum 60 months) with Requested Tenor 61 is rejected with TENOR EXCEEDS PRODUCT MAXIMUM; Requested Tenor 60 is accepted.</li>
+<li>A MURABAHA.CORP request (maximum 84 months) with Requested Tenor 85 is rejected with the same message.</li>
+<li>A COMMODITY.MURABAHA request (maximum 36 months) with Requested Tenor 37 is rejected with the same message.</li>
+</ol>
+<h3>REQ-MUR-010 — Quantity, unit price and tenor above zero</h3>
+<p>The quantity, the unit price and the requested tenor of a request shall each be greater than zero.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Medium</td><td>FSD-ISL-09 §2.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Quantity 0 is rejected with QUANTITY MUST BE GREATER THAN ZERO.</li>
+<li>Unit Price 0 is rejected with UNIT PRICE MUST BE GREATER THAN ZERO.</li>
+<li>Requested Tenor 0 is rejected with REQUESTED TENOR MUST BE GREATER THAN ZERO.</li>
+</ol>
+<h3>REQ-MUR-011 — Asset value and request stage</h3>
+<p>The system shall calculate the asset value as the quantity times the unit price, rounded half up to the decimal places of the request currency, and shall reject a unit price with more decimal places than the currency allows. A new request shall show the stage REQUESTED.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Calculation</td><td>High</td><td>FSD-ISL-09 §2.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>3 units at BHD 12,000 give Asset Value 36000.000 and Stage REQUESTED.</li>
+<li>200.5 units at USD 2,450.00 give Asset Value 491225.00.</li>
+<li>A USD Unit Price of 1.0005 is rejected with UNIT PRICE TOO MANY DECIMALS FOR CURRENCY.</li>
+<li>0.5 units at BHD 0.001 give Asset Value 0.001 (0.0005 rounded half up).</li>
+</ol>
+<h3>REQ-MUR-012 — Murabaha reference tables</h3>
+<p>The system shall hold the asset types, the vendors and the Murabaha products as reference tables. Each asset type shall be marked Sharia permissible or not; a vendor may carry the customer number under which it is also a customer; each product shall define its category, minimum amount, maximum tenor, permitted currencies and profit-rate band.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>Medium</td><td>BRD-ISL-09 §6.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Asset types ALCOHOL, TOBACCO, PORK and GOLD.BULLION are marked not permissible; the other six are permissible.</li>
+<li>Vendors V1001 to V1005 exist, and only V1005 carries a customer number (100105).</li>
+<li>MURABAHA.SME has category 21060, minimum 10,000, maximum tenor 60 months, currencies BHD and USD, and band 4.00 to 9.00.</li>
+<li>MURABAHA.CORP has category 21061, minimum 100,000, maximum tenor 84 months, currencies BHD, USD, SAR and AED, and band 3.00 to 8.00.</li>
+<li>COMMODITY.MURABAHA has category 21062, minimum 250,000, maximum tenor 36 months, currency USD only, and band 2.50 to 6.00.</li>
+</ol>
+<h3>REQ-MUR-013 — Amending and reversing a request</h3>
+<p>An authorised asset request may be amended until a purchase, authorised or not, refers to it; after that the amendment shall be refused. An asset request shall never be reversed once authorised.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>FSD-ISL-09 §3.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Request AR/26333/00001, which no purchase refers to, can be opened for amendment with IS.ASSET.REQUEST,MURABAHA I AR/26333/00001. View on the Islamic ▸ Murabaha ▸ Murabaha Pipeline row shows it read-only.</li>
+<li>Once an asset purchase refers to a request, amending it is refused with ASSET REQUEST ALREADY PURCHASED.</li>
+<li>AUTHOR1 reversing an authorised request is refused with EB-FUNT.NOT.ALLOWED.APP.</li>
+</ol>
+<h3>REQ-MUR-014 — Purchase only against an authorised request</h3>
+<p>The system shall allow an asset purchase only against an asset request that is authorised, meaning live and with no unauthorised amendment pending. A request that exists only unauthorised, or that has a pending amendment, shall be refused, and a request that does not exist shall be reported as missing.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>FSD-ISL-09 §3.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A purchase on the unauthorised request AR/26336/00001 is rejected with ASSET REQUEST NOT AUTHORISED.</li>
+<li>After AR/26333/00001 is amended and left unauthorised, a purchase on it is rejected with ASSET REQUEST NOT AUTHORISED.</li>
+<li>A purchase on AR/26999/00009 is rejected with ASSET REQUEST AR/26999/00009 MISSING.</li>
+<li>A purchase on the authorised request AR/26333/00001 is accepted.</li>
+</ol>
+<h3>REQ-MUR-015 — One purchase per request</h3>
+<p>The system shall allow at most one asset purchase, authorised or not, for an asset request. A second purchase on a request that another purchase holds shall be rejected. The purchase that holds the request may itself be amended.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>FSD-ISL-09 §3.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A purchase on AR/26326/00001, which AP/26329/00001 holds, is rejected with ASSET REQUEST ALREADY PURCHASED.</li>
+<li>While a new purchase AP/26337/00001 on AR/26333/00001 awaits authorisation, a second purchase on the same request is rejected with ASSET REQUEST ALREADY PURCHASED.</li>
+<li>AP/26337/00001 can be re-opened, changed and committed again without that message.</li>
+</ol>
+<h3>REQ-MUR-016 — Purchase defaults and cost price</h3>
+<p>The system shall default the supplier, quantity and unit price of a purchase from its asset request, again whenever the request is changed, and the vendor account from the supplier's payment account. It shall show the customer, currency and asset type of the request and calculate the cost price as the quantity times the unit price, rounded half up to the currency decimal places, plus the additional costs. Additional costs and down payment start at 0, the purchase date at the business date, possession confirmed at N and the stage at PURCHASED.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Calculation</td><td>High</td><td>FSD-ISL-09 §3.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A purchase on AR/26333/00001 shows Supplier V1001, Quantity 4, Unit Price 85000.00, Customer 100110, Currency USD and Cost Price 340000.00.</li>
+<li>Additional Costs 1500 on that purchase give Cost Price 341500.00.</li>
+<li>The Vendor Account is the payment account of V1001, GMB-VND-1001-0001.</li>
+<li>Changing the Asset Request to AR/26326/00001 gives Supplier V1002, Quantity 10 and Unit Price 18000.000.</li>
+</ol>
+<h3>REQ-MUR-017 — Purchase and possession dates</h3>
+<p>The system shall reject a purchase date in the future, a possession date before the purchase date, and, once possession is confirmed, a possession date in the future. A planned possession date in the future is accepted while possession is not confirmed.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Medium</td><td>FSD-ISL-09 §3.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Purchase Date 04 DEC 2026, with business date 03 DEC 2026, is rejected with PURCHASE DATE CANNOT BE IN THE FUTURE.</li>
+<li>Possession Date 02 DEC 2026 with Purchase Date 03 DEC 2026 is rejected with POSSESSION DATE BEFORE PURCHASE DATE.</li>
+<li>Possession Date 05 DEC 2026 with Possession Confirmed Y is rejected with POSSESSION DATE CANNOT BE IN THE FUTURE.</li>
+<li>Possession Date 05 DEC 2026 with Possession Confirmed N is accepted.</li>
+</ol>
+<h3>REQ-MUR-018 — Down payment below cost price</h3>
+<p>The system shall reject a down payment that is equal to or more than the cost price of the purchase, so that part of the cost is always financed.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>FSD-ISL-09 §3.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>On a purchase with Cost Price 340000.00, Down Payment 340000.00 is rejected with DOWN PAYMENT MUST BE LESS THAN COST PRICE.</li>
+<li>Down Payment 339999.99 is accepted.</li>
+</ol>
+<h3>REQ-MUR-019 — Purchase supplier is not the customer</h3>
+<p>The system shall reject a purchase whose supplier is a vendor registered under the customer number of the request's customer, as on the request itself.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-SHR-02 §3.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>On a new, authorised asset request for customer 100105 with Supplier V1004, a purchase with the Supplier changed to V1005 is rejected with SUPPLIER CANNOT BE THE CUSTOMER.</li>
+<li>The same purchase with Supplier V1004 is accepted.</li>
+</ol>
+<h3>REQ-MUR-020 — Authorising a purchase updates the request</h3>
+<p>The system shall, when an asset purchase is authorised, move its asset request to the stage PURCHASED with the purchase as its purchase reference, keeping the earlier version of the request in history. A purchase authorised again after an amendment shall not change the request again. If the request was bought by another purchase in the meantime the authorisation shall be refused and rolled back. A purchase can be amended until a sale refers to it, which is how possession is confirmed later, and can never be reversed. The asset request of an authorised purchase cannot be changed, so that no request is left marked as purchased by a purchase that no longer refers to it.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>FSD-ISL-09 §3.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>After AP/26337/00001 on AR/26333/00001 is authorised, the request is at version 2 with Stage PURCHASED and Purchase Ref AP/26337/00001, and version 1 is in history.</li>
+<li>Amending the purchase to confirm possession and authorising it again leaves the request at version 2 and the purchase at version 2.</li>
+<li>Amending purchase AP/26322/00001, which sale MS/26323/00001 refers to, is refused with ASSET ALREADY SOLD; so is amending AP/26335/00001, which the unauthorised sale MS/26336/00001 refers to.</li>
+<li>AUTHOR1 reversing an authorised purchase is refused with EB-FUNT.NOT.ALLOWED.APP.</li>
+<li>Amending authorised purchase AP/26329/00001 to point at another authorised request is refused with ASSET REQUEST CANNOT BE CHANGED.</li>
+</ol>
+<h3>REQ-MUR-021 — Sale only of an asset in the bank's possession</h3>
+<p>The system shall allow a Murabaha sale only on an asset purchase that is authorised, meaning live and with no unauthorised amendment pending, and whose possession is confirmed, so that the bank never sells an asset it does not own and hold. A purchase that does not exist shall be reported as missing.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-SHR-02 §5.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A sale on an authorised purchase with Possession Confirmed N is rejected with ASSET NOT IN BANK POSSESSION.</li>
+<li>A sale on a purchase that exists only unauthorised is rejected with the same message.</li>
+<li>After AP/26329/00001 is amended and left unauthorised, a sale on it is rejected with the same message.</li>
+<li>A sale on AP/26999/00009 is rejected with ASSET PURCHASE AP/26999/00009 MISSING.</li>
+<li>A sale on AP/26329/00001 (authorised, Possession Confirmed Y) is accepted.</li>
+</ol>
+<h3>REQ-MUR-022 — One sale per purchase</h3>
+<p>The system shall allow at most one Murabaha sale, authorised or not, for an asset purchase. A sale on a purchase that is already sold, or that another sale holds, shall be rejected. The sale that holds the purchase may itself be changed while it awaits authorisation.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>FSD-ISL-09 §3.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A sale on AP/26322/00001, sold by MS/26323/00001, is rejected with ASSET ALREADY SOLD.</li>
+<li>While a new sale MS/26337/00001 on AP/26329/00001 awaits authorisation, a second sale on the same purchase is rejected with ASSET ALREADY SOLD.</li>
+<li>MS/26337/00001 can be re-opened, changed to Profit Rate 5.50 and committed again, giving Profit Amount 35750.000.</li>
+</ol>
+<h3>REQ-MUR-023 — Sale defaults and carried values</h3>
+<p>The system shall show on a sale the customer, currency, cost price, down payment and possession date of its purchase. The sale date shall default to the business date, the tenor to the requested tenor of the asset request (again whenever the purchase is changed), the repayment frequency to M, the first repayment date to one repayment period after the sale date (again whenever the sale date or the frequency is changed), the settlement account to the customer's account in the currency, the charity undertaking to N and the finance reference to NEW until the sale is committed.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>FSD-ISL-09 §3.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A sale on AP/26329/00001 shows Customer 100102, Currency BHD, Cost Price 182500.000, Down Payment 20000.000 and Possession Date 26 NOV 2026.</li>
+<li>It shows Sale Date 03 DEC 2026, Tenor 48, Repayment Freq M, First Repay Date 03 JAN 2027, Settlement Account 1000000060 and Finance Ref NEW.</li>
+<li>Changing the Repayment Freq to Q gives First Repay Date 03 MAR 2027; changing the Sale Date to 10 DEC 2026 gives 10 JAN 2027.</li>
+<li>A First Repay Date typed as 15 JAN 2027 is kept when another field is changed.</li>
+</ol>
+<h3>REQ-MUR-024 — Sale and first repayment dates</h3>
+<p>The system shall reject a sale date before the possession date of the purchase or before the business date, and a first repayment date that is not after the sale date. When possession was confirmed without a possession date, the purchase date shall stand for the possession date.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-SHR-02 §5.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>On AP/26329/00001 (possession 26 NOV 2026), Sale Date 25 NOV 2026 is rejected with SALE DATE BEFORE POSSESSION DATE and SALE DATE CANNOT BE IN THE PAST.</li>
+<li>Sale Date 04 DEC 2026 is accepted.</li>
+<li>First Repay Date equal to the Sale Date is rejected with FIRST REPAYMENT DATE MUST BE AFTER SALE DATE.</li>
+<li>On a purchase authorised with Possession Confirmed Y, no possession date and Purchase Date 01 DEC 2026, Sale Date 30 NOV 2026 is rejected with SALE DATE BEFORE POSSESSION DATE and SALE DATE CANNOT BE IN THE PAST.</li>
+</ol>
+<h3>REQ-MUR-025 — Tenor and repayment frequency</h3>
+<p>The tenor of a sale, in months, shall be greater than zero, a whole number of repayment periods (one month for M, three months for Q) and no more than the maximum tenor of the product of the asset request.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-ISL-09 §3.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Tenor 10 with Repayment Freq Q is rejected with TENOR NOT A MULTIPLE OF REPAYMENT FREQUENCY; Tenor 12 with Q is accepted.</li>
+<li>On AP/26329/00001 (MURABAHA.CORP, maximum 84 months) Tenor 90 is rejected with TENOR EXCEEDS PRODUCT MAXIMUM; Tenor 84 is accepted.</li>
+<li>Tenor 0 is rejected with TENOR MUST BE GREATER THAN ZERO.</li>
+</ol>
+<h3>REQ-MUR-026 — Profit rate</h3>
+<p>The profit rate of a sale shall be greater than zero. A rate outside the rate band of the product of the asset request shall raise an override that only a senior authoriser can approve.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-ISL-09 §3.5</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Profit Rate 0 is rejected with PROFIT RATE MUST BE GREATER THAN ZERO.</li>
+<li>On a MURABAHA.CORP sale (band 3.00 to 8.00), Profit Rate 8.50 raises the override PROFIT RATE OUTSIDE PERMITTED RANGE; 8.00 raises none.</li>
+<li>AUTHOR1 authorising that sale is refused with OVERRIDE REQUIRES SENIOR AUTHORISER; SUPER1 authorises it.</li>
+</ol>
+<h3>REQ-MUR-027 — Late payment charity undertaking</h3>
+<p>The system shall require the customer's undertaking to give any late payment charge to charity before a sale is accepted, since the bank may not profit from late payment. The undertaking shall default to N.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-SHR-02 §5.6</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A new sale shows Charity Undertaking N.</li>
+<li>A sale with Charity Undertaking N is rejected with LATE PAYMENT CHARITY UNDERTAKING REQUIRED; with Y it is accepted.</li>
+</ol>
+<h3>REQ-MUR-028 — Settlement account for the sale</h3>
+<p>The system shall reject a sale when the customer has no live account in the currency of the sale, from which the instalments would be settled.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Medium</td><td>FSD-ISL-09 §3.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A BHD sale for customer 100102 defaults the Settlement Account to 1000000060.</li>
+<li>Without a live BHD account for the customer, the sale is rejected with NO SETTLEMENT ACCOUNT FOR CUSTOMER IN BHD.</li>
+</ol>
+<h3>REQ-MUR-029 — Financed amount, profit, sale price and instalments</h3>
+<p>The system shall calculate the financed amount as the cost price less the down payment, and the profit, sale price, number of instalments, instalment amount and maturity date from the profit method, profit rate, tenor, repayment frequency and first repayment date, rounded half up to the currency decimal places. Flat profit is the financed amount times the rate times the tenor in years; reducing profit is charged each period on the principal still outstanding, at the rate times the period in years, with a level instalment. The sale price is the financed amount plus the profit. Instalments fall one repayment period apart from the first repayment date, and the maturity date is the last of them.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Calculation</td><td>High</td><td>FSD-ISL-09 §4.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>On AP/26329/00001 the Financed Amount is BHD 162500.000.</li>
+<li>FLAT at 5.00 over 48 months, monthly, gives Profit Amount 32500.000, Sale Price 195000.000, 48 instalments of 4062.500, First Repay Date 03 JAN 2027 and Maturity Date 03 DEC 2030.</li>
+<li>On AP/26335/00001 (Financed Amount USD 450000.00), REDUCING at 4.75 over 12 months, quarterly, gives Profit Amount 13438.23, Sale Price 463438.23, 4 instalments of 115859.56 and Maturity Date 03 DEC 2027.</li>
+<li>While the profit method is blank, the profit, sale price, instalments and maturity date are blank.</li>
+</ol>
+<h3>REQ-MUR-030 — Authorising a sale creates the finance</h3>
+<p>The system shall give a sale its finance reference when it is committed, made of AA, the business date in year and day-of-year form and five characters from the same sequence as loan arrangements, so that a finance and a loan never share a reference. When the sale is authorised it shall create the Murabaha finance under that reference, with status CURRENT, the request, purchase and sale it came from, the terms of the sale and its audit trail, and shall move the purchase to stage SOLD with the sale as its sale reference and the request to stage FINANCED, keeping the earlier versions in history. If the finance already exists, or the asset was sold or left the bank's possession in the meantime, the authorisation shall be refused and rolled back.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>FSD-ISL-09 §4.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>The first sale committed on business date 03 DEC 2026 gets Finance Ref AA2633700001; a new loan committed afterwards gets arrangement AA2633700002.</li>
+<li>After that sale on AP/26329/00001 is authorised, finance AA2633700001 exists with Fin Status CURRENT and the sale's terms, the purchase is at version 2 with Stage SOLD, and request AR/26326/00001 is at version 3 with Stage FINANCED.</li>
+<li>AUTHOR1 authorising the unauthorised sale MS/26336/00001 creates finance AA26336E0005 with Sale Price 463438.23.</li>
+<li>If finance AA2633700001 already exists, authorising the sale is refused with FINANCE AA2633700001 ALREADY CREATED and the sale stays unauthorised.</li>
+</ol>
+<h3>REQ-MUR-031 — Murabaha finance is see-only</h3>
+<p>The system shall show a Murabaha finance in See mode only; it cannot be input, amended, authorised or reversed by a user.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>Medium</td><td>FSD-ISL-09 §4.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>ISLAMIC.FINANCE I AA26323D0004 is refused with EB-FUNT.NOT.ALLOWED.APP.</li>
+<li>ISLAMIC.FINANCE S AA26323D0004 shows Fin Status CURRENT.</li>
+</ol>
+<h3>REQ-MUR-032 — No amendment once a later step refers to a record</h3>
+<p>An authorised sale shall never be amended or reversed, since its finance exists. An amendment of a request or purchase that was entered before a later step came to refer to it shall be refused when it is authorised, as it would be when entered.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>FSD-ISL-09 §3.5</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Amending sale MS/26323/00001 is refused with FINANCE AA26323D0004 ALREADY CREATED.</li>
+<li>AUTHOR1 reversing sale MS/26323/00001 is refused with EB-FUNT.NOT.ALLOWED.APP.</li>
+<li>An amendment of AP/26329/00001 left unauthorised, then referred to by a sale that INPUTTER2 puts on hold, is refused on authorisation with ASSET ALREADY SOLD, and the purchase keeps its authorised values.</li>
+<li>An amendment of AR/26333/00001 left unauthorised, then referred to by a purchase that INPUTTER2 puts on hold, is refused on authorisation with ASSET REQUEST ALREADY PURCHASED; once that purchase is deleted, the amendment is authorised.</li>
+</ol>
+<h3>REQ-MUR-033 — Authorise and delete each Murabaha step from the menu</h3>
+<p>The system shall list the unauthorised asset requests, asset purchases and Murabaha sales in one Authorise/Delete screen for each step, reached from the Murabaha group of the Islamic menu. Each row opens its record in the version of its step, to be authorised or deleted.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>FSD-ISL-09 §5.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Islamic ▸ Murabaha ▸ Authorise/Delete Asset Request lists AR/26336/00001.</li>
+<li>Islamic ▸ Murabaha ▸ Authorise/Delete Murabaha Sale lists MS/26336/00001.</li>
+<li>Islamic ▸ Murabaha ▸ Authorise/Delete Asset Purchase lists no record while no purchase awaits authorisation.</li>
+<li>The Murabaha group appears in the Islamic column of the menu only.</li>
+</ol>
+<h3>REQ-MUR-034 — Murabaha finances and their schedule</h3>
+<p>The system shall list the live Murabaha finances by customer, product, currency or reference, and show for any finance its instalment schedule: due date, principal, profit, instalment and the deferred sale price still outstanding. The schedule shall be worked out from the terms stored on the finance. An unknown finance shall be refused with RECORD NOT FOUND and a blank reference with ID INPUT MISSING.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>FSD-ISL-09 §5.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Islamic ▸ Murabaha ▸ Murabaha Finances lists AA26323D0004 for customer 100111.</li>
+<li>The Schedule action on that row shows 24 instalments; the first falls on 19 DEC 2026 with principal 2083.333, profit 250.000, instalment 2333.333 and outstanding 53666.667.</li>
+<li>Islamic ▸ Murabaha ▸ Murabaha Schedule with AA99999Z9999 entered in the ID field (or <code>ENQ MURABAHA.SCHEDULE @ID EQ AA99999Z9999</code> on the command line) is refused with RECORD NOT FOUND, and a blank ID field with ID INPUT MISSING.</li>
+</ol>
+<h3>REQ-MUR-035 — Murabaha pipeline</h3>
+<p>The system shall show every asset request, authorised or not, with the stage it has reached, worked out from the records themselves: request unauthorised, requested, purchase unauthorised, purchased, sale unauthorised or financed. It may be narrowed by customer or request reference only; any other selection shall be refused with the message &lt;FIELD&gt; INVALID FIELD.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>Medium</td><td>FSD-ISL-09 §5.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Islamic ▸ Murabaha ▸ Murabaha Pipeline lists AR/26320/00001 FINANCED, AR/26326/00001 PURCHASED, AR/26333/00001 REQUESTED, AR/26334/00001 SALE UNAUTHORISED and AR/26336/00001 REQUEST UNAUTHORISED.</li>
+<li>Selecting customer 100102 lists AR/26326/00001 and AR/26336/00001 only.</li>
+<li>Typing ENQ MURABAHA.PIPELINE STAGE EQ FINANCED on the command line (the selection screen offers only customer and reference) is refused with STAGE INVALID FIELD.</li>
+</ol>
+<h3>REQ-MUR-036 — Murabaha finances on the customer position</h3>
+<p>The system shall show the customer's live Murabaha finances on the customer position, after the loans, with product, currency, sale price, instalment, maturity date and status.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>Medium</td><td>FSD-ISL-09 §5.4</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Customer Position for 100111 shows a Murabaha Finances section with AA26323D0004.</li>
+<li>Customer Position for 100100 shows the section empty.</li>
+</ol>
+<h2>7. Corporate Credit Limits</h2>
+<blockquote>Illustrative: this chapter is modelled on standard T24 behaviour and is not taken from the bank's own walkthrough.</blockquote>
+<p>A corporate credit limit records the amount the bank has approved to lend to a customer under a facility, the date of approval and the date the facility expires. Term loans are booked against a limit, and the limit shows at all times how much of it is committed to live loans and how much remains available. Limits are maintained by the credit administration team in a conventional company, under maker-checker, and the controls in this chapter keep each limit consistent with the loans already drawn on it.</p>
+<h3>REQ-LIM-001 — Limit identifier</h3>
+<p>Each limit shall be identified by the customer number, the seven-digit limit reference and a two-digit serial, separated by full stops, keyed by the user. Only limit reference 0010000 (Term Lending) shall be accepted, and the customer shall be an authorised customer of the bank. The customer shall be shown on the limit from its identifier.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-CRD-04 §2.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Limit 100106.0010000.01 is accepted and shows Customer 100106.</li>
+<li>Limit 100106.0020000.01 is rejected with LIMIT REFERENCE NOT ALLOWED.</li>
+<li>Limit 100106.0010000.1 is rejected with INVALID LIMIT ID.</li>
+<li>Limit 999999.0010000.01 is rejected with CUSTOMER 999999 MISSING.</li>
+</ol>
+<h3>REQ-LIM-002 — Approval date</h3>
+<p>The approval date shall default to the business date and shall not be later than the business date.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Medium</td><td>FSD-CRD-04 §3.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A new limit opened on business date 03 DEC 2026 shows Approval Date 03 DEC 2026.</li>
+<li>An approval date of 04 DEC 2026 is rejected with APPROVAL DATE CANNOT BE IN THE FUTURE.</li>
+</ol>
+<h3>REQ-LIM-003 — Limit validity dates</h3>
+<p>The expiry date of a limit shall be later than its approval date, and the date until which the facility is offered to the customer, where entered, shall not be later than the expiry date.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>FSD-CRD-04 §3.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>With Approval Date 03 DEC 2026, Expiry Date 03 DEC 2026 is rejected with EXPIRY DATE MUST BE AFTER APPROVAL DATE; 04 DEC 2026 is accepted.</li>
+<li>With Expiry Date 31 DEC 2028, Offered Until 01 JAN 2029 is rejected with OFFERED UNTIL CANNOT BE AFTER EXPIRY DATE; 31 DEC 2028 is accepted.</li>
+</ol>
+<h3>REQ-LIM-004 — Internal and advised amounts</h3>
+<p>The internal amount (approved by the bank) shall be greater than zero, and the advised amount (communicated to the customer) shall not exceed the internal amount.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-CRD-04 §3.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A BHD limit with Internal Amount 500,000 and Advised Amount 500,000.001 is rejected with ADVISED AMOUNT CANNOT EXCEED INTERNAL AMOUNT; Advised Amount 400,000 is accepted.</li>
+<li>An Internal Amount of 0 is rejected with INTERNAL AMOUNT MUST BE GREATER THAN ZERO.</li>
+</ol>
+<h3>REQ-LIM-005 — Limit not reduced below its commitments</h3>
+<p>The system shall refuse an amendment that reduces the internal amount below the total committed to live loans on the limit. The check shall be made on input and again on authorisation, so that loans authorised while the amendment was waiting are taken into account.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-CRD-04 §4.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Limit 100100.0010000.01, with USD 2,000,000.00 committed, amended to Internal Amount 1,000,000 is rejected with INTERNAL AMOUNT BELOW COMMITTED AMOUNT.</li>
+<li>The same limit amended to exactly 2,000,000 is accepted.</li>
+<li>An amendment to 2,500,000 entered before a further USD 600,000 loan is authorised on the limit is refused on authorisation with INTERNAL AMOUNT BELOW COMMITTED AMOUNT, and the live limit is unchanged.</li>
+</ol>
+<h3>REQ-LIM-006 — Limit currency fixed while utilised</h3>
+<p>The currency of a limit shall not be changed while any live loan is committed against it.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Medium</td><td>FSD-CRD-04 §3.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Changing limit 100100.0010000.01, with USD 2,000,000.00 committed, from USD to BHD is rejected with CURRENCY CANNOT CHANGE ON A UTILISED LIMIT.</li>
+<li>Changing the currency of limit 100103.0010000.01, with nothing committed, is accepted.</li>
+</ol>
+<h3>REQ-LIM-007 — Committed and available amounts</h3>
+<p>The system shall show on each limit the total committed, being the sum of the commitment amounts of the live loans booked against it, and the available amount, being the internal amount less the total committed. Both shall be updated whenever a loan on the limit or an amendment of the limit is authorised. Loans awaiting authorisation shall not reduce the available amount.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Calculation</td><td>High</td><td>BRD-CRD-04 §4.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Limit 100101.0010000.01 (BHD 2,000,000) with loan AA26288B0002 of BHD 1,500,000.000 shows Total Committed 1500000.000 and Available Amount 500000.000.</li>
+<li>Limit 100103.0010000.01 shows Total Committed 0.00 and Available Amount 3000000.00 while the USD 750,000.00 loan entered for customer 100103 awaits authorisation.</li>
+<li>After a new USD 500,000 loan on limit 100100.0010000.01 is authorised, the limit shows Total Committed 2500000.00 and Available Amount 2500000.00.</li>
+</ol>
+<h3>REQ-LIM-008 — Limit maintenance restrictions</h3>
+<p>Limits shall be input and authorised only in a conventional company; an existing limit may be viewed from any company. A limit may be amended under maker-checker but shall not be reversed.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>Medium</td><td>BRD-CRD-04 §1.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>In ISLAMIC HEAD OFFICE, LIMIT,CORP I is refused with APPLICATION NOT ALLOWED IN ISLAMIC COMPANY.</li>
+<li>In HEAD OFFICE, Lending ▸ Limit opens the limit screen.</li>
+<li>AUTHOR1 reversing limit 100100.0010000.01 is refused with EB-FUNT.NOT.ALLOWED.APP.</li>
+</ol>
+<h2>8. Corporate Term Loans</h2>
+<blockquote>Illustrative: this chapter is modelled on standard T24 behaviour and is not taken from the bank's own walkthrough.</blockquote>
+<p>Corporate term loans are booked as arrangements under a lending product and against an approved credit limit. A loan is set up by a new-loan activity, which fixes the commitment, term, fixed interest rate and repayment pattern, and is drawn down by one or more disbursement activities. Each activity is input by the lending operations team and authorised by a second user; the arrangement itself is maintained only through these activities. The controls in this chapter enforce the product parameters and the credit limit, keep drawdowns within the commitment and give relationship managers a repayment schedule for every live loan.</p>
+<h3>REQ-LEN-001 — Loan activities in conventional companies</h3>
+<p>New loans and disbursements shall be input and authorised only in a conventional company, and shall not be reversed once authorised. Each activity shall receive a reference made of AAACT, the business date in year and day-of-year form and a five-digit sequence shared by both activities.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>BRD-LND-05 §1.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>In HEAD OFFICE, Lending ▸ New Loan opens activity AAACT2633700001 on business date 03 DEC 2026.</li>
+<li>In ISLAMIC HEAD OFFICE, AA.ARRANGEMENT.ACTIVITY,LENDING.NEW I and AA.ARRANGEMENT.ACTIVITY,LENDING.DISBURSE I are refused with APPLICATION NOT ALLOWED IN ISLAMIC COMPANY.</li>
+<li>A disbursement opened after that new loan receives the next reference in the same sequence.</li>
+<li>AUTHOR1 reversing an authorised new-loan activity is refused with EB-FUNT.NOT.ALLOWED.APP.</li>
+</ol>
+<h3>REQ-LEN-002 — Product currencies and minimum amount</h3>
+<p>The loan currency shall be one of the currencies permitted for the lending product, and the loan amount shall be at least the product minimum.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-LND-05 §3.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A BRIDGE.LOAN in EUR is rejected with CURRENCY NOT ALLOWED FOR PRODUCT.</li>
+<li>A CORPORATE.TERM.LOAN of USD 99,999.99 is rejected with AMOUNT BELOW MINIMUM FOR PRODUCT; USD 100,000.00 is accepted.</li>
+</ol>
+<h3>REQ-LEN-003 — Effective date, term and maturity</h3>
+<p>The effective date shall default to the business date and shall not be in the past. The term shall be entered as a number of days, months or years (for example 180D, 36M or 5Y), and the system shall derive the maturity date as the effective date plus the term.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>FSD-LND-05 §2.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A new loan on business date 03 DEC 2026 shows Effective Date 03 DEC 2026; an effective date of 02 DEC 2026 is rejected with EFFECTIVE DATE CANNOT BE IN THE PAST.</li>
+<li>Term 36M from 03 DEC 2026 gives Maturity Date 03 DEC 2029, and term 5Y gives 03 DEC 2031.</li>
+<li>Terms 3W and abc are rejected with INVALID TERM and no maturity date is shown.</li>
+</ol>
+<h3>REQ-LEN-004 — Maximum term</h3>
+<p>The maturity date shall not fall beyond the product's maximum term, counted in months from the effective date.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-LND-05 §3.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A CORPORATE.TERM.LOAN (maximum 120 months) for 121M or 11Y is rejected with TERM EXCEEDS PRODUCT MAXIMUM.</li>
+<li>The same loan for 120M is accepted.</li>
+</ol>
+<h3>REQ-LEN-005 — Loan maturing on a non-business day</h3>
+<p>Where the maturity date falls on a weekend (Friday or Saturday) or a bank holiday, the system shall raise an override for the user to accept, keeping the maturity date as derived.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Medium</td><td>FSD-LND-05 §2.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A 36M loan effective 07 DEC 2026 matures on Friday 07 DEC 2029 and raises MATURITY DATE FALLS ON A HOLIDAY.</li>
+<li>Once the override is accepted the loan is committed with Maturity Date 07 DEC 2029.</li>
+<li>A 36M loan effective 03 DEC 2026, maturing on Monday 03 DEC 2029, raises no such override.</li>
+</ol>
+<h3>REQ-LEN-006 — Interest rate within the product band</h3>
+<p>A fixed interest rate outside the product's permitted band shall raise an override that only a Senior Authoriser may approve. Interest shall accrue on an actual-day basis taken from the loan currency.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-LND-05 §3.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A CORPORATE.TERM.LOAN (band 3.00 to 12.00) at 13.00 or 2.99 raises INTEREST RATE OUTSIDE PERMITTED RANGE, marked as needing a senior authoriser.</li>
+<li>A rate of 12.00 raises no override.</li>
+<li>A USD loan shows Day Basis A/360 and a BHD loan A/365.</li>
+</ol>
+<h3>REQ-LEN-007 — Repayment type and frequency</h3>
+<p>The repayment type shall be one the product permits, defaulting to the product's first type, and the repayment frequency shall default to monthly. A bullet loan, which repays its principal at maturity, shall pay interest monthly or quarterly.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Medium</td><td>FSD-LND-05 §4.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A CORPORATE.TERM.LOAN defaults Payment Type CONSTANT and Payment Frequency M.</li>
+<li>Payment Type BULLET on a CORPORATE.TERM.LOAN is rejected with PAYMENT TYPE NOT ALLOWED FOR PRODUCT.</li>
+<li>A BRIDGE.LOAN on BULLET is accepted with frequency M or Q; frequency H is rejected with PAYMENT FREQUENCY NOT ALLOWED FOR PAYMENT TYPE.</li>
+</ol>
+<h3>REQ-LEN-008 — First payment date</h3>
+<p>The first payment date shall default to one repayment period after the effective date, shall be later than the effective date and shall not be later than the maturity date.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Medium</td><td>FSD-LND-05 §4.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A monthly loan effective 03 DEC 2026 defaults First Payment Date 03 JAN 2027; a quarterly one 03 MAR 2027.</li>
+<li>A first payment date of 03 DEC 2026 is rejected with FIRST PAYMENT DATE MUST BE AFTER EFFECTIVE DATE.</li>
+<li>For a loan maturing 03 DEC 2029, 04 DEC 2029 is rejected with FIRST PAYMENT DATE AFTER MATURITY DATE and 03 DEC 2029 is accepted.</li>
+</ol>
+<h3>REQ-LEN-009 — Limit eligibility</h3>
+<p>Every loan shall be booked against a live credit limit of the same customer, in the loan currency, whose expiry date is after the business date. Where the customer has exactly one live limit in the loan currency, whether or not it has expired, the system shall propose it and show its available amount; an expired limit is then rejected on validation.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-CRD-04 §5.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A USD loan for customer 100100 proposes Limit Reference 100100.0010000.01 with Limit Available 3000000.00.</li>
+<li>Limit 100103.0010000.01 on a loan for customer 100100 is rejected with LIMIT DOES NOT BELONG TO CUSTOMER.</li>
+<li>A USD loan for customer 100101 on its BHD limit 100101.0010000.01 is rejected with LIMIT CURRENCY DIFFERS FROM LOAN CURRENCY.</li>
+<li>A USD loan for customer 100104 proposes its only USD limit, 100104.0010000.01, which expired on 30 NOV 2026, and is rejected with LIMIT EXPIRED.</li>
+<li>A limit whose expiry date is the business date, 03 DEC 2026, is rejected with LIMIT EXPIRED.</li>
+<li>Limit 100100.0010000.02, which does not exist, is rejected with LIMIT 100100.0010000.02 MISSING.</li>
+</ol>
+<h3>REQ-LEN-010 — Loan in excess of the available limit</h3>
+<p>Where the loan amount exceeds the available amount of the limit, the system shall raise an override stating the limit and the excess, which only a Senior Authoriser may approve.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-CRD-04 §5.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A USD 3,500,000 loan on limit 100100.0010000.01 (available USD 3,000,000.00) raises LIMIT 100100.0010000.01 EXCEEDED BY USD 500,000.00.</li>
+<li>After the override is accepted, AUTHOR1 is refused with OVERRIDE REQUIRES SENIOR AUTHORISER and SUPER1 authorises the loan.</li>
+<li>A loan of exactly USD 3,000,000 raises no excess override.</li>
+</ol>
+<h3>REQ-LEN-011 — Loan maturing after the limit expires</h3>
+<p>Where the loan matures after the expiry date of its limit, the system shall raise an override for the user to accept.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Medium</td><td>BRD-CRD-04 §5.3</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A 36M BHD loan for customer 100101 from 03 DEC 2026, maturing 03 DEC 2029 on limit 100101.0010000.01 (expiring 31 DEC 2028), raises LOAN MATURITY AFTER LIMIT EXPIRY.</li>
+<li>The same loan for 24M raises no such override.</li>
+</ol>
+<h3>REQ-LEN-012 — Settlement accounts</h3>
+<p>The payout and payin accounts shall default to the customer's live account in the loan currency, replacing any account entered that is not the customer's in the loan currency. A loan shall not be accepted for a customer that holds no account in the loan currency.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>FSD-LND-05 §5.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A USD loan for customer 100100 defaults both Payout Account and Payin Account to 1000000036.</li>
+<li>A EUR loan for customer 100100, which holds only BHD and USD accounts, is rejected with NO SETTLEMENT ACCOUNT FOR CUSTOMER IN EUR.</li>
+<li>On a USD loan for customer 100100, a payout or payin account of another customer, or 100100's own BHD account, is replaced by 1000000036.</li>
+</ol>
+<h3>REQ-LEN-013 — Arrangement created on authorisation</h3>
+<p>The system shall allocate the arrangement number when the new-loan activity is committed and shall create the live arrangement only when the activity is authorised, with the agreed terms, the commitment equal to the loan amount, nothing disbursed and status AUTH. Deleting an unauthorised new-loan activity shall create no arrangement.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>BRD-LND-05 §2.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Before commit the Arrangement field shows NEW; on commit the first new loan of 03 DEC 2026 is given arrangement AA2633700001.</li>
+<li>No arrangement exists until the activity is authorised.</li>
+<li>After AUTHOR1 authorises a USD 500,000 loan, arrangement AA2633700001 shows Commitment Amount 500000.00, Total Disbursed 0.00, Undrawn 500000.00, Arr Status AUTH and the activity reference in Orig Activity.</li>
+</ol>
+<h3>REQ-LEN-014 — Drawdown of a live arrangement</h3>
+<p>A disbursement shall be entered only against a live arrangement. The system shall show the arrangement's customer, currency, commitment and undrawn amount, and shall default the payout account from the arrangement; the payout account shall belong to the arrangement's customer and be in the arrangement currency.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>FSD-LND-05 §6.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Arrangement AA26335A0001 shows Customer 100100, Currency USD, Commitment Amount 2000000.00, Undrawn 2000000.00 and Payout Account 1000000036.</li>
+<li>Arrangement AA26336C0003, whose new loan still awaits authorisation, is rejected with ARRANGEMENT AA26336C0003 MISSING.</li>
+<li>Customer 100100's BHD account as payout account on AA26335A0001 is rejected with ACCOUNT NOT FOR CUSTOMER IN USD.</li>
+</ol>
+<h3>REQ-LEN-015 — Drawdown date</h3>
+<p>The drawdown date shall default to the business date, shall not be in the past, shall not be before the arrangement's effective date and shall be before its maturity date.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>Medium</td><td>FSD-LND-05 §6.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>A drawdown dated 02 DEC 2026 on business date 03 DEC 2026 is rejected with EFFECTIVE DATE CANNOT BE IN THE PAST.</li>
+<li>On a 36M loan effective 10 DEC 2026, a drawdown dated 09 DEC 2026 is rejected with DISBURSEMENT DATE BEFORE ARRANGEMENT START; 10 DEC 2026 is accepted.</li>
+<li>On the same loan, maturing 10 DEC 2029, a drawdown dated 10 DEC 2029 is rejected with DISBURSEMENT DATE NOT BEFORE MATURITY DATE; 09 DEC 2029 is accepted.</li>
+</ol>
+<h3>REQ-LEN-016 — Drawdown within the undrawn commitment</h3>
+<p>The drawdown amount shall be greater than zero and shall not exceed the undrawn commitment, being the commitment less the amounts already disbursed and less other drawdowns on the same arrangement awaiting authorisation. Partial drawdowns shall be allowed.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Validation</td><td>High</td><td>BRD-LND-05 §4.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>On AA26335A0001 (undrawn USD 2,000,000.00), USD 2,000,000.01 is rejected with AMOUNT EXCEEDS UNDRAWN COMMITMENT and USD 500,000.00 is accepted.</li>
+<li>An amount of 0 is rejected with AMOUNT MUST BE GREATER THAN ZERO.</li>
+<li>On a USD 500,000 loan with a USD 300,000 drawdown awaiting authorisation, a second drawdown of USD 250,000 is rejected and USD 200,000 is accepted.</li>
+</ol>
+<h3>REQ-LEN-017 — Arrangement updated by each drawdown</h3>
+<p>On authorisation of a drawdown the system shall add the amount to the arrangement's total disbursed, recalculate the undrawn amount and set the arrangement status to CURRENT, keeping the previous version of the arrangement in history.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>High</td><td>BRD-LND-05 §4.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Authorising a USD 300,000 drawdown on a USD 500,000 arrangement shows Total Disbursed 300000.00, Undrawn 200000.00 and Arr Status CURRENT, with CURR.NO 2 and version 1 in history.</li>
+<li>A second authorised drawdown of USD 200,000 brings Undrawn to 0.00 and CURR.NO to 3.</li>
+<li>Nothing on the arrangement changes while the drawdown awaits authorisation.</li>
+</ol>
+<h3>REQ-LEN-018 — Repayment schedule enquiry</h3>
+<p>The system shall provide a repayment schedule for any live arrangement, listing for each instalment the payment date, principal, interest, total due and outstanding balance. Instalments shall fall one repayment period apart from the first payment date, with the last on the maturity date clearing the balance. Principal shall be repaid in equal instalments of principal and interest (CONSTANT), equal amounts of principal (LINEAR) or in full at maturity (BULLET), and interest shall be calculated on actual days at the currency's day basis. Once any amount has been drawn the schedule shall be calculated on the total disbursed; before any drawdown it shall be projected on the commitment and marked PROJECTED – NOT YET DISBURSED.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Calculation</td><td>High</td><td>FSD-LND-05 §7.1</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>Lending ▸ Loan Schedule for AA26288B0002 (LINEAR, quarterly, 5.75%) is calculated on the BHD 1,000,000.000 disbursed, not the BHD 1,500,000.000 commitment, and shows 20 instalments with no PROJECTED note; the first, on 15 JAN 2027, is principal 50000.000, interest 14493.151 and total 64493.151, and the last, on 15 OCT 2031, leaves 0.000 outstanding.</li>
+<li>For AA26335A0001 (CONSTANT, monthly, nothing drawn) the schedule is marked PROJECTED – NOT YET DISBURSED and the first instalment, on 01 JAN 2027, is principal 50103.57, interest 11194.44 and total 61298.01.</li>
+<li>The Schedule drill-down of Loans by Customer opens the same schedule.</li>
+<li>An arrangement number that does not exist returns RECORD NOT FOUND.</li>
+</ol>
+<h3>REQ-LEN-019 — Arrangement maintained only through activities</h3>
+<p>The loan arrangement shall be available for viewing only; it shall be created and changed solely by authorised loan activities.</p>
+<table>
+<thead><tr><th>Type</th><th>Priority</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Security</td><td>Medium</td><td>BRD-LND-05 §2.2</td></tr>
+</tbody>
+</table>
+<p>Acceptance criteria</p>
+<ol>
+<li>AA.ARRANGEMENT I AA26335A0001 is refused with EB-FUNT.NOT.ALLOWED.APP.</li>
+<li>The View drill-down of Loans by Customer opens AA26335A0001 in the Loan Arrangement Overview screen.</li>
+</ol>
+</section>
+<section id="guides-aa-arrangement-activity-lending-disburse">
+<h1>Disburse Corporate Loan (AA.ARRANGEMENT.ACTIVITY,LENDING.DISBURSE)</h1>
+<blockquote>Illustrative: this screen is modelled on standard T24 behaviour and is not taken from the bank's own walkthrough.</blockquote>
+<p>Drawdown of a LIVE corporate loan arrangement (activity LENDING-DISBURSE-COMMITMENT), entered in a conventional company. Customer, currency, commitment and undrawn amount come from the arrangement, and the payout account defaults to the arrangement's (it must be the customer's account in the arrangement currency). Undrawn is the commitment less the total disbursed and less the other unauthorised drawdowns on the arrangement, so two pending drawdowns cannot overdraw it. Partial drawdowns are allowed. Authorising the activity updates the arrangement: total disbursed, undrawn and status CURRENT.</p>
+<h2>Where to find it</h2>
+<ul>
+<li>Menu: Conventional ▸ Lending ▸ Disburse Loan</li>
+<li>Menu: Conventional ▸ Lending ▸ Authorise/Delete Loan Activity (View from Unauthorised Loan Activity)</li>
+<li>Command: <code>AA.ARRANGEMENT.ACTIVITY,LENDING.DISBURSE I</code></li>
+<li>ID format: AAACT{YYDDD}{SEQ5}</li>
+<li>Companies: HEAD OFFICE, LONDON</li>
+</ul>
+<h2>Functions</h2>
+<table>
+<thead><tr><th>Function</th><th>Inputter</th><th>Authoriser</th><th>Senior</th></tr></thead>
+<tbody>
+<tr><td>I Input</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>A Authorise</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>S See</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>D Delete</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>V Verify</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>H Hold</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>E Unauthorised list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>L Live list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+<h2>Fields</h2>
+<h3>Arrangement</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Activity</td><td>ACTIVITY</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Arrangement</td><td>ARRANGEMENT</td><td>lookup</td><td>Yes</td><td>AA.ARRANGEMENT</td><td></td><td></td></tr>
+<tr><td>Customer</td><td>CUSTOMER</td><td>display</td><td>No</td><td>CUSTOMER</td><td></td><td></td></tr>
+<tr><td>Currency</td><td>CURRENCY</td><td>display</td><td>No</td><td>CURRENCY</td><td></td><td></td></tr>
+<tr><td>Commitment Amount</td><td>COMMITMENT.AMOUNT</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Undrawn</td><td>UNDRAWN</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<h3>Disbursement</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Effective Date</td><td>EFFECTIVE.DATE</td><td>date</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Amount</td><td>AMOUNT</td><td>amount</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Payout Account</td><td>PAYOUT.ACCOUNT</td><td>lookup</td><td>Yes</td><td>ACCOUNT</td><td></td><td></td></tr>
+</tbody>
+</table>
+<h2>Validation rules</h2>
+<table>
+<thead><tr><th>Field</th><th>Message</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Effective Date</td><td>EFFECTIVE DATE CANNOT BE IN THE PAST</td><td>Date cannot be before today</td></tr>
+<tr><td>Effective Date</td><td>DISBURSEMENT DATE BEFORE ARRANGEMENT START</td><td>The drawdown cannot be before the arrangement's effective date</td></tr>
+<tr><td>Effective Date</td><td>DISBURSEMENT DATE NOT BEFORE MATURITY DATE</td><td>The drawdown must be before the arrangement's maturity date</td></tr>
+<tr><td>Amount</td><td>AMOUNT MUST BE GREATER THAN ZERO</td><td>The amount must be greater than zero</td></tr>
+<tr><td>Amount</td><td>AMOUNT EXCEEDS UNDRAWN COMMITMENT</td><td>The amount cannot exceed the commitment less the total disbursed and the other unauthorised drawdowns</td></tr>
+<tr><td>Payout Account</td><td>PAYOUT ACCOUNT ACCOUNT NOT FOR CUSTOMER IN &lt;currency&gt;</td><td>The payout account must be the arrangement customer's, in the arrangement currency</td></tr>
+</tbody>
+</table>
+<h2>Lifecycle</h2>
+<p>A new record is saved as INAU (waiting for authorisation) when it is committed, or as IHLD when it is put on hold. It becomes LIVE when a different user authorises it.</p>
+</section>
+<section id="guides-aa-arrangement-activity-lending-new">
+<h1>New Corporate Loan (AA.ARRANGEMENT.ACTIVITY,LENDING.NEW)</h1>
+<blockquote>Illustrative: this screen is modelled on standard T24 behaviour and is not taken from the bank's own walkthrough.</blockquote>
+<p>New corporate loan (activity LENDING-NEW-ARRANGEMENT), entered in a conventional company. The product gives the currencies, minimum amount, maximum term, rate band and repayment types. Term is a T24 term (36M, 5Y, 180D) from the effective date. The settlement accounts default to the customer's live account in the loan currency, the limit to the customer's only live limit in that currency. The arrangement id is allocated on commit; authorising the activity creates the LIVE AA.ARRANGEMENT. A loan above the available limit or a rate outside the band needs a senior authoriser.</p>
+<h2>Where to find it</h2>
+<ul>
+<li>Menu: Conventional ▸ Lending ▸ New Loan</li>
+<li>Menu: Conventional ▸ Lending ▸ Authorise/Delete Loan Activity (View from Unauthorised Loan Activity)</li>
+<li>Command: <code>AA.ARRANGEMENT.ACTIVITY,LENDING.NEW I</code></li>
+<li>ID format: AAACT{YYDDD}{SEQ5}</li>
+<li>Companies: HEAD OFFICE, LONDON</li>
+</ul>
+<h2>Functions</h2>
+<table>
+<thead><tr><th>Function</th><th>Inputter</th><th>Authoriser</th><th>Senior</th></tr></thead>
+<tbody>
+<tr><td>I Input</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>A Authorise</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>S See</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>D Delete</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>V Verify</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>H Hold</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>E Unauthorised list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>L Live list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+<h2>Fields</h2>
+<h3>Arrangement</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Activity</td><td>ACTIVITY</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Arrangement</td><td>ARRANGEMENT</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Customer</td><td>CUSTOMER</td><td>lookup</td><td>Yes</td><td>CUSTOMER</td><td></td><td></td></tr>
+<tr><td>Product</td><td>PRODUCT</td><td>lookup</td><td>Yes</td><td>LENDING.PRODUCT</td><td></td><td></td></tr>
+<tr><td>Currency</td><td>CURRENCY</td><td>lookup</td><td>Yes</td><td>CURRENCY</td><td></td><td></td></tr>
+<tr><td>Effective Date</td><td>EFFECTIVE.DATE</td><td>date</td><td>Yes</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<h3>Commitment</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Amount</td><td>AMOUNT</td><td>amount</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Term</td><td>TERM</td><td>text</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Maturity Date</td><td>MATURITY.DATE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<h3>Principal Interest</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Fixed Rate</td><td>FIXED.RATE</td><td>number</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Day Basis</td><td>DAY.BASIS</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<h3>Payment Schedule</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Payment Type</td><td>PAYMENT.TYPE</td><td>select</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Payment Frequency</td><td>PAYMENT.FREQ</td><td>select</td><td>Yes</td><td></td><td>M</td><td></td></tr>
+<tr><td>First Payment Date</td><td>FIRST.PAYMENT.DATE</td><td>date</td><td>Yes</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<h3>Settlement</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Payout Account</td><td>PAYOUT.ACCOUNT</td><td>lookup</td><td>No</td><td>ACCOUNT</td><td></td><td></td></tr>
+<tr><td>Payin Account</td><td>PAYIN.ACCOUNT</td><td>lookup</td><td>No</td><td>ACCOUNT</td><td></td><td></td></tr>
+</tbody>
+</table>
+<h3>Limit</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Limit Reference</td><td>LIMIT.REFERENCE</td><td>lookup</td><td>Yes</td><td>LIMIT</td><td></td><td></td></tr>
+<tr><td>Limit Available</td><td>LIMIT.AVAIL</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<h2>Validation rules</h2>
+<table>
+<thead><tr><th>Field</th><th>Message</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Currency</td><td>CURRENCY NOT ALLOWED FOR PRODUCT</td><td>The currency must be one of the product's currencies</td></tr>
+<tr><td>Effective Date</td><td>EFFECTIVE DATE CANNOT BE IN THE PAST</td><td>Date cannot be before today</td></tr>
+<tr><td>Amount</td><td>AMOUNT BELOW MINIMUM FOR PRODUCT</td><td>The amount must be at least the product's minimum amount</td></tr>
+<tr><td>Term</td><td>INVALID TERM</td><td>A T24 term: nD, nM or nY (e.g. 36M, 5Y, 180D)</td></tr>
+<tr><td>Term</td><td>TERM EXCEEDS PRODUCT MAXIMUM</td><td>The maturity must be within the product's maximum term (months from the effective date)</td></tr>
+<tr><td>Payment Type</td><td>PAYMENT TYPE NOT ALLOWED FOR PRODUCT</td><td>The payment type must be one of the product's payment types</td></tr>
+<tr><td>Payment Frequency</td><td>PAYMENT FREQUENCY NOT ALLOWED FOR PAYMENT TYPE</td><td>A BULLET loan pays its interest monthly or quarterly</td></tr>
+<tr><td>First Payment Date</td><td>FIRST PAYMENT DATE MUST BE AFTER EFFECTIVE DATE</td><td>First Payment Date (FIRST.PAYMENT.DATE) must be after Effective Date (EFFECTIVE.DATE)</td></tr>
+<tr><td>First Payment Date</td><td>FIRST PAYMENT DATE AFTER MATURITY DATE</td><td>The first payment date cannot be after the maturity date</td></tr>
+<tr><td>Limit Reference</td><td>LIMIT DOES NOT BELONG TO CUSTOMER</td><td>The limit must be the customer's</td></tr>
+<tr><td>Limit Reference</td><td>LIMIT CURRENCY DIFFERS FROM LOAN CURRENCY</td><td>The limit must be in the loan currency</td></tr>
+<tr><td>Limit Reference</td><td>LIMIT EXPIRED</td><td>The limit must not have expired (expiry after the business date)</td></tr>
+<tr><td>Record</td><td>NO SETTLEMENT ACCOUNT FOR CUSTOMER IN &lt;CCY&gt;</td><td>The customer needs a live account in the loan currency</td></tr>
+</tbody>
+</table>
+<h2>Overrides</h2>
+<table>
+<thead><tr><th>Field</th><th>Message</th><th>Senior authoriser</th></tr></thead>
+<tbody>
+<tr><td>Term</td><td>MATURITY DATE FALLS ON A HOLIDAY</td><td>No</td></tr>
+<tr><td>Fixed Rate</td><td>INTEREST RATE OUTSIDE PERMITTED RANGE</td><td>Yes</td></tr>
+<tr><td>Limit Reference</td><td>LIMIT &lt;id&gt; EXCEEDED BY &lt;CCY&gt; &lt;amount&gt;</td><td>Yes</td></tr>
+<tr><td>Limit Reference</td><td>LOAN MATURITY AFTER LIMIT EXPIRY</td><td>No</td></tr>
+</tbody>
+</table>
+<h2>Lifecycle</h2>
+<p>A new record is saved as INAU (waiting for authorisation) when it is committed, or as IHLD when it is put on hold. It becomes LIVE when a different user authorises it. An override marked for a senior authoriser needs a SENIOR user to authorise the record.</p>
+</section>
+<section id="guides-aa-arrangement">
+<h1>Loan Arrangement Overview (AA.ARRANGEMENT)</h1>
+<blockquote>Illustrative: this screen is modelled on standard T24 behaviour and is not taken from the bank's own walkthrough.</blockquote>
+<p>Corporate loan arrangements. See-only: an arrangement is created when its new-loan activity is authorised (status AUTH) and updated by its disbursement activities (status CURRENT after the first). Undrawn is the commitment less the total disbursed.</p>
+<h2>Where to find it</h2>
+<ul>
+<li>Menu: Conventional ▸ Customer ▸ Customer Position (View from Customer Position)</li>
+<li>Menu: Conventional ▸ Lending ▸ Loans by Customer (View from Loans)</li>
+<li>Menu: Islamic ▸ Customer ▸ Customer Position (View from Customer Position)</li>
+<li>Command: <code>ENQ CUSTOMER.POSITION</code></li>
+<li>Command: <code>ENQ LOAN.LIST</code></li>
+<li>ID format: AA{YYDDD}{X5}</li>
+<li>Companies: All companies</li>
+</ul>
+<h2>Functions</h2>
+<table>
+<thead><tr><th>Function</th><th>Inputter</th><th>Authoriser</th><th>Senior</th></tr></thead>
+<tbody>
+<tr><td>S See</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>V Verify</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>E Unauthorised list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>L Live list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+<h2>Fields</h2>
+<h3>Arrangement</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Customer</td><td>CUSTOMER</td><td>display</td><td>No</td><td>CUSTOMER</td><td></td><td></td></tr>
+<tr><td>Product</td><td>PRODUCT</td><td>display</td><td>No</td><td>LENDING.PRODUCT</td><td></td><td></td></tr>
+<tr><td>Currency</td><td>CURRENCY</td><td>display</td><td>No</td><td>CURRENCY</td><td></td><td></td></tr>
+<tr><td>Commitment Amount</td><td>COMMITMENT.AMOUNT</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Total Disbursed</td><td>TOTAL.DISBURSED</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Undrawn</td><td>UNDRAWN</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Effective Date</td><td>EFFECTIVE.DATE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Term</td><td>TERM</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Maturity Date</td><td>MATURITY.DATE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Fixed Rate</td><td>FIXED.RATE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Day Basis</td><td>DAY.BASIS</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Payment Type</td><td>PAYMENT.TYPE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Payment Frequency</td><td>PAYMENT.FREQ</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>First Payment Date</td><td>FIRST.PAYMENT.DATE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Limit Reference</td><td>LIMIT.REFERENCE</td><td>display</td><td>No</td><td>LIMIT</td><td></td><td></td></tr>
+<tr><td>Payout Account</td><td>PAYOUT.ACCOUNT</td><td>display</td><td>No</td><td>ACCOUNT</td><td></td><td></td></tr>
+<tr><td>Payin Account</td><td>PAYIN.ACCOUNT</td><td>display</td><td>No</td><td>ACCOUNT</td><td></td><td></td></tr>
+<tr><td>Arr Status</td><td>ARR.STATUS</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Orig Activity</td><td>ORIG.ACTIVITY</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<h2>Lifecycle</h2>
+<p>This screen is see-only: records are viewed and listed (S, V, E, L) but cannot be entered, authorised or changed here.</p>
+</section>
+<section id="guides-account-corp">
+<h1>Corporate Account (ACCOUNT,CORP)</h1>
+<blockquote>Illustrative: this screen is modelled on standard T24 behaviour and is not taken from the bank's own walkthrough.</blockquote>
+<p>Corporate current accounts. The id is 10 digits ending in a mod-11 check digit. An account belongs to the company it was entered in (CO.CODE). The titles default from the customer.</p>
+<h2>Where to find it</h2>
+<ul>
+<li>Menu: Conventional ▸ Customer ▸ Customer Position (View from Customer Position)</li>
+<li>Menu: Conventional ▸ Accounts ▸ Corporate Account</li>
+<li>Menu: Conventional ▸ Accounts ▸ Authorise/Delete Account (View from Unauthorised Account)</li>
+<li>Menu: Conventional ▸ Accounts ▸ Account List (View from Accounts)</li>
+<li>Menu: Islamic ▸ Customer ▸ Customer Position (View from Customer Position)</li>
+<li>Command: <code>ACCOUNT,CORP I</code></li>
+<li>ID format: ACCOUNT</li>
+<li>Companies: All companies</li>
+</ul>
+<h2>Functions</h2>
+<table>
+<thead><tr><th>Function</th><th>Inputter</th><th>Authoriser</th><th>Senior</th></tr></thead>
+<tbody>
+<tr><td>I Input</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>A Authorise</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>S See</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>D Delete</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>R Reverse</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>V Verify</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>H Hold</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>E Unauthorised list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>L Live list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+<h2>Fields</h2>
+<h3>Account</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Customer</td><td>CUSTOMER</td><td>lookup</td><td>Yes</td><td>CUSTOMER</td><td></td><td></td></tr>
+<tr><td>Category</td><td>CATEGORY</td><td>lookup</td><td>Yes</td><td>CATEGORY</td><td>1001</td><td></td></tr>
+<tr><td>Currency</td><td>CURRENCY</td><td>lookup</td><td>Yes</td><td>CURRENCY</td><td></td><td></td></tr>
+<tr><td>Account Title 1</td><td>ACCOUNT.TITLE.1</td><td>text</td><td>Yes</td><td></td><td></td><td>35</td></tr>
+<tr><td>Short Title</td><td>SHORT.TITLE</td><td>text</td><td>Yes</td><td></td><td></td><td>35</td></tr>
+<tr><td>Mnemonic</td><td>MNEMONIC</td><td>text</td><td>No</td><td></td><td></td><td>10</td></tr>
+</tbody>
+</table>
+<h2>Validation rules</h2>
+<table>
+<thead><tr><th>Field</th><th>Message</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Mnemonic</td><td>MNEMONIC ALREADY EXISTS</td><td>Must be unique across the application (case-insensitive)</td></tr>
+</tbody>
+</table>
+<h2>Lifecycle</h2>
+<p>A new record is saved as INAU (waiting for authorisation) when it is committed, or as IHLD when it is put on hold. It becomes LIVE when a different user authorises it. A live record is reversed with the R function; the reversal is RNAU until it is authorised.</p>
+</section>
+<section id="guides-company">
+<h1>Company (COMPANY)</h1>
+<p>Banking entities (companies) a user can sign on to. ISLAMIC Y marks a Sharia-compliant entity.</p>
+<h2>Where to find it</h2>
+<ul>
+<li>Menu: Conventional ▸ Administration ▸ Company</li>
+<li>Command: <code>COMPANY S</code></li>
+<li>ID format: entered by the user</li>
+<li>Companies: All companies</li>
+</ul>
+<h2>Functions</h2>
+<table>
+<thead><tr><th>Function</th><th>Inputter</th><th>Authoriser</th><th>Senior</th></tr></thead>
+<tbody>
+<tr><td>I Input</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>A Authorise</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>S See</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>D Delete</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>R Reverse</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>V Verify</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>H Hold</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>E Unauthorised list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>L Live list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+<h2>Fields</h2>
+<h3>Main</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Company Name</td><td>NAME</td><td>text</td><td>Yes</td><td></td><td></td><td>35</td></tr>
+<tr><td>Mnemonic</td><td>MNEMONIC</td><td>text</td><td>Yes</td><td></td><td></td><td>3</td></tr>
+<tr><td>Legal Name</td><td>LEGAL.NAME</td><td>text</td><td>No</td><td></td><td></td><td>50</td></tr>
+<tr><td>Islamic</td><td>ISLAMIC</td><td>select</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Local Currency</td><td>LOCAL.CURRENCY</td><td>text</td><td>No</td><td></td><td></td><td>3</td></tr>
+</tbody>
+</table>
+<h2>Lifecycle</h2>
+<p>A new record is saved as INAU (waiting for authorisation) when it is committed, or as IHLD when it is put on hold. It becomes LIVE when a different user authorises it. A live record is reversed with the R function; the reversal is RNAU until it is authorised.</p>
+</section>
+<section id="guides-customer-corp">
+<h1>Corporate Customer (CUSTOMER,CORP)</h1>
+<p>Corporate customers (CIF). Customers are shared across companies. Entering SECTOR defaults Industry, Target, Nationality, Residence and Customer Status; a prohibited Industry forces Sharia Compliant to N.</p>
+<h2>Where to find it</h2>
+<ul>
+<li>Menu: Conventional ▸ Customer ▸ Corporate Customer</li>
+<li>Menu: Conventional ▸ Customer ▸ Authorise/Delete Customer (View from Unauthorised Customer)</li>
+<li>Menu: Conventional ▸ Customer ▸ Find Customer (View from Customers)</li>
+<li>Menu: Conventional ▸ Customer ▸ Customer Position (View from Customer Position)</li>
+<li>Menu: Islamic ▸ Customer ▸ Customer Position (View from Customer Position)</li>
+<li>Command: <code>CUSTOMER,CORP I</code></li>
+<li>ID format: next number from 100300</li>
+<li>Companies: All companies</li>
+</ul>
+<h2>Functions</h2>
+<table>
+<thead><tr><th>Function</th><th>Inputter</th><th>Authoriser</th><th>Senior</th></tr></thead>
+<tbody>
+<tr><td>I Input</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>A Authorise</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>S See</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>D Delete</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>R Reverse</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>V Verify</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>H Hold</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>E Unauthorised list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>L Live list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+<h2>Fields</h2>
+<h3>Customer</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Mnemonic</td><td>MNEMONIC</td><td>text</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>GB Short Name</td><td>SHORT.NAME</td><td>text</td><td>Yes</td><td></td><td></td><td>35</td></tr>
+<tr><td>GB Name 1</td><td>NAME.1</td><td>text</td><td>Yes</td><td></td><td></td><td>35</td></tr>
+<tr><td>GB Name 2</td><td>NAME.2</td><td>text</td><td>No</td><td></td><td></td><td>35</td></tr>
+<tr><td>GB Street</td><td>STREET</td><td>text</td><td>Yes</td><td></td><td></td><td>35</td></tr>
+<tr><td>GB Address</td><td>ADDRESS</td><td>text</td><td>No</td><td></td><td></td><td>35</td></tr>
+<tr><td>GB Town Country</td><td>TOWN.COUNTRY</td><td>text</td><td>No</td><td></td><td></td><td>35</td></tr>
+<tr><td>GB Post Code</td><td>POST.CODE</td><td>text</td><td>No</td><td></td><td></td><td>35</td></tr>
+<tr><td>GB Country</td><td>COUNTRY</td><td>text</td><td>No</td><td></td><td></td><td>35</td></tr>
+<tr><td>Relation Code</td><td>RELATION.CODE</td><td>lookup</td><td>No</td><td>RELATION</td><td></td><td></td></tr>
+<tr><td>Rel Customer</td><td>REL.CUSTOMER</td><td>lookup</td><td>No</td><td>CUSTOMER</td><td></td><td></td></tr>
+<tr><td>Sector</td><td>SECTOR</td><td>lookup</td><td>Yes</td><td>SECTOR</td><td></td><td></td></tr>
+<tr><td>Account Officer</td><td>ACCOUNT.OFFICER</td><td>lookup</td><td>Yes</td><td>DEPT.ACCT.OFFICER</td><td></td><td></td></tr>
+<tr><td>Industry</td><td>INDUSTRY</td><td>lookup</td><td>Yes</td><td>INDUSTRY</td><td></td><td></td></tr>
+<tr><td>Target</td><td>TARGET</td><td>lookup</td><td>Yes</td><td>TARGET</td><td></td><td></td></tr>
+<tr><td>Nationality</td><td>NATIONALITY</td><td>lookup</td><td>Yes</td><td>COUNTRY</td><td></td><td></td></tr>
+<tr><td>Customer Status</td><td>CUSTOMER.STATUS</td><td>lookup</td><td>Yes</td><td>CUSTOMER.STATUS</td><td></td><td></td></tr>
+<tr><td>Residence</td><td>RESIDENCE</td><td>lookup</td><td>Yes</td><td>COUNTRY</td><td></td><td></td></tr>
+<tr><td>Legal ID</td><td>LEGAL.ID</td><td>text</td><td>Yes</td><td></td><td></td><td>20</td></tr>
+<tr><td>Legal Doc Name</td><td>LEGAL.DOC.NAME</td><td>select</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Legal Holder Name</td><td>LEGAL.HOLDER.NAME</td><td>text</td><td>No</td><td></td><td></td><td>35</td></tr>
+<tr><td>Legal Iss Auth</td><td>LEGAL.ISS.AUTH</td><td>text</td><td>No</td><td></td><td></td><td>35</td></tr>
+<tr><td>Legal Iss Date</td><td>LEGAL.ISS.DATE</td><td>date</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Legal Exp Date</td><td>LEGAL.EXP.DATE</td><td>date</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Off Phone</td><td>OFF.PHONE</td><td>text</td><td>No</td><td></td><td></td><td>20</td></tr>
+<tr><td>Birth Incorp Date</td><td>BIRTH.INCORP.DATE</td><td>date</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Language</td><td>LANGUAGE</td><td>lookup</td><td>Yes</td><td>LANGUAGE</td><td></td><td></td></tr>
+<tr><td>Posting Restrict</td><td>POSTING.RESTRICT</td><td>select</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Sharia Compliant</td><td>SHARIA.COMPLIANT</td><td>radio</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Islamic Customer</td><td>ISLAMIC.CUSTOMER</td><td>radio</td><td>No</td><td></td><td>N</td><td></td></tr>
+</tbody>
+</table>
+<h2>Validation rules</h2>
+<table>
+<thead><tr><th>Field</th><th>Message</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Mnemonic</td><td>MNEMONIC TOO FEW CHARACTERS</td><td>Must be at least 3 characters</td></tr>
+<tr><td>Mnemonic</td><td>MNEMONIC TOO MANY CHARACTERS</td><td>Must be at most 10 characters</td></tr>
+<tr><td>Mnemonic</td><td>MNEMONIC FIRST CHARACTER MUST BE ALPHA</td><td>First character must be a letter</td></tr>
+<tr><td>Mnemonic</td><td>MNEMONIC ALREADY EXISTS</td><td>Must be unique across the application (case-insensitive)</td></tr>
+<tr><td>Relation Code</td><td>RELATION CODE INPUT MISSING / REL CUSTOMER INPUT MISSING</td><td>Relation Code (RELATION.CODE) and Rel Customer (REL.CUSTOMER) must both be entered or both left blank</td></tr>
+<tr><td>Rel Customer</td><td>REL CUSTOMER CANNOT RELATE TO ITSELF</td><td>Rel Customer (REL.CUSTOMER) cannot be the customer itself</td></tr>
+<tr><td>Legal Exp Date</td><td>LEGAL EXP DATE MUST BE GREATER THAN ISSUE DATE</td><td>Legal Exp Date (LEGAL.EXP.DATE) must be after Legal Iss Date (LEGAL.ISS.DATE)</td></tr>
+<tr><td>Birth Incorp Date</td><td>BIRTH INCORP DATE DATE CANNOT BE IN THE FUTURE</td><td>Date cannot be in the future</td></tr>
+</tbody>
+</table>
+<h2>Overrides</h2>
+<table>
+<thead><tr><th>Field</th><th>Message</th><th>Senior authoriser</th></tr></thead>
+<tbody>
+<tr><td>Legal Exp Date</td><td>LEGAL DOCUMENT EXPIRED</td><td>No</td></tr>
+<tr><td>Record</td><td>POSSIBLE DUPLICATE CUSTOMER &lt;id&gt;</td><td>No</td></tr>
+</tbody>
+</table>
+<h2>Lifecycle</h2>
+<p>A new record is saved as INAU (waiting for authorisation) when it is committed, or as IHLD when it is put on hold. It becomes LIVE when a different user authorises it. A live record is reversed with the R function; the reversal is RNAU until it is authorised.</p>
+</section>
+<section id="guides-is-asset-purchase-murabaha">
+<h1>Murabaha Asset Purchase (IS.ASSET.PURCHASE,MURABAHA)</h1>
+<blockquote>Illustrative: this screen is modelled on standard T24 behaviour and is not taken from the bank's own walkthrough.</blockquote>
+<p>Second step of a Murabaha: the bank buys the asset the customer asked for. The purchase is made against an authorised asset request that no other purchase holds; the supplier, quantity and unit price come from the request and the cost price is the quantity times the unit price plus the additional costs. The purchase date cannot be in the future, the possession date cannot be before it, and the down payment the customer makes must be less than the cost price. Authorising the purchase moves the request to PURCHASED. A purchase can be amended until a sale refers to it, which is how possession of the asset is confirmed later, and can never be reversed.</p>
+<h2>Where to find it</h2>
+<ul>
+<li>Menu: Islamic ▸ Murabaha ▸ Asset Purchase</li>
+<li>Menu: Islamic ▸ Murabaha ▸ Authorise/Delete Asset Purchase (View from Unauthorised Asset Purchase)</li>
+<li>Command: <code>IS.ASSET.PURCHASE,MURABAHA I</code></li>
+<li>ID format: AP/{YYDDD}/{SEQ5}</li>
+<li>Companies: ISLAMIC HEAD OFFICE</li>
+</ul>
+<h2>Functions</h2>
+<table>
+<thead><tr><th>Function</th><th>Inputter</th><th>Authoriser</th><th>Senior</th></tr></thead>
+<tbody>
+<tr><td>I Input</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>A Authorise</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>S See</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>D Delete</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>V Verify</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>H Hold</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>E Unauthorised list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>L Live list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+<h2>Fields</h2>
+<h3>Purchase</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Asset Request</td><td>ASSET.REQUEST</td><td>lookup</td><td>Yes</td><td>IS.ASSET.REQUEST</td><td></td><td></td></tr>
+<tr><td>Customer</td><td>CUSTOMER</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Currency</td><td>CURRENCY</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Asset Type</td><td>ASSET.TYPE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Supplier</td><td>SUPPLIER</td><td>lookup</td><td>Yes</td><td>VENDOR</td><td></td><td></td></tr>
+<tr><td>Quantity</td><td>QUANTITY</td><td>number</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Unit Price</td><td>UNIT.PRICE</td><td>amount</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Approved Quotation</td><td>APPROVED.QUOTATION</td><td>text</td><td>No</td><td></td><td></td><td>35</td></tr>
+<tr><td>Additional Costs</td><td>ADDITIONAL.COSTS</td><td>amount</td><td>No</td><td></td><td>0</td><td></td></tr>
+<tr><td>Down Payment</td><td>DOWN.PAYMENT</td><td>amount</td><td>No</td><td></td><td>0</td><td></td></tr>
+<tr><td>Cost Price</td><td>COST.PRICE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Vendor Account</td><td>VENDOR.ACCOUNT</td><td>text</td><td>No</td><td></td><td></td><td>35</td></tr>
+<tr><td>Stage</td><td>STAGE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Sale Ref</td><td>SALE.REF</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<h3>Possession</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Purchase Date</td><td>PURCHASE.DATE</td><td>date</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Possession Date</td><td>POSSESSION.DATE</td><td>date</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Possession Confirmed</td><td>POSSESSION.CONFIRMED</td><td>radio</td><td>Yes</td><td></td><td>N</td><td></td></tr>
+</tbody>
+</table>
+<h2>Validation rules</h2>
+<table>
+<thead><tr><th>Field</th><th>Message</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Asset Request</td><td>ASSET REQUEST NOT AUTHORISED</td><td>Asset Request (ASSET.REQUEST) must be an authorised asset request: not only unauthorised, and with no unauthorised amendment pending; an unknown id is refused as missing</td></tr>
+<tr><td>Asset Request</td><td>ASSET REQUEST ALREADY PURCHASED</td><td>Asset Request (ASSET.REQUEST) must not be held by another purchase, authorised or not</td></tr>
+<tr><td>Asset Request</td><td>ASSET REQUEST CANNOT BE CHANGED</td><td>Asset Request (ASSET.REQUEST) cannot be changed once the purchase is authorised: the request it bought is already marked as purchased</td></tr>
+<tr><td>Supplier</td><td>SUPPLIER CANNOT BE THE CUSTOMER</td><td>Supplier (SUPPLIER): the supplier cannot be a vendor whose customer number is the request's Customer (CUSTOMER)</td></tr>
+<tr><td>Quantity</td><td>QUANTITY MUST BE GREATER THAN ZERO</td><td>Quantity (QUANTITY) must be greater than zero</td></tr>
+<tr><td>Unit Price</td><td>UNIT PRICE MUST BE GREATER THAN ZERO</td><td>Unit Price (UNIT.PRICE) must be greater than zero</td></tr>
+<tr><td>Down Payment</td><td>DOWN PAYMENT MUST BE LESS THAN COST PRICE</td><td>Down Payment (DOWN.PAYMENT) must be less than Cost Price (COST.PRICE)</td></tr>
+<tr><td>Purchase Date</td><td>PURCHASE DATE CANNOT BE IN THE FUTURE</td><td>Date cannot be in the future</td></tr>
+<tr><td>Possession Date</td><td>POSSESSION DATE BEFORE PURCHASE DATE</td><td>Possession Date (POSSESSION.DATE) cannot be before Purchase Date (PURCHASE.DATE)</td></tr>
+<tr><td>Possession Date</td><td>POSSESSION DATE CANNOT BE IN THE FUTURE</td><td>Possession Date (POSSESSION.DATE) cannot be in the future once Possession Confirmed (POSSESSION.CONFIRMED) is Y</td></tr>
+</tbody>
+</table>
+<h2>Lifecycle</h2>
+<p>A new record is saved as INAU (waiting for authorisation) when it is committed, or as IHLD when it is put on hold. It becomes LIVE when a different user authorises it.</p>
+</section>
+<section id="guides-is-asset-request-murabaha">
+<h1>Murabaha Asset Request (IS.ASSET.REQUEST,MURABAHA)</h1>
+<blockquote>Illustrative: this screen is modelled on standard T24 behaviour and is not taken from the bank's own walkthrough.</blockquote>
+<p>First step of a Murabaha: the customer asks the bank to buy an asset and promises to buy it from the bank once the bank owns it. Entered in the Islamic company only. The asset value is the quantity times the unit price, rounded to the currency decimals. The customer must be Sharia compliant, the asset type permissible, the supplier not the customer itself, the promise to purchase signed, and the value, currency and tenor within the product. The request is amended freely until a purchase refers to it and can never be reversed.</p>
+<h2>Where to find it</h2>
+<ul>
+<li>Menu: Islamic ▸ Murabaha ▸ Asset Request</li>
+<li>Menu: Islamic ▸ Murabaha ▸ Authorise/Delete Asset Request (View from Unauthorised Asset Request)</li>
+<li>Menu: Islamic ▸ Murabaha ▸ Murabaha Pipeline (View from Murabaha Pipeline)</li>
+<li>Command: <code>IS.ASSET.REQUEST,MURABAHA I</code></li>
+<li>ID format: AR/{YYDDD}/{SEQ5}</li>
+<li>Companies: ISLAMIC HEAD OFFICE</li>
+</ul>
+<h2>Functions</h2>
+<table>
+<thead><tr><th>Function</th><th>Inputter</th><th>Authoriser</th><th>Senior</th></tr></thead>
+<tbody>
+<tr><td>I Input</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>A Authorise</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>S See</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>D Delete</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>V Verify</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>H Hold</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>E Unauthorised list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>L Live list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+<h2>Fields</h2>
+<h3>Request</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Customer</td><td>CUSTOMER</td><td>lookup</td><td>Yes</td><td>CUSTOMER</td><td></td><td></td></tr>
+<tr><td>Product</td><td>PRODUCT</td><td>lookup</td><td>Yes</td><td>MURABAHA.PRODUCT</td><td></td><td></td></tr>
+<tr><td>Short Title</td><td>SHORT.TITLE</td><td>text</td><td>No</td><td></td><td></td><td>35</td></tr>
+<tr><td>Requested Tenor</td><td>REQUESTED.TENOR</td><td>number</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Promise Signed</td><td>PROMISE.SIGNED</td><td>radio</td><td>Yes</td><td></td><td>N</td><td></td></tr>
+<tr><td>Stage</td><td>STAGE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Purchase Ref</td><td>PURCHASE.REF</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<h3>Asset</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Asset Type</td><td>ASSET.TYPE</td><td>lookup</td><td>Yes</td><td>ASSET.TYPE</td><td></td><td></td></tr>
+<tr><td>Asset Description</td><td>ASSET.DESCRIPTION</td><td>text</td><td>No</td><td></td><td></td><td>65</td></tr>
+<tr><td>Quantity</td><td>QUANTITY</td><td>number</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Unit Price</td><td>UNIT.PRICE</td><td>amount</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Currency</td><td>CURRENCY</td><td>lookup</td><td>Yes</td><td>CURRENCY</td><td></td><td></td></tr>
+<tr><td>Asset Value</td><td>ASSET.VALUE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Supplier</td><td>SUPPLIER</td><td>lookup</td><td>Yes</td><td>VENDOR</td><td></td><td></td></tr>
+</tbody>
+</table>
+<h2>Validation rules</h2>
+<table>
+<thead><tr><th>Field</th><th>Message</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Customer</td><td>CUSTOMER NOT SHARIA COMPLIANT</td><td>Customer (CUSTOMER): the customer must be Sharia compliant</td></tr>
+<tr><td>Requested Tenor</td><td>REQUESTED TENOR MUST BE GREATER THAN ZERO</td><td>Requested Tenor (REQUESTED.TENOR) must be greater than zero</td></tr>
+<tr><td>Requested Tenor</td><td>TENOR EXCEEDS PRODUCT MAXIMUM</td><td>Requested Tenor (REQUESTED.TENOR) (months) must not exceed the product's maximum tenor</td></tr>
+<tr><td>Promise Signed</td><td>PROMISE TO PURCHASE NOT SIGNED</td><td>Promise Signed (PROMISE.SIGNED) must be Y: the customer's promise to purchase is signed</td></tr>
+<tr><td>Asset Type</td><td>ASSET TYPE NOT SHARIA PERMISSIBLE</td><td>Asset Type (ASSET.TYPE): the asset type must be marked Sharia permissible</td></tr>
+<tr><td>Quantity</td><td>QUANTITY MUST BE GREATER THAN ZERO</td><td>Quantity (QUANTITY) must be greater than zero</td></tr>
+<tr><td>Unit Price</td><td>UNIT PRICE MUST BE GREATER THAN ZERO</td><td>Unit Price (UNIT.PRICE) must be greater than zero</td></tr>
+<tr><td>Unit Price</td><td>ASSET VALUE BELOW MINIMUM FOR PRODUCT</td><td>Asset Value (ASSET.VALUE) must be at least the product's minimum amount</td></tr>
+<tr><td>Currency</td><td>CURRENCY NOT ALLOWED FOR PRODUCT</td><td>Currency (CURRENCY) must be one of the product's currencies</td></tr>
+<tr><td>Supplier</td><td>SUPPLIER CANNOT BE THE CUSTOMER</td><td>Supplier (SUPPLIER): the supplier cannot be a vendor whose customer number is the request's Customer (CUSTOMER)</td></tr>
+</tbody>
+</table>
+<h2>Lifecycle</h2>
+<p>A new record is saved as INAU (waiting for authorisation) when it is committed, or as IHLD when it is put on hold. It becomes LIVE when a different user authorises it.</p>
+</section>
+<section id="guides-is-murabaha-sale-murabaha">
+<h1>Murabaha Sale (IS.MURABAHA.SALE,MURABAHA)</h1>
+<blockquote>Illustrative: this screen is modelled on standard T24 behaviour and is not taken from the bank's own walkthrough.</blockquote>
+<p>Third step of a Murabaha: the bank sells the asset it has bought to the customer at its cost plus an agreed profit, payable in instalments. The sale is made only on an authorised purchase that no other sale holds and whose asset is confirmed in the bank's possession. The financed amount is the cost price less the down payment; the profit is flat or reducing at the profit rate over the tenor, and the sale price is the financed amount plus the profit. Authorising the sale creates the Murabaha finance under the finance reference allocated on commit, and moves the purchase to SOLD and the request to FINANCED. An authorised sale can never be amended or reversed.</p>
+<h2>Where to find it</h2>
+<ul>
+<li>Menu: Islamic ▸ Murabaha ▸ Murabaha Sale</li>
+<li>Menu: Islamic ▸ Murabaha ▸ Authorise/Delete Murabaha Sale (View from Unauthorised Murabaha Sale)</li>
+<li>Command: <code>IS.MURABAHA.SALE,MURABAHA I</code></li>
+<li>ID format: MS/{YYDDD}/{SEQ5}</li>
+<li>Companies: ISLAMIC HEAD OFFICE</li>
+</ul>
+<h2>Functions</h2>
+<table>
+<thead><tr><th>Function</th><th>Inputter</th><th>Authoriser</th><th>Senior</th></tr></thead>
+<tbody>
+<tr><td>I Input</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>A Authorise</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>S See</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>D Delete</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>V Verify</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>H Hold</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>E Unauthorised list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>L Live list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+<h2>Fields</h2>
+<h3>Sale</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Asset Purchase</td><td>ASSET.PURCHASE</td><td>lookup</td><td>Yes</td><td>IS.ASSET.PURCHASE</td><td></td><td></td></tr>
+<tr><td>Customer</td><td>CUSTOMER</td><td>display</td><td>No</td><td>CUSTOMER</td><td></td><td></td></tr>
+<tr><td>Currency</td><td>CURRENCY</td><td>display</td><td>No</td><td>CURRENCY</td><td></td><td></td></tr>
+<tr><td>Cost Price</td><td>COST.PRICE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Down Payment</td><td>DOWN.PAYMENT</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Possession Date</td><td>POSSESSION.DATE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Sale Date</td><td>SALE.DATE</td><td>date</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Financed Amount</td><td>FINANCED.AMOUNT</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Profit Method</td><td>PROFIT.METHOD</td><td>select</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Profit Rate</td><td>PROFIT.RATE</td><td>number</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Profit Amount</td><td>PROFIT.AMOUNT</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Sale Price</td><td>SALE.PRICE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Finance Ref</td><td>FINANCE.REF</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<h3>Repayment</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Tenor</td><td>TENOR</td><td>number</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Repayment Freq</td><td>REPAYMENT.FREQ</td><td>select</td><td>Yes</td><td></td><td>M</td><td></td></tr>
+<tr><td>First Repay Date</td><td>FIRST.REPAY.DATE</td><td>date</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>No Of Instalments</td><td>NO.OF.INSTALMENTS</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Instalment Amount</td><td>INSTALMENT.AMOUNT</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Maturity Date</td><td>MATURITY.DATE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<h3>Settlement</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Settlement Account</td><td>SETTLEMENT.ACCOUNT</td><td>lookup</td><td>No</td><td>ACCOUNT</td><td></td><td></td></tr>
+<tr><td>Charity Undertaking</td><td>CHARITY.UNDERTAKING</td><td>radio</td><td>Yes</td><td></td><td>N</td><td></td></tr>
+</tbody>
+</table>
+<h2>Validation rules</h2>
+<table>
+<thead><tr><th>Field</th><th>Message</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Asset Purchase</td><td>ASSET NOT IN BANK POSSESSION</td><td>Asset Purchase (ASSET.PURCHASE) must be an authorised asset purchase, with no unauthorised amendment pending, whose Possession Confirmed (POSSESSION.CONFIRMED) is Y; an unknown id is refused as missing</td></tr>
+<tr><td>Asset Purchase</td><td>ASSET ALREADY SOLD</td><td>Asset Purchase (ASSET.PURCHASE) must not be sold already, nor held by another sale, authorised or not</td></tr>
+<tr><td>Sale Date</td><td>SALE DATE BEFORE POSSESSION DATE</td><td>Sale Date (SALE.DATE) cannot be before the purchase's possession date (its purchase date when possession was confirmed without a date)</td></tr>
+<tr><td>Sale Date</td><td>SALE DATE CANNOT BE IN THE PAST</td><td>Sale Date (SALE.DATE) cannot be before the business date</td></tr>
+<tr><td>Profit Rate</td><td>PROFIT RATE MUST BE GREATER THAN ZERO</td><td>Profit Rate (PROFIT.RATE) must be greater than zero</td></tr>
+<tr><td>Tenor</td><td>TENOR MUST BE GREATER THAN ZERO</td><td>Tenor (TENOR) must be greater than zero</td></tr>
+<tr><td>Tenor</td><td>TENOR NOT A MULTIPLE OF REPAYMENT FREQUENCY</td><td>Tenor (TENOR) (months) must be a whole number of repayment periods of Repayment Freq (REPAYMENT.FREQ) (1 month for M, 3 for Q)</td></tr>
+<tr><td>Tenor</td><td>TENOR EXCEEDS PRODUCT MAXIMUM</td><td>Tenor (TENOR) (months) must not exceed the maximum tenor of the request's product</td></tr>
+<tr><td>First Repay Date</td><td>FIRST REPAYMENT DATE MUST BE AFTER SALE DATE</td><td>First Repay Date (FIRST.REPAY.DATE) must be after Sale Date (SALE.DATE)</td></tr>
+<tr><td>Charity Undertaking</td><td>LATE PAYMENT CHARITY UNDERTAKING REQUIRED</td><td>Charity Undertaking (CHARITY.UNDERTAKING) must be Y: the customer undertakes to give any late payment charge to charity</td></tr>
+<tr><td>Record</td><td>NO SETTLEMENT ACCOUNT FOR CUSTOMER IN &lt;CCY&gt;</td><td>The Customer (CUSTOMER) needs a live account in the Currency (CURRENCY) of the sale</td></tr>
+</tbody>
+</table>
+<h2>Overrides</h2>
+<table>
+<thead><tr><th>Field</th><th>Message</th><th>Senior authoriser</th></tr></thead>
+<tbody>
+<tr><td>Profit Rate</td><td>PROFIT RATE OUTSIDE PERMITTED RANGE</td><td>Yes</td></tr>
+</tbody>
+</table>
+<h2>Lifecycle</h2>
+<p>A new record is saved as INAU (waiting for authorisation) when it is committed, or as IHLD when it is put on hold. It becomes LIVE when a different user authorises it. An override marked for a senior authoriser needs a SENIOR user to authorise the record.</p>
+</section>
+<section id="guides-islamic-finance">
+<h1>Murabaha Finance Overview (ISLAMIC.FINANCE)</h1>
+<blockquote>Illustrative: this screen is modelled on standard T24 behaviour and is not taken from the bank's own walkthrough.</blockquote>
+<p>Murabaha finances. See-only: a finance is created, with status CURRENT, when its Murabaha sale is authorised, under the finance reference the sale was given on commit. It carries the request, purchase and sale it came from and the terms of the sale; the repayment schedule is worked out from these terms. Finance references come from the same sequence as loan arrangements, so a finance and a loan never share a reference.</p>
+<h2>Where to find it</h2>
+<ul>
+<li>Menu: Conventional ▸ Customer ▸ Customer Position (View from Customer Position)</li>
+<li>Menu: Islamic ▸ Customer ▸ Customer Position (View from Customer Position)</li>
+<li>Menu: Islamic ▸ Murabaha ▸ Murabaha Finances (View from Murabaha Finances)</li>
+<li>Command: <code>ENQ CUSTOMER.POSITION</code></li>
+<li>Command: <code>ENQ MURABAHA.LIST</code></li>
+<li>ID format: AA{YYDDD}{X5}</li>
+<li>Companies: ISLAMIC HEAD OFFICE</li>
+</ul>
+<h2>Functions</h2>
+<table>
+<thead><tr><th>Function</th><th>Inputter</th><th>Authoriser</th><th>Senior</th></tr></thead>
+<tbody>
+<tr><td>S See</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>V Verify</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>E Unauthorised list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>L Live list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+<h2>Fields</h2>
+<h3>Finance</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Customer</td><td>CUSTOMER</td><td>display</td><td>No</td><td>CUSTOMER</td><td></td><td></td></tr>
+<tr><td>Product</td><td>PRODUCT</td><td>display</td><td>No</td><td>MURABAHA.PRODUCT</td><td></td><td></td></tr>
+<tr><td>Currency</td><td>CURRENCY</td><td>display</td><td>No</td><td>CURRENCY</td><td></td><td></td></tr>
+<tr><td>Asset Request</td><td>ASSET.REQUEST</td><td>display</td><td>No</td><td>IS.ASSET.REQUEST</td><td></td><td></td></tr>
+<tr><td>Asset Purchase</td><td>ASSET.PURCHASE</td><td>display</td><td>No</td><td>IS.ASSET.PURCHASE</td><td></td><td></td></tr>
+<tr><td>Murabaha Sale</td><td>ORIG.SALE</td><td>display</td><td>No</td><td>IS.MURABAHA.SALE</td><td></td><td></td></tr>
+<tr><td>Asset Type</td><td>ASSET.TYPE</td><td>display</td><td>No</td><td>ASSET.TYPE</td><td></td><td></td></tr>
+<tr><td>Fin Status</td><td>FIN.STATUS</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<h3>Terms</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Cost Price</td><td>COST.PRICE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Down Payment</td><td>DOWN.PAYMENT</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Financed Amount</td><td>FINANCED.AMOUNT</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Profit Method</td><td>PROFIT.METHOD</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Profit Rate</td><td>PROFIT.RATE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Profit Amount</td><td>PROFIT.AMOUNT</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Sale Price</td><td>SALE.PRICE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Sale Date</td><td>SALE.DATE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Tenor</td><td>TENOR</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Repayment Freq</td><td>REPAYMENT.FREQ</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>First Repay Date</td><td>FIRST.REPAY.DATE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>No Of Instalments</td><td>NO.OF.INSTALMENTS</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Instalment Amount</td><td>INSTALMENT.AMOUNT</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Maturity Date</td><td>MATURITY.DATE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Settlement Account</td><td>SETTLEMENT.ACCOUNT</td><td>display</td><td>No</td><td>ACCOUNT</td><td></td><td></td></tr>
+</tbody>
+</table>
+<h2>Lifecycle</h2>
+<p>This screen is see-only: records are viewed and listed (S, V, E, L) but cannot be entered, authorised or changed here.</p>
+</section>
+<section id="guides-limit-corp">
+<h1>Corporate Limit (LIMIT,CORP)</h1>
+<blockquote>Illustrative: this screen is modelled on standard T24 behaviour and is not taken from the bank's own walkthrough.</blockquote>
+<p>Corporate credit limits, entered in a conventional company. The id is typed T24 style as &lt;customer&gt;.&lt;limit reference&gt;.&lt;serial&gt;, e.g. 100100.0010000.01; only limit reference 0010000 (Term Lending) exists. Total Committed is the commitment of the LIVE loan arrangements on the limit and Available Amount the internal amount less that. A limit can be amended but not reversed, never below its committed amount, and its currency cannot change while loans are committed on it.</p>
+<h2>Where to find it</h2>
+<ul>
+<li>Menu: Conventional ▸ Customer ▸ Customer Position (View from Customer Position)</li>
+<li>Menu: Conventional ▸ Lending ▸ Limit</li>
+<li>Menu: Conventional ▸ Lending ▸ Authorise/Delete Limit (View from Unauthorised Limit)</li>
+<li>Menu: Conventional ▸ Lending ▸ Limit List (View from Limits)</li>
+<li>Menu: Islamic ▸ Customer ▸ Customer Position (View from Customer Position)</li>
+<li>Command: <code>LIMIT,CORP I</code></li>
+<li>ID format: entered by the user</li>
+<li>Companies: HEAD OFFICE, LONDON</li>
+</ul>
+<h2>Functions</h2>
+<table>
+<thead><tr><th>Function</th><th>Inputter</th><th>Authoriser</th><th>Senior</th></tr></thead>
+<tbody>
+<tr><td>I Input</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>A Authorise</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>S See</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>D Delete</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>V Verify</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>H Hold</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>E Unauthorised list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>L Live list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+<h2>Fields</h2>
+<h3>Limit</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Customer</td><td>LIABILITY.NUMBER</td><td>display</td><td>No</td><td>CUSTOMER</td><td></td><td></td></tr>
+<tr><td>Limit Currency</td><td>LIMIT.CURRENCY</td><td>lookup</td><td>Yes</td><td>CURRENCY</td><td></td><td></td></tr>
+<tr><td>Approval Date</td><td>APPROVAL.DATE</td><td>date</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Offered Until</td><td>OFFERED.UNTIL</td><td>date</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Expiry Date</td><td>EXPIRY.DATE</td><td>date</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Internal Amount</td><td>INTERNAL.AMOUNT</td><td>amount</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Advised Amount</td><td>ADVISED.AMOUNT</td><td>amount</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Fixed/Variable</td><td>FIXED.VARIABLE</td><td>radio</td><td>No</td><td></td><td>F</td><td></td></tr>
+<tr><td>Notes</td><td>NOTES</td><td>text</td><td>No</td><td></td><td></td><td>35</td></tr>
+<tr><td>Total Committed</td><td>TOTAL.COMMITTED</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Available Amount</td><td>AVAIL.AMT</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<h2>Validation rules</h2>
+<table>
+<thead><tr><th>Field</th><th>Message</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Limit Currency</td><td>CURRENCY CANNOT CHANGE ON A UTILISED LIMIT</td><td>The currency of a LIVE limit cannot change while loans are committed on it</td></tr>
+<tr><td>Approval Date</td><td>APPROVAL DATE CANNOT BE IN THE FUTURE</td><td>Date cannot be in the future</td></tr>
+<tr><td>Offered Until</td><td>OFFERED UNTIL CANNOT BE AFTER EXPIRY DATE</td><td>Offered Until (OFFERED.UNTIL) must not be after Expiry Date (EXPIRY.DATE)</td></tr>
+<tr><td>Expiry Date</td><td>EXPIRY DATE MUST BE AFTER APPROVAL DATE</td><td>Expiry Date (EXPIRY.DATE) must be after Approval Date (APPROVAL.DATE)</td></tr>
+<tr><td>Internal Amount</td><td>INTERNAL AMOUNT MUST BE GREATER THAN ZERO</td><td>Must be greater than zero</td></tr>
+<tr><td>Internal Amount</td><td>INTERNAL AMOUNT BELOW COMMITTED AMOUNT</td><td>The internal amount cannot be below the total committed on the limit</td></tr>
+<tr><td>Advised Amount</td><td>ADVISED AMOUNT CANNOT EXCEED INTERNAL AMOUNT</td><td>Advised Amount (ADVISED.AMOUNT) must not exceed Internal Amount (INTERNAL.AMOUNT)</td></tr>
+<tr><td>Record</td><td>INVALID LIMIT ID</td><td>The id is &lt;customer&gt;.0010000.&lt;serial 2 digits&gt; for a live customer</td></tr>
+</tbody>
+</table>
+<h2>Lifecycle</h2>
+<p>A new record is saved as INAU (waiting for authorisation) when it is committed, or as IHLD when it is put on hold. It becomes LIVE when a different user authorises it.</p>
+</section>
+<section id="guides-mm-money-market-wakala">
+<h1>Wakala Deposit (MM.MONEY.MARKET,WAKALA)</h1>
+<p>Customer Wakala (agency) deposits, entered in the Islamic company only. The product gives the category, minimum amount, maximum tenor, currencies and permitted profit-rate band. Maturity accepts a tenor (3M, 90D) from the start date. The settlement accounts default to the customer's live account in the deal currency. Every deal carries the override EXPECTED PROFIT RATE IS NOT GUARANTEED; a rate outside the product band needs a senior authoriser.</p>
+<h2>Where to find it</h2>
+<ul>
+<li>Menu: Conventional ▸ Customer ▸ Customer Position (View from Customer Position)</li>
+<li>Menu: Islamic ▸ Treasury ▸ Wakala Deposit</li>
+<li>Menu: Islamic ▸ Treasury ▸ Authorise/Delete Wakala (View from Unauthorised Wakala Deposit)</li>
+<li>Menu: Islamic ▸ Treasury ▸ Wakala Deposits by Customer (View from Wakala Deposits)</li>
+<li>Menu: Islamic ▸ Customer ▸ Customer Position (View from Customer Position)</li>
+<li>Command: <code>MM.MONEY.MARKET,WAKALA I</code></li>
+<li>ID format: MM/{YYDDD}/{SEQ5}</li>
+<li>Companies: ISLAMIC HEAD OFFICE</li>
+</ul>
+<h2>Functions</h2>
+<table>
+<thead><tr><th>Function</th><th>Inputter</th><th>Authoriser</th><th>Senior</th></tr></thead>
+<tbody>
+<tr><td>I Input</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>A Authorise</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>S See</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>D Delete</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>R Reverse</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>V Verify</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>H Hold</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>E Unauthorised list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>L Live list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+<h2>Fields</h2>
+<h3>Deal</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Customer</td><td>CUSTOMER.ID</td><td>lookup</td><td>Yes</td><td>CUSTOMER</td><td></td><td></td></tr>
+<tr><td>Deal Date</td><td>DEAL.DATE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Category</td><td>CATEGORY</td><td>display</td><td>No</td><td>CATEGORY</td><td></td><td></td></tr>
+<tr><td>Product Type</td><td>PRODUCT.TYPE</td><td>lookup</td><td>Yes</td><td>WAKALA.PRODUCT</td><td></td><td></td></tr>
+<tr><td>Currency</td><td>CURRENCY</td><td>lookup</td><td>Yes</td><td>CURRENCY</td><td></td><td></td></tr>
+<tr><td>Principal</td><td>PRINCIPAL</td><td>amount</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Start Date</td><td>VALUE.DATE</td><td>date</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Maturity Date</td><td>MATURITY.DATE</td><td>date</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Profit Rate type</td><td>INT.RATE.TYPE</td><td>radio</td><td>No</td><td></td><td>1</td><td></td></tr>
+<tr><td>Profit Basis</td><td>INTEREST.BASIS</td><td>select</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Profit Rate (Fixed)</td><td>INTEREST.RATE</td><td>number</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Profit Key</td><td>INTEREST.KEY</td><td>text</td><td>No</td><td></td><td></td><td>20</td></tr>
+<tr><td>Total Profit Amt</td><td>TOTAL.INTEREST.AMT</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Profit Start Dt</td><td>INT.PERIOD.START</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Profit End Dt</td><td>INT.PERIOD.END</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Pledge Status</td><td>PLEDGE.STATUS</td><td>radio</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Diary / Our Remarks</td><td>OUR.REMARKS</td><td>text</td><td>No</td><td></td><td></td><td>35</td></tr>
+<tr><td>Charge Code</td><td>CHARGE.CODE</td><td>text</td><td>No</td><td></td><td></td><td>20</td></tr>
+<tr><td>Charge Amount</td><td>CHARGE.AMOUNT</td><td>amount</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Chrg Liq Acct</td><td>CHRG.LIQ.ACCT</td><td>lookup</td><td>No</td><td>ACCOUNT</td><td></td><td></td></tr>
+<tr><td>Chg Tax Code</td><td>CHG.TAX.CODE</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Chg Tax Amt</td><td>CHG.TAX.AMT</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Chg Tax Amt Lcy</td><td>CHG.TAX.AMT.LCY</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Total Tax On Chg</td><td>TOTAL.TAX.ON.CHG</td><td>display</td><td>No</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<h3>Settlement</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Drawdown Account</td><td>DRAWDOWN.ACCOUNT</td><td>lookup</td><td>No</td><td>ACCOUNT</td><td></td><td></td></tr>
+<tr><td>Principal Liq Acct</td><td>PRIN.LIQ.ACCT</td><td>lookup</td><td>No</td><td>ACCOUNT</td><td></td><td></td></tr>
+<tr><td>Profit Liq Acct</td><td>INT.LIQ.ACCT</td><td>lookup</td><td>No</td><td>ACCOUNT</td><td></td><td></td></tr>
+</tbody>
+</table>
+<h2>Validation rules</h2>
+<table>
+<thead><tr><th>Field</th><th>Message</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Customer</td><td>CUSTOMER NOT SHARIA COMPLIANT</td><td>The customer must be Sharia compliant</td></tr>
+<tr><td>Currency</td><td>CURRENCY NOT ALLOWED FOR PRODUCT</td><td>The currency must be one of the product's currencies</td></tr>
+<tr><td>Principal</td><td>PRINCIPAL BELOW MINIMUM FOR PRODUCT</td><td>The principal must be at least the product's minimum amount</td></tr>
+<tr><td>Start Date</td><td>START DATE CANNOT BE IN THE PAST</td><td>Date cannot be before today</td></tr>
+<tr><td>Maturity Date</td><td>MATURITY DATE MUST BE AFTER START DATE</td><td>Maturity Date (MATURITY.DATE) must be after Start Date (VALUE.DATE)</td></tr>
+<tr><td>Maturity Date</td><td>TENOR EXCEEDS PRODUCT MAXIMUM</td><td>The maturity must be within the product's maximum tenor (months from the start date)</td></tr>
+<tr><td>Profit Rate (Fixed)</td><td>PROFIT RATE (FIXED) INPUT MISSING</td><td>Profit Rate (Fixed) (INTEREST.RATE) is mandatory for profit rate type 1</td></tr>
+<tr><td>Profit Rate (Fixed)</td><td>PROFIT RATE (FIXED) INPUT NOT ALLOWED</td><td>Profit Rate (Fixed) (INTEREST.RATE) must be blank for profit rate type 9</td></tr>
+<tr><td>Profit Rate (Fixed)</td><td>ONLY ONE OF RATE OR KEY ALLOWED</td><td>Only one of Profit Rate (Fixed) and Profit Key may be entered</td></tr>
+<tr><td>Profit Key</td><td>PROFIT KEY INPUT MISSING</td><td>Profit Key (INTEREST.KEY) is mandatory for profit rate type 3</td></tr>
+<tr><td>Profit Key</td><td>PROFIT KEY INPUT NOT ALLOWED</td><td>Profit Key (INTEREST.KEY) must be blank for profit rate type 9</td></tr>
+<tr><td>Record</td><td>NO SETTLEMENT ACCOUNT FOR CUSTOMER IN &lt;CCY&gt;</td><td>The customer needs a live account in the deal currency</td></tr>
+</tbody>
+</table>
+<h2>Overrides</h2>
+<table>
+<thead><tr><th>Field</th><th>Message</th><th>Senior authoriser</th></tr></thead>
+<tbody>
+<tr><td>Maturity Date</td><td>MATURITY DATE FALLS ON A HOLIDAY</td><td>No</td></tr>
+<tr><td>Profit Rate (Fixed)</td><td>PROFIT RATE OUTSIDE PERMITTED RANGE</td><td>Yes</td></tr>
+<tr><td>Record</td><td>EXPECTED PROFIT RATE IS NOT GUARANTEED</td><td>No</td></tr>
+</tbody>
+</table>
+<h2>Lifecycle</h2>
+<p>A new record is saved as INAU (waiting for authorisation) when it is committed, or as IHLD when it is put on hold. It becomes LIVE when a different user authorises it. An override marked for a senior authoriser needs a SENIOR user to authorise the record. A live record is reversed with the R function; the reversal is RNAU until it is authorised.</p>
+</section>
+<section id="guides-role">
+<h1>User Role (ROLE)</h1>
+<p>User roles and the Conventional and Islamic menus they open.</p>
+<h2>Where to find it</h2>
+<ul>
+<li>Menu: Conventional ▸ Administration ▸ User Role</li>
+<li>Menu: Conventional ▸ Administration ▸ Role List (View from User Roles)</li>
+<li>Command: <code>ROLE S</code></li>
+<li>ID format: entered by the user</li>
+<li>Companies: All companies</li>
+</ul>
+<h2>Functions</h2>
+<table>
+<thead><tr><th>Function</th><th>Inputter</th><th>Authoriser</th><th>Senior</th></tr></thead>
+<tbody>
+<tr><td>I Input</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>A Authorise</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>S See</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>D Delete</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>R Reverse</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>V Verify</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>H Hold</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>E Unauthorised list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>L Live list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+<h2>Fields</h2>
+<h3>Main</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Role Name</td><td>ROLE.NAME</td><td>text</td><td>Yes</td><td></td><td></td><td>35</td></tr>
+<tr><td>Conventional Menu</td><td>CONVENTIONAL.MENU</td><td>text</td><td>No</td><td></td><td></td><td>50</td></tr>
+<tr><td>Islamic Menu</td><td>ISLAMIC.MENU</td><td>text</td><td>No</td><td></td><td></td><td>50</td></tr>
+</tbody>
+</table>
+<h2>Lifecycle</h2>
+<p>A new record is saved as INAU (waiting for authorisation) when it is committed, or as IHLD when it is put on hold. It becomes LIVE when a different user authorises it. A live record is reversed with the R function; the reversal is RNAU until it is authorised.</p>
+</section>
+<section id="guides-sector">
+<h1>Sector (SECTOR)</h1>
+<p>Customer sectors. The DEFAULT.* fields are the values a new customer in the sector gets when those fields are blank.</p>
+<h2>Where to find it</h2>
+<ul>
+<li>Menu: Conventional ▸ Static Data ▸ Sector</li>
+<li>Menu: Conventional ▸ Static Data ▸ Sector List (View from Sectors)</li>
+<li>Menu: Conventional ▸ Static Data ▸ Authorise/Delete Sector (View from Unauthorised Sector)</li>
+<li>Menu: Islamic ▸ Static Data ▸ Sector</li>
+<li>Menu: Islamic ▸ Static Data ▸ Authorise/Delete Sector (View from Unauthorised Sector)</li>
+<li>Command: <code>SECTOR I</code></li>
+<li>ID format: entered by the user</li>
+<li>Companies: All companies</li>
+</ul>
+<h2>Functions</h2>
+<table>
+<thead><tr><th>Function</th><th>Inputter</th><th>Authoriser</th><th>Senior</th></tr></thead>
+<tbody>
+<tr><td>I Input</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>A Authorise</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>S See</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>D Delete</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>R Reverse</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>V Verify</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>H Hold</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>E Unauthorised list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>L Live list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+<h2>Fields</h2>
+<h3>Main</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>Description</td><td>DESCRIPTION</td><td>text</td><td>Yes</td><td></td><td></td><td>35</td></tr>
+<tr><td>Short Name</td><td>SHORT.NAME</td><td>text</td><td>No</td><td></td><td></td><td></td></tr>
+<tr><td>Default Industry</td><td>DEFAULT.INDUSTRY</td><td>lookup</td><td>No</td><td>INDUSTRY</td><td></td><td></td></tr>
+<tr><td>Default Target</td><td>DEFAULT.TARGET</td><td>lookup</td><td>No</td><td>TARGET</td><td></td><td></td></tr>
+<tr><td>Default Nationality</td><td>DEFAULT.NATIONALITY</td><td>lookup</td><td>No</td><td>COUNTRY</td><td></td><td></td></tr>
+<tr><td>Default Residence</td><td>DEFAULT.RESIDENCE</td><td>lookup</td><td>No</td><td>COUNTRY</td><td></td><td></td></tr>
+<tr><td>Default Customer Status</td><td>DEFAULT.CUSTOMER.STATUS</td><td>lookup</td><td>No</td><td>CUSTOMER.STATUS</td><td></td><td></td></tr>
+</tbody>
+</table>
+<h2>Lifecycle</h2>
+<p>A new record is saved as INAU (waiting for authorisation) when it is committed, or as IHLD when it is put on hold. It becomes LIVE when a different user authorises it. A live record is reversed with the R function; the reversal is RNAU until it is authorised.</p>
+</section>
+<section id="guides-user">
+<h1>User (USER)</h1>
+<p>Users who sign on to Meridian Core. The id is the sign-on name. ROLE.TYPE decides the functions the user may run; USER.ROLE links to a ROLE record. The sign-on password is secret and is never rendered on any screen or enquiry.</p>
+<h2>Where to find it</h2>
+<ul>
+<li>Menu: Conventional ▸ Administration ▸ User</li>
+<li>Command: <code>USER S</code></li>
+<li>ID format: entered by the user</li>
+<li>Companies: All companies</li>
+</ul>
+<h2>Functions</h2>
+<table>
+<thead><tr><th>Function</th><th>Inputter</th><th>Authoriser</th><th>Senior</th></tr></thead>
+<tbody>
+<tr><td>I Input</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>A Authorise</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>S See</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>D Delete</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>R Reverse</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>V Verify</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>H Hold</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>E Unauthorised list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>L Live list</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+<h2>Fields</h2>
+<h3>Main</h3>
+<table>
+<thead><tr><th>Label</th><th>Field</th><th>Type</th><th>Mandatory</th><th>Lookup</th><th>Default</th><th>Max length</th></tr></thead>
+<tbody>
+<tr><td>User Name</td><td>USER.NAME</td><td>text</td><td>Yes</td><td></td><td></td><td>35</td></tr>
+<tr><td>Role Type</td><td>ROLE.TYPE</td><td>select</td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>User Role</td><td>USER.ROLE</td><td>lookup</td><td>No</td><td>ROLE</td><td></td><td></td></tr>
+<tr><td>Default Company</td><td>COMPANY</td><td>lookup</td><td>Yes</td><td>COMPANY</td><td></td><td></td></tr>
+<tr><td>Companies</td><td>COMPANIES</td><td>lookup</td><td>No</td><td>COMPANY</td><td></td><td></td></tr>
+</tbody>
+</table>
+<h2>Lifecycle</h2>
+<p>A new record is saved as INAU (waiting for authorisation) when it is committed, or as IHLD when it is put on hold. It becomes LIVE when a different user authorises it. A live record is reversed with the R function; the reversal is RNAU until it is authorised.</p>
+</section>
+<section id="processes-authorisation">
+<h1>Authorising a record</h1>
+<p>Every record entered in the system waits for a second user, who must not be the user who entered it. The same steps apply to every application; the enquiry named below is for customers.</p>
+<table>
+<thead><tr><th>Step</th><th>Role</th><th>Menu</th><th>Screen</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Inputter (maker)</td><td>Conventional ▸ Customer ▸ Corporate Customer</td><td>Corporate Customer</td><td>Enter and commit a record. It is saved as awaiting authorisation.</td></tr>
+<tr><td>2</td><td>Authoriser (checker)</td><td>Conventional ▸ Customer ▸ Authorise/Delete Customer</td><td>Unauthorised Customer</td><td>Open the list of records awaiting authorisation and select the record.</td></tr>
+<tr><td>3</td><td>Authoriser (checker)</td><td></td><td></td><td>Review the details, then authorise. An authoriser cannot authorise a record they entered themselves.</td></tr>
+<tr><td>4</td><td>Inputter (maker)</td><td>Conventional ▸ Customer ▸ Find Customer</td><td>Customers</td><td>Find the record to confirm it is now live.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="processes-customer-onboarding">
+<h1>Customer onboarding</h1>
+<p>How a corporate customer and its first account are set up. Each record is entered by one user and released by a different authoriser.</p>
+<table>
+<thead><tr><th>Step</th><th>Role</th><th>Menu</th><th>Screen</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Inputter (maker)</td><td>Conventional ▸ Static Data ▸ Sector; Islamic ▸ Static Data ▸ Sector</td><td>Sector</td><td>Check that the customer's sector exists; if not, enter it.</td></tr>
+<tr><td>2</td><td>Inputter (maker)</td><td>Conventional ▸ Customer ▸ Corporate Customer</td><td>Corporate Customer</td><td>Enter the corporate customer with name, sector, industry, nationality and residence, then commit the deal.</td></tr>
+<tr><td>3</td><td>Authoriser (checker)</td><td>Conventional ▸ Customer ▸ Authorise/Delete Customer</td><td>Unauthorised Customer</td><td>Open the customer awaiting authorisation, review it and authorise it.</td></tr>
+<tr><td>4</td><td>Inputter (maker)</td><td>Conventional ▸ Accounts ▸ Corporate Account</td><td>Corporate Account</td><td>Open a current account for the new customer and commit the deal.</td></tr>
+<tr><td>5</td><td>Authoriser (checker)</td><td>Conventional ▸ Accounts ▸ Authorise/Delete Account</td><td>Unauthorised Account</td><td>Authorise the new account.</td></tr>
+<tr><td>6</td><td>Inputter (maker)</td><td>Conventional ▸ Customer ▸ Customer Position; Islamic ▸ Customer ▸ Customer Position</td><td>Customer Position</td><td>Look up the customer to confirm the customer and account are live.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="processes-murabaha">
+<h1>Murabaha finance</h1>
+<blockquote>Illustrative: this process is modelled on standard T24 behaviour and is not taken from the bank's own walkthrough.</blockquote>
+<p>How a Murabaha is arranged. The bank buys an asset the customer has asked for and sells it to the customer at cost plus an agreed profit, repaid in instalments. Murabaha is booked in the Islamic company, so the user first switches company. Each of the three steps (asset request, asset purchase, Murabaha sale) is entered by one user and released by a different authoriser, and each can start only from the previous authorised step.</p>
+<table>
+<thead><tr><th>Step</th><th>Role</th><th>Menu</th><th>Screen</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Inputter (maker)</td><td></td><td></td><td>Tools ▸ change company to ISLAMIC HEAD OFFICE</td></tr>
+<tr><td>2</td><td>Inputter (maker)</td><td>Islamic ▸ Murabaha ▸ Asset Request</td><td>Murabaha Asset Request</td><td>Enter the asset request with customer, product, asset type, supplier, currency, quantity, unit price, tenor and the promise to purchase, then commit the deal.</td></tr>
+<tr><td>3</td><td>Authoriser (checker)</td><td>Islamic ▸ Murabaha ▸ Authorise/Delete Asset Request</td><td>Unauthorised Asset Request</td><td>Open the asset request awaiting authorisation, review it and authorise it.</td></tr>
+<tr><td>4</td><td>Inputter (maker)</td><td>Islamic ▸ Murabaha ▸ Asset Purchase</td><td>Murabaha Asset Purchase</td><td>Enter the purchase of the asset against the authorised request, with the purchase and possession dates and any down payment, then commit the deal.</td></tr>
+<tr><td>5</td><td>Authoriser (checker)</td><td>Islamic ▸ Murabaha ▸ Authorise/Delete Asset Purchase</td><td>Unauthorised Asset Purchase</td><td>Authorise the asset purchase.</td></tr>
+<tr><td>6</td><td>Inputter (maker)</td><td>Islamic ▸ Murabaha ▸ Murabaha Sale</td><td>Murabaha Sale</td><td>Enter the sale of the asset to the customer with sale date, first repayment date, tenor, repayment frequency, profit rate and settlement account, confirm the asset is in the bank's possession and commit the deal.</td></tr>
+<tr><td>7</td><td>Senior authoriser</td><td>Islamic ▸ Murabaha ▸ Authorise/Delete Murabaha Sale</td><td>Unauthorised Murabaha Sale</td><td>Authorise the sale. When a profit rate outside the product band was accepted as an override, a senior authoriser is needed; otherwise an ordinary authoriser can authorise. Authorising creates the Murabaha finance.</td></tr>
+<tr><td>8</td><td>Inputter (maker)</td><td>Islamic ▸ Murabaha ▸ Murabaha Finances</td><td>Murabaha Finances</td><td>List the live Murabaha finances, then use the Schedule action on the new finance to review its instalments.</td></tr>
+<tr><td>9</td><td>Inputter (maker)</td><td>Islamic ▸ Murabaha ▸ Murabaha Pipeline</td><td>Murabaha Pipeline</td><td>Review every asset request and the stage it has reached, from request to financed.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="processes-term-loan">
+<h1>Term loan</h1>
+<blockquote>Illustrative: this process is modelled on standard T24 behaviour and is not taken from the bank's own walkthrough.</blockquote>
+<p>How a conventional term loan is arranged and paid out against a customer's limit.</p>
+<table>
+<thead><tr><th>Step</th><th>Role</th><th>Menu</th><th>Screen</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Inputter (maker)</td><td>Conventional ▸ Lending ▸ Limit</td><td>Corporate Limit</td><td>Enter the customer's credit limit if one does not exist yet.</td></tr>
+<tr><td>2</td><td>Authoriser (checker)</td><td>Conventional ▸ Lending ▸ Authorise/Delete Limit</td><td>Unauthorised Limit</td><td>Authorise the limit.</td></tr>
+<tr><td>3</td><td>Inputter (maker)</td><td>Conventional ▸ Lending ▸ New Loan</td><td>New Corporate Loan</td><td>Create the loan arrangement with customer, product, currency, amount and term.</td></tr>
+<tr><td>4</td><td>Authoriser (checker)</td><td>Conventional ▸ Lending ▸ Authorise/Delete Loan Activity</td><td>Unauthorised Loan Activity</td><td>Authorise the new-loan activity.</td></tr>
+<tr><td>5</td><td>Inputter (maker)</td><td>Conventional ▸ Lending ▸ Disburse Loan</td><td>Disburse Corporate Loan</td><td>Disburse the loan to the customer's account.</td></tr>
+<tr><td>6</td><td>Authoriser (checker)</td><td>Conventional ▸ Lending ▸ Authorise/Delete Loan Activity</td><td>Unauthorised Loan Activity</td><td>Authorise the disbursement activity.</td></tr>
+<tr><td>7</td><td>Inputter (maker)</td><td>Conventional ▸ Lending ▸ Loan Schedule</td><td>Loan Schedule</td><td>Review the repayment schedule.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="processes-wakala-placement">
+<h1>Wakala placement</h1>
+<p>How a Wakala deposit is placed. Wakala is booked in the Islamic company, so the user first switches company.</p>
+<table>
+<thead><tr><th>Step</th><th>Role</th><th>Menu</th><th>Screen</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Inputter (maker)</td><td></td><td></td><td>Tools ▸ change company to ISLAMIC HEAD OFFICE</td></tr>
+<tr><td>2</td><td>Inputter (maker)</td><td>Islamic ▸ Treasury ▸ Wakala Deposit</td><td>Wakala Deposit</td><td>Enter the Wakala deposit with customer, product, currency, amount, value date and tenor, then commit the deal.</td></tr>
+<tr><td>3</td><td>Authoriser (checker)</td><td>Islamic ▸ Treasury ▸ Authorise/Delete Wakala</td><td>Unauthorised Wakala Deposit</td><td>Open the Wakala deposit awaiting authorisation, review it and authorise it.</td></tr>
+<tr><td>4</td><td>Inputter (maker)</td><td>Islamic ▸ Treasury ▸ Wakala Deposits by Customer</td><td>Wakala Deposits</td><td>List the customer's Wakala deposits to confirm the placement is live.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="code-tables">
+<h1>Code tables</h1>
+<h2>Sectors</h2>
+<table>
+<thead><tr><th>ID</th><th>Description</th><th>Short Name</th><th>Default Industry</th><th>Default Target</th><th>Default Nationality</th><th>Default Residence</th><th>Default Customer Status</th></tr></thead>
+<tbody>
+<tr><td>1001</td><td>Corporate</td><td>CORPORATE</td><td>1301</td><td>1</td><td>BH</td><td>BH</td><td>1</td></tr>
+<tr><td>1002</td><td>Government/GRE</td><td>GOVT/GRE</td><td>1401</td><td>3</td><td>BH</td><td>BH</td><td>1</td></tr>
+<tr><td>1003</td><td>Financial Institution</td><td>FIN.INST</td><td>1402</td><td>4</td><td>BH</td><td>BH</td><td>1</td></tr>
+<tr><td>1004</td><td>SME</td><td>SME</td><td>1301</td><td>2</td><td>BH</td><td>BH</td><td>2</td></tr>
+</tbody>
+</table>
+<h2>Industries</h2>
+<table>
+<thead><tr><th>ID</th><th>Description</th><th>Prohibited</th></tr></thead>
+<tbody>
+<tr><td>1101</td><td>Oil and Gas Services</td><td>N</td></tr>
+<tr><td>1102</td><td>Petrochemicals</td><td>N</td></tr>
+<tr><td>1103</td><td>Aluminium and Metals</td><td>N</td></tr>
+<tr><td>1201</td><td>Construction and Contracting</td><td>N</td></tr>
+<tr><td>1202</td><td>Real Estate Development</td><td>N</td></tr>
+<tr><td>1301</td><td>Commodity Trading</td><td>N</td></tr>
+<tr><td>1302</td><td>Food Import and Distribution</td><td>N</td></tr>
+<tr><td>1401</td><td>Government and Public Sector</td><td>N</td></tr>
+<tr><td>1402</td><td>Islamic Banking and Finance</td><td>N</td></tr>
+<tr><td>1403</td><td>Power and Water Utilities</td><td>N</td></tr>
+<tr><td>1404</td><td>Logistics and Transport</td><td>N</td></tr>
+<tr><td>1405</td><td>Healthcare</td><td>N</td></tr>
+<tr><td>1501</td><td>Alcoholic Beverages</td><td>Y</td></tr>
+<tr><td>1502</td><td>Tobacco</td><td>Y</td></tr>
+<tr><td>1503</td><td>Gambling</td><td>Y</td></tr>
+<tr><td>1504</td><td>Pork Products</td><td>Y</td></tr>
+<tr><td>1505</td><td>Adult Entertainment</td><td>Y</td></tr>
+<tr><td>1506</td><td>Weapons</td><td>Y</td></tr>
+<tr><td>1507</td><td>Conventional Finance</td><td>Y</td></tr>
+</tbody>
+</table>
+<h2>Currencies</h2>
+<table>
+<thead><tr><th>ID</th><th>Description</th><th>Decimals</th><th>Day Basis</th></tr></thead>
+<tbody>
+<tr><td>AED</td><td>UAE Dirham</td><td>2</td><td>365</td></tr>
+<tr><td>BHD</td><td>Bahraini Dinar</td><td>3</td><td>365</td></tr>
+<tr><td>EUR</td><td>Euro</td><td>2</td><td>360</td></tr>
+<tr><td>GBP</td><td>Pound Sterling</td><td>2</td><td>365</td></tr>
+<tr><td>KWD</td><td>Kuwaiti Dinar</td><td>3</td><td>365</td></tr>
+<tr><td>SAR</td><td>Saudi Riyal</td><td>2</td><td>365</td></tr>
+<tr><td>USD</td><td>US Dollar</td><td>2</td><td>360</td></tr>
+</tbody>
+</table>
+<h2>Wakala products</h2>
+<table>
+<thead><tr><th>ID</th><th>Description</th><th>Category</th><th>Min Amount</th><th>Max Tenor Months</th><th>Currencies</th><th>Rate Min</th><th>Rate Max</th></tr></thead>
+<tbody>
+<tr><td>CORP.WAKALA</td><td>Corporate Wakala</td><td>21026</td><td>10000</td><td>60</td><td>BHD, USD, AED, SAR</td><td>2.00</td><td>6.00</td></tr>
+<tr><td>FI.WAKALA</td><td>Interbank Wakala</td><td>21028</td><td>1000000</td><td>12</td><td>USD, BHD</td><td>3.00</td><td>6.50</td></tr>
+<tr><td>GOLD.MARGIN</td><td>Gold Margin Wakala</td><td>21027</td><td>50000</td><td>24</td><td>USD</td><td>1.00</td><td>4.00</td></tr>
+</tbody>
+</table>
+<h2>Lending products</h2>
+<table>
+<thead><tr><th>ID</th><th>Description</th><th>Category</th><th>Min Amount</th><th>Max Term Months</th><th>Currencies</th><th>Rate Min</th><th>Rate Max</th><th>Payment Types</th></tr></thead>
+<tbody>
+<tr><td>BRIDGE.LOAN</td><td>Corporate Bridge Loan</td><td>21055</td><td>50000</td><td>12</td><td>BHD, USD</td><td>4.00</td><td>14.00</td><td>BULLET</td></tr>
+<tr><td>CORPORATE.TERM.LOAN</td><td>Corporate Term Loan</td><td>21050</td><td>100000</td><td>120</td><td>BHD, USD, EUR, GBP</td><td>3.00</td><td>12.00</td><td>CONSTANT, LINEAR</td></tr>
+</tbody>
+</table>
+<h2>Holidays</h2>
+<table>
+<thead><tr><th>ID</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>20261216</td><td>National Day</td></tr>
+<tr><td>20261217</td><td>National Day</td></tr>
+<tr><td>20270101</td><td>New Year's Day</td></tr>
+<tr><td>20270310</td><td>Eid al-Fitr (approximate)</td></tr>
+<tr><td>20270311</td><td>Eid al-Fitr (approximate)</td></tr>
+<tr><td>20270501</td><td>Labour Day</td></tr>
+<tr><td>20270516</td><td>Arafat Day (approximate)</td></tr>
+<tr><td>20270517</td><td>Eid al-Adha (approximate)</td></tr>
+<tr><td>20270518</td><td>Eid al-Adha (approximate)</td></tr>
+<tr><td>20270606</td><td>Islamic New Year (approximate)</td></tr>
+<tr><td>20270615</td><td>Ashura (approximate)</td></tr>
+</tbody>
+</table>
+<h2>Asset types (Sharia permissible: N means a request for it is refused)</h2>
+<table>
+<thead><tr><th>ID</th><th>Description</th><th>Sharia Permissible</th></tr></thead>
+<tbody>
+<tr><td>ALCOHOL</td><td>Alcoholic Beverages</td><td>N</td></tr>
+<tr><td>BUILDING.MATERIALS</td><td>Building Materials</td><td>Y</td></tr>
+<tr><td>EQUIPMENT</td><td>Industrial Equipment</td><td>Y</td></tr>
+<tr><td>GOLD.BULLION</td><td>Gold Bullion</td><td>N</td></tr>
+<tr><td>LME.ALUMINIUM</td><td>LME Aluminium</td><td>Y</td></tr>
+<tr><td>LME.COPPER</td><td>LME Copper</td><td>Y</td></tr>
+<tr><td>PORK</td><td>Pork Products</td><td>N</td></tr>
+<tr><td>RAW.MATERIALS</td><td>Raw Materials</td><td>Y</td></tr>
+<tr><td>TOBACCO</td><td>Tobacco Products</td><td>N</td></tr>
+<tr><td>VEHICLES</td><td>Commercial Vehicles</td><td>Y</td></tr>
+</tbody>
+</table>
+<h2>Murabaha suppliers</h2>
+<table>
+<thead><tr><th>ID</th><th>Name</th><th>Country</th><th>Customer</th><th>Payment Account</th></tr></thead>
+<tbody>
+<tr><td>V1001</td><td>Gulf Industrial Equipment Co</td><td>BH</td><td></td><td>GMB-VND-1001-0001</td></tr>
+<tr><td>V1002</td><td>Arabian Motors Trading</td><td>SA</td><td></td><td>GMB-VND-1002-0001</td></tr>
+<tr><td>V1003</td><td>Bahrain Building Materials</td><td>BH</td><td></td><td>GMB-VND-1003-0001</td></tr>
+<tr><td>V1004</td><td>Thames Metals Brokerage</td><td>GB</td><td></td><td>GMB-VND-1004-0001</td></tr>
+<tr><td>V1005</td><td>Gulf Commodities Trading House</td><td>BH</td><td>100105</td><td>GMB-VND-1005-0001</td></tr>
+</tbody>
+</table>
+<h2>Murabaha products</h2>
+<table>
+<thead><tr><th>ID</th><th>Description</th><th>Category</th><th>Min Amount</th><th>Max Tenor Months</th><th>Currencies</th><th>Rate Min</th><th>Rate Max</th></tr></thead>
+<tbody>
+<tr><td>COMMODITY.MURABAHA</td><td>Commodity Murabaha</td><td>21062</td><td>250000</td><td>36</td><td>USD</td><td>2.50</td><td>6.00</td></tr>
+<tr><td>MURABAHA.CORP</td><td>Corporate Murabaha</td><td>21061</td><td>100000</td><td>84</td><td>BHD, USD, SAR, AED</td><td>3.00</td><td>8.00</td></tr>
+<tr><td>MURABAHA.SME</td><td>SME Murabaha</td><td>21060</td><td>10000</td><td>60</td><td>BHD, USD</td><td>4.00</td><td>9.00</td></tr>
+</tbody>
+</table>
+</section>
+</body>
+</html>

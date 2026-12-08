@@ -1,0 +1,18 @@
+# R27 changes to the corporate customer: the short name label, a Regulatory tab after Customer
+# holding Nationality, and the new mandatory Tax Residence after it.
+patch: CUSTOMER,CORP
+set:
+  description: >-
+    Corporate customers (CIF). Customers are shared across companies. Entering SECTOR defaults
+    Industry, Target, Nationality, Residence and Customer Status; a prohibited Industry forces
+    Sharia Compliant to N. Nationality and the mandatory Tax Residence are on the Regulatory tab.
+fields:
+  SHORT.NAME: { label: Customer Short Name }
+addTabs:
+  - { name: Regulatory, after: Customer }
+moveFields:
+  - { field: NATIONALITY, tab: Regulatory }
+addFields:
+  - tab: Regulatory
+    after: NATIONALITY
+    field: { name: TAX.RESIDENCE, label: Tax Residence, type: lookup, lookup: COUNTRY, mandatory: true, req: REQ-CUS-016 }

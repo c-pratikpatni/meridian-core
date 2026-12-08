@@ -1,0 +1,87 @@
+# Customer position: the customer header (the results grid), then the customer's accounts and
+# live Wakala deposits (and, in the Islamic company, Murabaha finances) as more tables on the same page. @ID is mandatory. A section whose
+# application is not defined in the release renders empty.
+name: CUSTOMER.POSITION
+title: Customer Position
+application: CUSTOMER
+file: LIVE
+columns:
+  - { field: "@ID", label: Customer }
+  - { field: MNEMONIC, label: Mnemonic }
+  - { field: SHORT.NAME, label: Short Name }
+  - { field: SECTOR, label: Sector }
+  - { field: ACCOUNT.OFFICER, label: Account Officer }
+  - { field: NATIONALITY, label: Nationality }
+  - { field: SHARIA.COMPLIANT, label: Sharia }
+  - { field: ISLAMIC.CUSTOMER, label: Islamic }
+selection: ["@ID"]
+mandatory: ["@ID"]
+drilldowns: [View]
+open: CUSTOMER,CORP
+sections:
+  - title: Accounts
+    application: ACCOUNT
+    file: LIVE
+    link: CUSTOMER
+    columns:
+      - { field: "@ID", label: Account }
+      - { field: CATEGORY, label: Category }
+      - { field: CURRENCY, label: Currency }
+      - { field: SHORT.TITLE, label: Short Title }
+      - { field: CO.CODE, label: Company }
+    drilldowns: [View]
+    open: ACCOUNT,CORP
+  - title: Wakala Deposits
+    application: MM.MONEY.MARKET
+    file: LIVE
+    link: CUSTOMER.ID
+    columns:
+      - { field: "@ID", label: Reference }
+      - { field: PRODUCT.TYPE, label: Product }
+      - { field: CURRENCY, label: Currency }
+      - { field: PRINCIPAL, label: Principal }
+      - { field: VALUE.DATE, label: Start Date }
+      - { field: MATURITY.DATE, label: Maturity Date }
+      - { field: INTEREST.RATE, label: Profit Rate }
+    drilldowns: [View]
+    open: MM.MONEY.MARKET,WAKALA
+  - title: Limits
+    application: LIMIT
+    file: LIVE
+    link: LIABILITY.NUMBER
+    columns:
+      - { field: "@ID", label: Limit }
+      - { field: LIMIT.CURRENCY, label: Currency }
+      - { field: INTERNAL.AMOUNT, label: Internal Amount }
+      - { field: AVAIL.AMT, label: Available }
+      - { field: EXPIRY.DATE, label: Expiry Date }
+    drilldowns: [View]
+    open: LIMIT,CORP
+  - title: Loans
+    application: AA.ARRANGEMENT
+    file: LIVE
+    link: CUSTOMER
+    columns:
+      - { field: "@ID", label: Arrangement }
+      - { field: PRODUCT, label: Product }
+      - { field: CURRENCY, label: Currency }
+      - { field: COMMITMENT.AMOUNT, label: Commitment }
+      - { field: TOTAL.DISBURSED, label: Disbursed }
+      - { field: MATURITY.DATE, label: Maturity Date }
+      - { field: ARR.STATUS, label: Status }
+    drilldowns: [View]
+    open: AA.ARRANGEMENT
+  - title: Murabaha Finances
+    application: ISLAMIC.FINANCE
+    file: LIVE
+    link: CUSTOMER
+    columns:
+      - { field: "@ID", label: Finance }
+      - { field: PRODUCT, label: Product }
+      - { field: CURRENCY, label: Currency }
+      - { field: SALE.PRICE, label: Sale Price }
+      - { field: INSTALMENT.AMOUNT, label: Instalment }
+      - { field: MATURITY.DATE, label: Maturity Date }
+      - { field: FIN.STATUS, label: Status }
+    drilldowns: [View]
+    open: ISLAMIC.FINANCE

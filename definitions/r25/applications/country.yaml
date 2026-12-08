@@ -1,0 +1,9 @@
+application: COUNTRY
+title: Country
+id: { manual: true }
+enrichmentField: DESCRIPTION
+description: Countries (ISO 2-letter codes) for nationality and residence.
+tabs:
+  - name: Main
+    fields:
+      - { name: DESCRIPTION, label: Description, type: text, mandatory: true, maxLength: 35 }

@@ -1,0 +1,13 @@
+application: CURRENCY
+title: Currency
+id: { manual: true }
+enrichmentField: DESCRIPTION
+description: >-
+  Currencies. DECIMALS limits the decimal places of amounts in the currency; DAY.BASIS is the
+  day-count basis (365 or 360).
+tabs:
+  - name: Main
+    fields:
+      - { name: DESCRIPTION, label: Description, type: text, mandatory: true, maxLength: 35 }
+      - { name: DECIMALS, label: Decimals, type: number, mandatory: true }
+      - { name: DAY.BASIS, label: Day Basis, type: select, options: ["360", "365"], mandatory: true }

@@ -1,0 +1,12 @@
+application: HOLIDAY
+title: Holiday
+id: { manual: true }
+enrichmentField: DESCRIPTION
+description: >-
+  Bahrain public holidays, one record per date (id YYYYMMDD). Friday and Saturday are the weekend
+  and are not listed. Islamic holidays follow the moon sighting, so their 2027 dates are
+  approximate.
+tabs:
+  - name: Main
+    fields:
+      - { name: DESCRIPTION, label: Description, type: text, mandatory: true, maxLength: 50 }

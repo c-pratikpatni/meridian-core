@@ -1,0 +1,32 @@
+# Murabaha finances (ISLAMIC.FINANCE, LIVE), as the authorisation of their sale leaves them: the
+# sale's terms and audit trail, status CURRENT. The id is on an earlier working day than the
+# business date 03 DEC 2026 (julian 26337) and follows the loan arrangement ids of the shared AA
+# sequence (A0001, B0002, the pending C0003), so no finance and loan share an id.
+application: ISLAMIC.FINANCE
+records:
+  - id: AA26323D0004
+    CUSTOMER: "100111"
+    PRODUCT: MURABAHA.SME
+    CURRENCY: BHD
+    ASSET.REQUEST: AR/26320/00001
+    ASSET.PURCHASE: AP/26322/00001
+    ORIG.SALE: MS/26323/00001
+    ASSET.TYPE: EQUIPMENT
+    FIN.STATUS: CURRENT
+    COST.PRICE: "57500.000"
+    DOWN.PAYMENT: "7500.000"
+    FINANCED.AMOUNT: "50000.000"
+    PROFIT.METHOD: FLAT
+    PROFIT.RATE: "6.00"
+    PROFIT.AMOUNT: "6000.000"
+    SALE.PRICE: "56000.000"
+    SALE.DATE: "20261119"
+    TENOR: "24"
+    REPAYMENT.FREQ: M
+    FIRST.REPAY.DATE: "20261219"
+    NO.OF.INSTALMENTS: "24"
+    INSTALMENT.AMOUNT: "2333.333"
+    MATURITY.DATE: "20281119"
+    SETTLEMENT.ACCOUNT: "1000000257"
+    CO.CODE: BH0010002
+    DATE.TIME: "2611191000"

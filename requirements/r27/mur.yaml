@@ -1,0 +1,14 @@
+module: MUR
+requirements:
+  - id: REQ-MUR-037
+    title: Sharia approval reference
+    statement: >-
+      The system shall require, on every Murabaha asset request, the reference of the Sharia
+      supervisory board approval under which the request is made, of at most 20 characters.
+    type: Validation
+    priority: High
+    source: CR-R27-06 (Sharia governance)
+    acceptance:
+      - Committing an asset request with Sharia Approval Ref left blank is refused with SHARIA APPROVAL REF INPUT MISSING.
+      - An asset request with Sharia Approval Ref SSB/2026/010 is committed.
+      - Asset request AR/26336/00001, awaiting authorisation, carries Sharia Approval Ref SSB/2026/005 and can be authorised.

@@ -1,0 +1,10 @@
+application: INDUSTRY
+title: Industry
+id: { manual: true }
+enrichmentField: DESCRIPTION
+description: Customer industries. PROHIBITED Y marks an activity that is not Sharia compliant.
+tabs:
+  - name: Main
+    fields:
+      - { name: DESCRIPTION, label: Description, type: text, mandatory: true, maxLength: 35 }
+      - { name: PROHIBITED, label: Prohibited, type: radio, options: [Y, N], default: N }

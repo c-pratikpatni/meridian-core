@@ -1,0 +1,30 @@
+# Authorised Murabaha sales (IS.MURABAHA.SALE, LIVE), ISLAMIC HEAD OFFICE. The terms are what the
+# hooks compute (design §6, the FLAT anchor). Ids are on earlier working days than the business date
+# 03 DEC 2026 (julian 26337), so the allocator never hands them out.
+application: IS.MURABAHA.SALE
+records:
+  # Full chain: request AR/26320/00001, purchase AP/26322/00001, finance AA26323D0004.
+  - id: MS/26323/00001
+    ASSET.PURCHASE: AP/26322/00001
+    CUSTOMER: "100111"
+    CURRENCY: BHD
+    COST.PRICE: "57500.000"
+    DOWN.PAYMENT: "7500.000"
+    POSSESSION.DATE: "20261118"
+    SALE.DATE: "20261119"
+    FINANCED.AMOUNT: "50000.000"
+    PROFIT.METHOD: FLAT
+    PROFIT.RATE: "6.00"
+    PROFIT.AMOUNT: "6000.000"
+    SALE.PRICE: "56000.000"
+    FINANCE.REF: AA26323D0004
+    TENOR: "24"
+    REPAYMENT.FREQ: M
+    FIRST.REPAY.DATE: "20261219"
+    NO.OF.INSTALMENTS: "24"
+    INSTALMENT.AMOUNT: "2333.333"
+    MATURITY.DATE: "20281119"
+    SETTLEMENT.ACCOUNT: "1000000257"
+    CHARITY.UNDERTAKING: Y
+    CO.CODE: BH0010002
+    DATE.TIME: "2611191000"

@@ -1,0 +1,17 @@
+# Live corporate limits. Reached by ENQ LIMIT.LIST (menu "Limit List") and LIMIT,CORP L.
+name: LIMIT.LIST
+title: Limits
+application: LIMIT
+file: LIVE
+illustrative: true
+columns:
+  - { field: "@ID", label: Limit }
+  - { field: LIABILITY.NUMBER, label: Customer }
+  - { field: LIMIT.CURRENCY, label: Currency }
+  - { field: INTERNAL.AMOUNT, label: Internal Amount }
+  - { field: TOTAL.COMMITTED, label: Committed }
+  - { field: AVAIL.AMT, label: Available }
+  - { field: EXPIRY.DATE, label: Expiry Date }
+selection: [LIABILITY.NUMBER, "@ID", LIMIT.CURRENCY, EXPIRY.DATE]
+drilldowns: [View]
+open: LIMIT,CORP

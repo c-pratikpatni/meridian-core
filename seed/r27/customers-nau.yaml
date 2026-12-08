@@ -1,0 +1,6 @@
+# R27: Tax Residence on the unauthorised customers, equal to their Residence.
+application: CUSTOMER
+file: NAU
+records:
+  - { id: "100115", TAX.RESIDENCE: BH }
+  - { id: "100116", TAX.RESIDENCE: BH }

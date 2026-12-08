@@ -1,0 +1,20 @@
+# Authorise/Delete screen for Unauthorised Asset Request (illustrative). Reached by ENQ ASSET.REQUEST.UNAUTH, the menu and E on the screen.
+name: ASSET.REQUEST.UNAUTH
+title: Unauthorised Asset Request
+application: IS.ASSET.REQUEST
+file: NAU
+layout: authorise
+illustrative: true
+illustrativeBasis: Islamic finance (Murabaha) conventions
+columns:
+  - { field: "@ID", label: Request }
+  - { field: CUSTOMER, label: Customer }
+  - { field: ASSET.TYPE, label: Asset Type }
+  - { field: CURRENCY, label: Currency }
+  - { field: ASSET.VALUE, label: Asset Value }
+  - { field: RECORD.STATUS, label: Status }
+  - { field: INPUTTER, label: Inputter }
+  - { field: DATE.TIME, label: Date Time }
+selection: []
+drilldowns: [Authorise, Delete]
+open: IS.ASSET.REQUEST,MURABAHA

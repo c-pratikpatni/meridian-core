@@ -1,0 +1,17 @@
+application: WAKALA.PRODUCT
+title: Wakala Product
+id: { manual: true }
+enrichmentField: DESCRIPTION
+description: >-
+  Wakala deposit products. Each gives the deal category, the minimum principal, the maximum tenor
+  in months, the currencies allowed and the permitted profit-rate band (RATE.MIN to RATE.MAX).
+tabs:
+  - name: Main
+    fields:
+      - { name: DESCRIPTION, label: Description, type: text, mandatory: true, maxLength: 35 }
+      - { name: CATEGORY, label: Category, type: lookup, lookup: CATEGORY, mandatory: true }
+      - { name: MIN.AMOUNT, label: Min Amount, type: amount, mandatory: true }
+      - { name: MAX.TENOR.MONTHS, label: Max Tenor Months, type: number, mandatory: true }
+      - { name: CURRENCIES, label: Currencies, type: lookup, lookup: CURRENCY, multi: true, labelIndex: true, mandatory: true }
+      - { name: RATE.MIN, label: Rate Min, type: number, mandatory: true }
+      - { name: RATE.MAX, label: Rate Max, type: number, mandatory: true }

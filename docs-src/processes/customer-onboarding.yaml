@@ -1,0 +1,21 @@
+title: Customer onboarding
+intro: How a corporate customer and its first account are set up. Each record is entered by one user and released by a different authoriser.
+steps:
+  - role: INPUTTER
+    command: "SECTOR I"
+    text: Check that the customer's sector exists; if not, enter it.
+  - role: INPUTTER
+    command: "CUSTOMER,CORP I F3"
+    text: Enter the corporate customer with name, sector, industry, nationality and residence, then commit the deal.
+  - role: AUTHORISER
+    command: "ENQ CUSTOMER.UNAUTH"
+    text: Open the customer awaiting authorisation, review it and authorise it.
+  - role: INPUTTER
+    command: "ACCOUNT,CORP I F3"
+    text: Open a current account for the new customer and commit the deal.
+  - role: AUTHORISER
+    command: "ENQ ACCOUNT.UNAUTH"
+    text: Authorise the new account.
+  - role: INPUTTER
+    command: "ENQ CUSTOMER.POSITION"
+    text: Look up the customer to confirm the customer and account are live.

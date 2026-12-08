@@ -1,0 +1,20 @@
+application: ACCOUNT
+version: CORP
+title: Corporate Account
+illustrative: true
+id: { format: ACCOUNT, start: 100000001 }
+enrichmentField: SHORT.TITLE
+hooks: account
+reqs: [REQ-ACC-001, REQ-ACC-002, REQ-ACC-003, REQ-ACC-004, REQ-ACC-006]
+description: >-
+  Corporate current accounts. The id is 10 digits ending in a mod-11 check digit. An account
+  belongs to the company it was entered in (CO.CODE). The titles default from the customer.
+tabs:
+  - name: Account
+    fields:
+      - { name: CUSTOMER, label: Customer, type: lookup, lookup: CUSTOMER, mandatory: true, hot: true }
+      - { name: CATEGORY, label: Category, type: lookup, lookup: CATEGORY, mandatory: true, default: "1001" }
+      - { name: CURRENCY, label: Currency, type: lookup, lookup: CURRENCY, mandatory: true }
+      - { name: ACCOUNT.TITLE.1, label: Account Title 1, type: text, mandatory: true, maxLength: 35 }
+      - { name: SHORT.TITLE, label: Short Title, type: text, mandatory: true, maxLength: 35 }
+      - { name: MNEMONIC, label: Mnemonic, type: text, maxLength: 10, rules: [{ check: unique, caseInsensitive: true, req: REQ-ACC-005 }] }

@@ -1,0 +1,6 @@
+# R27: the Sharia supervisory board approval reference on every unauthorised asset request,
+# numbered in request id order across the live and unauthorised requests.
+application: IS.ASSET.REQUEST
+file: NAU
+records:
+  - { id: AR/26336/00001, SHARIA.APPROVAL.REF: SSB/2026/005 }

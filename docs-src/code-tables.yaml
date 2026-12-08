@@ -1,0 +1,10 @@
+tables:
+  - { application: SECTOR, title: Sectors }
+  - { application: INDUSTRY, title: Industries }
+  - { application: CURRENCY, title: Currencies }
+  - { application: WAKALA.PRODUCT, title: Wakala products }
+  - { application: LENDING.PRODUCT, title: Lending products }
+  - { application: HOLIDAY, title: Holidays }
+  - { application: ASSET.TYPE, title: "Asset types (Sharia permissible: N means a request for it is refused)" }
+  - { application: VENDOR, title: Murabaha suppliers }
+  - { application: MURABAHA.PRODUCT, title: Murabaha products }

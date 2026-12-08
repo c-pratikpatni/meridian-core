@@ -1,0 +1,13 @@
+# User roles and the menus they open (screenshot 4).
+name: ROLE.LIST
+title: User Roles
+application: ROLE
+file: LIVE
+columns:
+  - { field: "@ID", label: ID }
+  - { field: ROLE.NAME, label: Role Name }
+  - { field: CONVENTIONAL.MENU, label: Conventional Menu }
+  - { field: ISLAMIC.MENU, label: Islamic Menu }
+selection: ["@ID", ROLE.NAME]
+drilldowns: [View]
+open: ROLE

@@ -1,0 +1,107 @@
+application: IS.MURABAHA.SALE
+version: MURABAHA
+title: Murabaha Sale
+islamic: true
+illustrative: true
+illustrativeBasis: Islamic finance (Murabaha) conventions
+noReverse: true
+id: { format: "MS/{YYDDD}/{SEQ5}" }
+enrichmentField: CUSTOMER
+hooks: murabaha
+reqs: [REQ-MUR-001, REQ-MUR-021, REQ-MUR-022, REQ-MUR-023, REQ-MUR-029, REQ-MUR-030, REQ-MUR-032, REQ-MUR-033]
+enquiries: { E: MURABAHA.SALE.UNAUTH, L: MURABAHA.PIPELINE }
+description: >-
+  Third step of a Murabaha: the bank sells the asset it has bought to the customer at its cost
+  plus an agreed profit, payable in instalments. The sale is made only on an authorised purchase
+  that no other sale holds and whose asset is confirmed in the bank's possession. The financed
+  amount is the cost price less the down payment; the profit is flat or reducing at the profit
+  rate over the tenor, and the sale price is the financed amount plus the profit. Authorising the
+  sale creates the Murabaha finance under the finance reference allocated on commit, and moves the
+  purchase to SOLD and the request to FINANCED. An authorised sale can never be amended or
+  reversed.
+tabs:
+  - name: Sale
+    fields:
+      - name: ASSET.PURCHASE
+        label: Asset Purchase
+        type: lookup
+        lookup: IS.ASSET.PURCHASE
+        lookupCheck: false
+        lookupWhere: { field: STAGE, value: PURCHASED }
+        mandatory: true
+        hot: true
+        rules:
+          - { check: murabaha.inPossession, error: ASSET NOT IN BANK POSSESSION, req: REQ-MUR-021 }
+          - { check: murabaha.notSold, error: ASSET ALREADY SOLD, req: REQ-MUR-022 }
+      - { name: CUSTOMER, label: Customer, type: display, lookup: CUSTOMER }
+      - { name: CURRENCY, label: Currency, type: display, lookup: CURRENCY }
+      - { name: COST.PRICE, label: Cost Price, type: display }
+      - { name: DOWN.PAYMENT, label: Down Payment, type: display }
+      - { name: POSSESSION.DATE, label: Possession Date, type: display, format: date }
+      - name: SALE.DATE
+        label: Sale Date
+        type: date
+        mandatory: true
+        hot: true
+        rules:
+          - { check: murabaha.notBeforePossession, error: SALE DATE BEFORE POSSESSION DATE, req: REQ-MUR-024 }
+          - { check: murabaha.notPast, error: SALE DATE CANNOT BE IN THE PAST, req: REQ-MUR-024 }
+      - { name: FINANCED.AMOUNT, label: Financed Amount, type: display, req: REQ-MUR-029 }
+      - name: PROFIT.METHOD
+        label: Profit Method
+        type: select
+        options: [FLAT, REDUCING]
+        optionLabels: { FLAT: Flat, REDUCING: Reducing }
+        mandatory: true
+        hot: true
+      - name: PROFIT.RATE
+        label: Profit Rate
+        type: number
+        mandatory: true
+        hot: true
+        rules:
+          - { check: murabaha.positive, req: REQ-MUR-026 }
+          - { check: murabaha.rateBand, override: PROFIT RATE OUTSIDE PERMITTED RANGE, senior: true, req: REQ-MUR-026 }
+      - { name: PROFIT.AMOUNT, label: Profit Amount, type: display, req: REQ-MUR-029 }
+      - { name: SALE.PRICE, label: Sale Price, type: display, req: REQ-MUR-029 }
+      - { name: FINANCE.REF, label: Finance Ref, type: display }
+  - name: Repayment
+    fields:
+      - name: TENOR
+        label: Tenor
+        type: number
+        mandatory: true
+        hot: true
+        rules:
+          - { check: murabaha.positive, req: REQ-MUR-025 }
+          - { check: murabaha.tenorMultiple, error: TENOR NOT A MULTIPLE OF REPAYMENT FREQUENCY, req: REQ-MUR-025 }
+          - { check: murabaha.tenorWithinProduct, error: TENOR EXCEEDS PRODUCT MAXIMUM, req: REQ-MUR-025 }
+      - name: REPAYMENT.FREQ
+        label: Repayment Freq
+        type: select
+        options: [M, Q]
+        optionLabels: { M: Monthly, Q: Quarterly }
+        default: M
+        mandatory: true
+        hot: true
+      - name: FIRST.REPAY.DATE
+        label: First Repay Date
+        type: date
+        mandatory: true
+        hot: true
+        rules: [{ check: after, than: SALE.DATE, error: FIRST REPAYMENT DATE MUST BE AFTER SALE DATE, req: REQ-MUR-024 }]
+      - { name: NO.OF.INSTALMENTS, label: No Of Instalments, type: display, req: REQ-MUR-029 }
+      - { name: INSTALMENT.AMOUNT, label: Instalment Amount, type: display, req: REQ-MUR-029 }
+      - { name: MATURITY.DATE, label: Maturity Date, type: display, format: date, req: REQ-MUR-029 }
+  - name: Settlement
+    fields:
+      - { name: SETTLEMENT.ACCOUNT, label: Settlement Account, type: lookup, lookup: ACCOUNT }
+      - name: CHARITY.UNDERTAKING
+        label: Charity Undertaking
+        type: radio
+        options: [Y, N]
+        default: N
+        mandatory: true
+        rules: [{ check: murabaha.charityGiven, error: LATE PAYMENT CHARITY UNDERTAKING REQUIRED, req: REQ-MUR-027 }]
+rules:
+  - { check: murabaha.settlementAccount, error: NO SETTLEMENT ACCOUNT FOR CUSTOMER IN <CCY>, req: REQ-MUR-028 }

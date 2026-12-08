@@ -1,0 +1,32 @@
+# Unauthorised Murabaha sale entered by INPUTTER2 on 02 Dec 2026 for Gulf Commodities (100105),
+# waiting in MURABAHA.SALE.UNAUTH: the REDUCING anchor of design §6. Its finance reference was
+# allocated on commit; authorising it creates finance AA26336E0005. The engine raises no error for
+# this input.
+application: IS.MURABAHA.SALE
+file: NAU
+records:
+  - id: MS/26336/00001
+    ASSET.PURCHASE: AP/26335/00001
+    CUSTOMER: "100105"
+    CURRENCY: USD
+    COST.PRICE: "491250.00"
+    DOWN.PAYMENT: "41250.00"
+    POSSESSION.DATE: "20261201"
+    SALE.DATE: "20261203"
+    FINANCED.AMOUNT: "450000.00"
+    PROFIT.METHOD: REDUCING
+    PROFIT.RATE: "4.75"
+    PROFIT.AMOUNT: "13438.23"
+    SALE.PRICE: "463438.23"
+    FINANCE.REF: AA26336E0005
+    TENOR: "12"
+    REPAYMENT.FREQ: Q
+    FIRST.REPAY.DATE: "20270303"
+    NO.OF.INSTALMENTS: "4"
+    INSTALMENT.AMOUNT: "115859.56"
+    MATURITY.DATE: "20271203"
+    SETTLEMENT.ACCOUNT: "1000000133"
+    CHARITY.UNDERTAKING: Y
+    CO.CODE: BH0010002
+    DATE.TIME: "2612021430"
+    INPUTTER: 1_INPUTTER2_BROWSERTC

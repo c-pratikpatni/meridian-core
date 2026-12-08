@@ -1,0 +1,7 @@
+# Customer-to-customer relation codes.
+application: RELATION
+records:
+  - { id: "10", DESCRIPTION: Parent Company }
+  - { id: "11", DESCRIPTION: Subsidiary }
+  - { id: "12", DESCRIPTION: Sister Company }
+  - { id: "20", DESCRIPTION: Guarantor }

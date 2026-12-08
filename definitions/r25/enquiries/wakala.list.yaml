@@ -1,0 +1,18 @@
+# Live Wakala deposits. Reached by ENQ WAKALA.LIST (menu "Wakala Deposits by Customer") and by
+# MM.MONEY.MARKET,WAKALA L.
+name: WAKALA.LIST
+title: Wakala Deposits
+application: MM.MONEY.MARKET
+file: LIVE
+columns:
+  - { field: "@ID", label: Reference }
+  - { field: CUSTOMER.ID, label: Customer }
+  - { field: PRODUCT.TYPE, label: Product }
+  - { field: CURRENCY, label: Currency }
+  - { field: PRINCIPAL, label: Principal }
+  - { field: VALUE.DATE, label: Start Date }
+  - { field: MATURITY.DATE, label: Maturity Date }
+  - { field: INTEREST.RATE, label: Profit Rate }
+selection: [CUSTOMER.ID, "@ID", PRODUCT.TYPE, CURRENCY, MATURITY.DATE]
+drilldowns: [View]
+open: MM.MONEY.MARKET,WAKALA

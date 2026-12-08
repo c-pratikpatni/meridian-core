@@ -1,0 +1,263 @@
+module: LEN
+title: Corporate Term Loans
+order: 60
+illustrative: true
+intro: >-
+  Corporate term loans are booked as arrangements under a lending product and against an approved
+  credit limit. A loan is set up by a new-loan activity, which fixes the commitment, term, fixed
+  interest rate and repayment pattern, and is drawn down by one or more disbursement activities.
+  Each activity is input by the lending operations team and authorised by a second user; the
+  arrangement itself is maintained only through these activities. The controls in this chapter
+  enforce the product parameters and the credit limit, keep drawdowns within the commitment and
+  give relationship managers a repayment schedule for every live loan.
+requirements:
+  - id: REQ-LEN-001
+    title: Loan activities in conventional companies
+    statement: >-
+      New loans and disbursements shall be input and authorised only in a conventional company, and
+      shall not be reversed once authorised. Each activity shall receive a reference made of
+      AAACT, the business date in year and day-of-year form and a five-digit sequence shared by
+      both activities.
+    type: Functional
+    priority: High
+    source: BRD-LND-05 §1.3
+    acceptance:
+      - In HEAD OFFICE, Lending ▸ New Loan opens activity AAACT2633700001 on business date 03 DEC 2026.
+      - In ISLAMIC HEAD OFFICE, AA.ARRANGEMENT.ACTIVITY,LENDING.NEW I and AA.ARRANGEMENT.ACTIVITY,LENDING.DISBURSE I are refused with APPLICATION NOT ALLOWED IN ISLAMIC COMPANY.
+      - A disbursement opened after that new loan receives the next reference in the same sequence.
+      - AUTHOR1 reversing an authorised new-loan activity is refused with EB-FUNT.NOT.ALLOWED.APP.
+  - id: REQ-LEN-002
+    title: Product currencies and minimum amount
+    statement: >-
+      The loan currency shall be one of the currencies permitted for the lending product, and the
+      loan amount shall be at least the product minimum.
+    type: Validation
+    priority: High
+    source: BRD-LND-05 §3.1
+    acceptance:
+      - A BRIDGE.LOAN in EUR is rejected with CURRENCY NOT ALLOWED FOR PRODUCT.
+      - A CORPORATE.TERM.LOAN of USD 99,999.99 is rejected with AMOUNT BELOW MINIMUM FOR PRODUCT; USD 100,000.00 is accepted.
+  - id: REQ-LEN-003
+    title: Effective date, term and maturity
+    statement: >-
+      The effective date shall default to the business date and shall not be in the past. The
+      term shall be entered as a number of days, months or years (for example 180D, 36M or 5Y),
+      and the system shall derive the maturity date as the effective date plus the term.
+    type: Functional
+    priority: High
+    source: FSD-LND-05 §2.2
+    acceptance:
+      - A new loan on business date 03 DEC 2026 shows Effective Date 03 DEC 2026; an effective date of 02 DEC 2026 is rejected with EFFECTIVE DATE CANNOT BE IN THE PAST.
+      - Term 36M from 03 DEC 2026 gives Maturity Date 03 DEC 2029, and term 5Y gives 03 DEC 2031.
+      - Terms 3W and abc are rejected with INVALID TERM and no maturity date is shown.
+  - id: REQ-LEN-004
+    title: Maximum term
+    statement: >-
+      The maturity date shall not fall beyond the product's maximum term, counted in months from
+      the effective date.
+    type: Validation
+    priority: High
+    source: BRD-LND-05 §3.2
+    acceptance:
+      - A CORPORATE.TERM.LOAN (maximum 120 months) for 121M or 11Y is rejected with TERM EXCEEDS PRODUCT MAXIMUM.
+      - The same loan for 120M is accepted.
+  - id: REQ-LEN-005
+    title: Loan maturing on a non-business day
+    statement: >-
+      Where the maturity date falls on a weekend (Friday or Saturday) or a bank holiday, the system
+      shall raise an override for the user to accept, keeping the maturity date as derived.
+    type: Validation
+    priority: Medium
+    source: FSD-LND-05 §2.3
+    acceptance:
+      - A 36M loan effective 07 DEC 2026 matures on Friday 07 DEC 2029 and raises MATURITY DATE FALLS ON A HOLIDAY.
+      - Once the override is accepted the loan is committed with Maturity Date 07 DEC 2029.
+      - A 36M loan effective 03 DEC 2026, maturing on Monday 03 DEC 2029, raises no such override.
+  - id: REQ-LEN-006
+    title: Interest rate within the product band
+    statement: >-
+      A fixed interest rate outside the product's permitted band shall raise an override that only
+      a Senior Authoriser may approve. Interest shall accrue on an actual-day basis taken from the
+      loan currency.
+    type: Validation
+    priority: High
+    source: BRD-LND-05 §3.3
+    acceptance:
+      - A CORPORATE.TERM.LOAN (band 3.00 to 12.00) at 13.00 or 2.99 raises INTEREST RATE OUTSIDE PERMITTED RANGE, marked as needing a senior authoriser.
+      - A rate of 12.00 raises no override.
+      - A USD loan shows Day Basis A/360 and a BHD loan A/365.
+  - id: REQ-LEN-007
+    title: Repayment type and frequency
+    statement: >-
+      The repayment type shall be one the product permits, defaulting to the product's first
+      type, and the repayment frequency shall default to monthly. A bullet loan, which repays its
+      principal at maturity, shall pay interest monthly or quarterly.
+    type: Validation
+    priority: Medium
+    source: FSD-LND-05 §4.1
+    acceptance:
+      - A CORPORATE.TERM.LOAN defaults Payment Type CONSTANT and Payment Frequency M.
+      - Payment Type BULLET on a CORPORATE.TERM.LOAN is rejected with PAYMENT TYPE NOT ALLOWED FOR PRODUCT.
+      - A BRIDGE.LOAN on BULLET is accepted with frequency M or Q; frequency H is rejected with PAYMENT FREQUENCY NOT ALLOWED FOR PAYMENT TYPE.
+  - id: REQ-LEN-008
+    title: First payment date
+    statement: >-
+      The first payment date shall default to one repayment period after the effective date, shall
+      be later than the effective date and shall not be later than the maturity date.
+    type: Validation
+    priority: Medium
+    source: FSD-LND-05 §4.2
+    acceptance:
+      - A monthly loan effective 03 DEC 2026 defaults First Payment Date 03 JAN 2027; a quarterly one 03 MAR 2027.
+      - A first payment date of 03 DEC 2026 is rejected with FIRST PAYMENT DATE MUST BE AFTER EFFECTIVE DATE.
+      - For a loan maturing 03 DEC 2029, 04 DEC 2029 is rejected with FIRST PAYMENT DATE AFTER MATURITY DATE and 03 DEC 2029 is accepted.
+  - id: REQ-LEN-009
+    title: Limit eligibility
+    statement: >-
+      Every loan shall be booked against a live credit limit of the same customer, in the loan
+      currency, whose expiry date is after the business date. Where the customer has exactly one
+      live limit in the loan currency, whether or not it has expired, the system shall propose it
+      and show its available amount; an expired limit is then rejected on validation.
+    type: Validation
+    priority: High
+    source: BRD-CRD-04 §5.1
+    acceptance:
+      - A USD loan for customer 100100 proposes Limit Reference 100100.0010000.01 with Limit Available 3000000.00.
+      - Limit 100103.0010000.01 on a loan for customer 100100 is rejected with LIMIT DOES NOT BELONG TO CUSTOMER.
+      - A USD loan for customer 100101 on its BHD limit 100101.0010000.01 is rejected with LIMIT CURRENCY DIFFERS FROM LOAN CURRENCY.
+      - A USD loan for customer 100104 proposes its only USD limit, 100104.0010000.01, which expired on 30 NOV 2026, and is rejected with LIMIT EXPIRED.
+      - A limit whose expiry date is the business date, 03 DEC 2026, is rejected with LIMIT EXPIRED.
+      - Limit 100100.0010000.02, which does not exist, is rejected with LIMIT 100100.0010000.02 MISSING.
+  - id: REQ-LEN-010
+    title: Loan in excess of the available limit
+    statement: >-
+      Where the loan amount exceeds the available amount of the limit, the system shall raise an
+      override stating the limit and the excess, which only a Senior Authoriser may approve.
+    type: Validation
+    priority: High
+    source: BRD-CRD-04 §5.2
+    acceptance:
+      - A USD 3,500,000 loan on limit 100100.0010000.01 (available USD 3,000,000.00) raises LIMIT 100100.0010000.01 EXCEEDED BY USD 500,000.00.
+      - After the override is accepted, AUTHOR1 is refused with OVERRIDE REQUIRES SENIOR AUTHORISER and SUPER1 authorises the loan.
+      - A loan of exactly USD 3,000,000 raises no excess override.
+  - id: REQ-LEN-011
+    title: Loan maturing after the limit expires
+    statement: >-
+      Where the loan matures after the expiry date of its limit, the system shall raise an override
+      for the user to accept.
+    type: Validation
+    priority: Medium
+    source: BRD-CRD-04 §5.3
+    acceptance:
+      - A 36M BHD loan for customer 100101 from 03 DEC 2026, maturing 03 DEC 2029 on limit 100101.0010000.01 (expiring 31 DEC 2028), raises LOAN MATURITY AFTER LIMIT EXPIRY.
+      - The same loan for 24M raises no such override.
+  - id: REQ-LEN-012
+    title: Settlement accounts
+    statement: >-
+      The payout and payin accounts shall default to the customer's live account in the loan
+      currency, replacing any account entered that is not the customer's in the loan currency. A
+      loan shall not be accepted for a customer that holds no account in the loan currency.
+    type: Functional
+    priority: High
+    source: FSD-LND-05 §5.1
+    acceptance:
+      - A USD loan for customer 100100 defaults both Payout Account and Payin Account to 1000000036.
+      - A EUR loan for customer 100100, which holds only BHD and USD accounts, is rejected with NO SETTLEMENT ACCOUNT FOR CUSTOMER IN EUR.
+      - On a USD loan for customer 100100, a payout or payin account of another customer, or 100100's own BHD account, is replaced by 1000000036.
+  - id: REQ-LEN-013
+    title: Arrangement created on authorisation
+    statement: >-
+      The system shall allocate the arrangement number when the new-loan activity is committed and
+      shall create the live arrangement only when the activity is authorised, with the agreed
+      terms, the commitment equal to the loan amount, nothing disbursed and status AUTH. Deleting
+      an unauthorised new-loan activity shall create no arrangement.
+    type: Functional
+    priority: High
+    source: BRD-LND-05 §2.1
+    acceptance:
+      - Before commit the Arrangement field shows NEW; on commit the first new loan of 03 DEC 2026 is given arrangement AA2633700001.
+      - No arrangement exists until the activity is authorised.
+      - After AUTHOR1 authorises a USD 500,000 loan, arrangement AA2633700001 shows Commitment Amount 500000.00, Total Disbursed 0.00, Undrawn 500000.00, Arr Status AUTH and the activity reference in Orig Activity.
+  - id: REQ-LEN-014
+    title: Drawdown of a live arrangement
+    statement: >-
+      A disbursement shall be entered only against a live arrangement. The system shall show the
+      arrangement's customer, currency, commitment and undrawn amount, and shall default the payout
+      account from the arrangement; the payout account shall belong to the arrangement's customer
+      and be in the arrangement currency.
+    type: Validation
+    priority: High
+    source: FSD-LND-05 §6.1
+    acceptance:
+      - Arrangement AA26335A0001 shows Customer 100100, Currency USD, Commitment Amount 2000000.00, Undrawn 2000000.00 and Payout Account 1000000036.
+      - Arrangement AA26336C0003, whose new loan still awaits authorisation, is rejected with ARRANGEMENT AA26336C0003 MISSING.
+      - Customer 100100's BHD account as payout account on AA26335A0001 is rejected with ACCOUNT NOT FOR CUSTOMER IN USD.
+  - id: REQ-LEN-015
+    title: Drawdown date
+    statement: >-
+      The drawdown date shall default to the business date, shall not be in the past, shall not be
+      before the arrangement's effective date and shall be before its maturity date.
+    type: Validation
+    priority: Medium
+    source: FSD-LND-05 §6.2
+    acceptance:
+      - A drawdown dated 02 DEC 2026 on business date 03 DEC 2026 is rejected with EFFECTIVE DATE CANNOT BE IN THE PAST.
+      - On a 36M loan effective 10 DEC 2026, a drawdown dated 09 DEC 2026 is rejected with DISBURSEMENT DATE BEFORE ARRANGEMENT START; 10 DEC 2026 is accepted.
+      - On the same loan, maturing 10 DEC 2029, a drawdown dated 10 DEC 2029 is rejected with DISBURSEMENT DATE NOT BEFORE MATURITY DATE; 09 DEC 2029 is accepted.
+  - id: REQ-LEN-016
+    title: Drawdown within the undrawn commitment
+    statement: >-
+      The drawdown amount shall be greater than zero and shall not exceed the undrawn commitment,
+      being the commitment less the amounts already disbursed and less other drawdowns on the same
+      arrangement awaiting authorisation. Partial drawdowns shall be allowed.
+    type: Validation
+    priority: High
+    source: BRD-LND-05 §4.1
+    acceptance:
+      - On AA26335A0001 (undrawn USD 2,000,000.00), USD 2,000,000.01 is rejected with AMOUNT EXCEEDS UNDRAWN COMMITMENT and USD 500,000.00 is accepted.
+      - An amount of 0 is rejected with AMOUNT MUST BE GREATER THAN ZERO.
+      - On a USD 500,000 loan with a USD 300,000 drawdown awaiting authorisation, a second drawdown of USD 250,000 is rejected and USD 200,000 is accepted.
+  - id: REQ-LEN-017
+    title: Arrangement updated by each drawdown
+    statement: >-
+      On authorisation of a drawdown the system shall add the amount to the arrangement's total
+      disbursed, recalculate the undrawn amount and set the arrangement status to CURRENT, keeping
+      the previous version of the arrangement in history.
+    type: Functional
+    priority: High
+    source: BRD-LND-05 §4.2
+    acceptance:
+      - Authorising a USD 300,000 drawdown on a USD 500,000 arrangement shows Total Disbursed 300000.00, Undrawn 200000.00 and Arr Status CURRENT, with CURR.NO 2 and version 1 in history.
+      - A second authorised drawdown of USD 200,000 brings Undrawn to 0.00 and CURR.NO to 3.
+      - Nothing on the arrangement changes while the drawdown awaits authorisation.
+  - id: REQ-LEN-018
+    title: Repayment schedule enquiry
+    statement: >-
+      The system shall provide a repayment schedule for any live arrangement, listing for each
+      instalment the payment date, principal, interest, total due and outstanding balance.
+      Instalments shall fall one repayment period apart from the first payment date, with the last
+      on the maturity date clearing the balance. Principal shall be repaid in equal instalments of
+      principal and interest (CONSTANT), equal amounts of principal (LINEAR) or in full at maturity
+      (BULLET), and interest shall be calculated on actual days at the currency's day basis. Once
+      any amount has been drawn the schedule shall be calculated on the total disbursed; before
+      any drawdown it shall be projected on the commitment and marked PROJECTED – NOT YET
+      DISBURSED.
+    type: Calculation
+    priority: High
+    source: FSD-LND-05 §7.1
+    acceptance:
+      - Lending ▸ Loan Schedule for AA26288B0002 (LINEAR, quarterly, 5.75%) is calculated on the BHD 1,000,000.000 disbursed, not the BHD 1,500,000.000 commitment, and shows 20 instalments with no PROJECTED note; the first, on 15 JAN 2027, is principal 50000.000, interest 14493.151 and total 64493.151, and the last, on 15 OCT 2031, leaves 0.000 outstanding.
+      - For AA26335A0001 (CONSTANT, monthly, nothing drawn) the schedule is marked PROJECTED – NOT YET DISBURSED and the first instalment, on 01 JAN 2027, is principal 50103.57, interest 11194.44 and total 61298.01.
+      - The Schedule drill-down of Loans by Customer opens the same schedule.
+      - An arrangement number that does not exist returns RECORD NOT FOUND.
+  - id: REQ-LEN-019
+    title: Arrangement maintained only through activities
+    statement: >-
+      The loan arrangement shall be available for viewing only; it shall be created and changed
+      solely by authorised loan activities.
+    type: Security
+    priority: Medium
+    source: BRD-LND-05 §2.2
+    acceptance:
+      - AA.ARRANGEMENT I AA26335A0001 is refused with EB-FUNT.NOT.ALLOWED.APP.
+      - The View drill-down of Loans by Customer opens AA26335A0001 in the Loan Arrangement Overview screen.

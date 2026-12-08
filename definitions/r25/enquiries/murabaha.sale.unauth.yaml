@@ -1,0 +1,20 @@
+# Authorise/Delete screen for Unauthorised Murabaha Sale (illustrative). Reached by ENQ MURABAHA.SALE.UNAUTH, the menu and E on the screen.
+name: MURABAHA.SALE.UNAUTH
+title: Unauthorised Murabaha Sale
+application: IS.MURABAHA.SALE
+file: NAU
+layout: authorise
+illustrative: true
+illustrativeBasis: Islamic finance (Murabaha) conventions
+columns:
+  - { field: "@ID", label: Sale }
+  - { field: ASSET.PURCHASE, label: Asset Purchase }
+  - { field: CUSTOMER, label: Customer }
+  - { field: CURRENCY, label: Currency }
+  - { field: SALE.PRICE, label: Sale Price }
+  - { field: FINANCE.REF, label: Finance }
+  - { field: RECORD.STATUS, label: Status }
+  - { field: INPUTTER, label: Inputter }
+selection: []
+drilldowns: [Authorise, Delete]
+open: IS.MURABAHA.SALE,MURABAHA

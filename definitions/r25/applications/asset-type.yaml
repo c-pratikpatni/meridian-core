@@ -1,0 +1,13 @@
+application: ASSET.TYPE
+title: Asset Type
+id: { manual: true }
+reqs: [REQ-MUR-012]
+enrichmentField: DESCRIPTION
+description: >-
+  Asset types a Murabaha request can name. Each is marked Sharia permissible or not: a request for
+  an asset type that is not permissible is refused.
+tabs:
+  - name: Main
+    fields:
+      - { name: DESCRIPTION, label: Description, type: text, mandatory: true, maxLength: 35 }
+      - { name: PERMISSIBLE, label: Sharia Permissible, type: radio, options: [Y, N], default: Y, mandatory: true }

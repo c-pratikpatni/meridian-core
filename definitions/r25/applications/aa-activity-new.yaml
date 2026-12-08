@@ -1,0 +1,114 @@
+application: AA.ARRANGEMENT.ACTIVITY
+version: LENDING.NEW
+title: New Corporate Loan
+conventional: true
+illustrative: true
+noReverse: true
+id: { format: "AAACT{YYDDD}{SEQ5}" }
+versionField: { field: ACTIVITY, value: LENDING-NEW-ARRANGEMENT }
+enrichmentField: CUSTOMER
+hooks: lending
+reqs: [REQ-LEN-001, REQ-LEN-003, REQ-LEN-006, REQ-LEN-007, REQ-LEN-008, REQ-LEN-009, REQ-LEN-012, REQ-LEN-013]
+enquiries: { E: LOAN.ACTIVITY.UNAUTH, L: LOAN.LIST }
+description: >-
+  New corporate loan (activity LENDING-NEW-ARRANGEMENT), entered in a conventional company. The
+  product gives the currencies, minimum amount, maximum term, rate band and repayment types. Term
+  is a T24 term (36M, 5Y, 180D) from the effective date. The settlement accounts default to the
+  customer's live account in the loan currency, the limit to the customer's only live limit in
+  that currency. The arrangement id is allocated on commit; authorising the activity creates the
+  LIVE AA.ARRANGEMENT. A loan above the available limit or a rate outside the band needs a senior
+  authoriser.
+tabs:
+  - name: Arrangement
+    fields:
+      - { name: ACTIVITY, label: Activity, type: display }
+      - { name: ARRANGEMENT, label: Arrangement, type: display }
+      - { name: CUSTOMER, label: Customer, type: lookup, lookup: CUSTOMER, mandatory: true, hot: true }
+      - { name: PRODUCT, label: Product, type: lookup, lookup: LENDING.PRODUCT, mandatory: true, hot: true }
+      - name: CURRENCY
+        label: Currency
+        type: lookup
+        lookup: CURRENCY
+        mandatory: true
+        hot: true
+        rules: [{ check: lending.currencyAllowed, error: CURRENCY NOT ALLOWED FOR PRODUCT, req: REQ-LEN-002 }]
+      - name: EFFECTIVE.DATE
+        label: Effective Date
+        type: date
+        mandatory: true
+        hot: true
+        rules: [{ check: notBeforeToday, error: EFFECTIVE DATE CANNOT BE IN THE PAST, req: REQ-LEN-003 }]
+  - name: Commitment
+    fields:
+      - name: AMOUNT
+        label: Amount
+        type: amount
+        decimalsFrom: CURRENCY
+        mandatory: true
+        hot: true
+        rules: [{ check: lending.minimum, error: AMOUNT BELOW MINIMUM FOR PRODUCT, req: REQ-LEN-002 }]
+      - name: TERM
+        label: Term
+        type: text
+        mandatory: true
+        hot: true
+        rules:
+          - { check: lending.validTerm, error: INVALID TERM, req: REQ-LEN-003 }
+          - { check: lending.maxTerm, error: TERM EXCEEDS PRODUCT MAXIMUM, req: REQ-LEN-004 }
+          - { check: lending.holiday, override: MATURITY DATE FALLS ON A HOLIDAY, req: REQ-LEN-005 }
+      - { name: MATURITY.DATE, label: Maturity Date, type: display, format: date }
+  - name: Principal Interest
+    fields:
+      - name: FIXED.RATE
+        label: Fixed Rate
+        type: number
+        mandatory: true
+        rules: [{ check: lending.rateBand, override: INTEREST RATE OUTSIDE PERMITTED RANGE, senior: true, req: REQ-LEN-006 }]
+      - { name: DAY.BASIS, label: Day Basis, type: display }
+  - name: Payment Schedule
+    fields:
+      - name: PAYMENT.TYPE
+        label: Payment Type
+        type: select
+        options: [CONSTANT, LINEAR, BULLET]
+        mandatory: true
+        rules: [{ check: lending.paymentType, error: PAYMENT TYPE NOT ALLOWED FOR PRODUCT, req: REQ-LEN-007 }]
+      - name: PAYMENT.FREQ
+        label: Payment Frequency
+        type: select
+        options: [M, Q, H]
+        optionLabels: { M: Monthly, Q: Quarterly, H: Half-yearly }
+        default: M
+        mandatory: true
+        hot: true
+        rules: [{ check: lending.bulletFrequency, error: PAYMENT FREQUENCY NOT ALLOWED FOR PAYMENT TYPE, req: REQ-LEN-007 }]
+      - name: FIRST.PAYMENT.DATE
+        label: First Payment Date
+        type: date
+        mandatory: true
+        rules:
+          - { check: after, than: EFFECTIVE.DATE, error: FIRST PAYMENT DATE MUST BE AFTER EFFECTIVE DATE, req: REQ-LEN-008 }
+          - { check: lending.notAfterMaturity, error: FIRST PAYMENT DATE AFTER MATURITY DATE, req: REQ-LEN-008 }
+  - name: Settlement
+    fields:
+      - { name: PAYOUT.ACCOUNT, label: Payout Account, type: lookup, lookup: ACCOUNT }
+      - { name: PAYIN.ACCOUNT, label: Payin Account, type: lookup, lookup: ACCOUNT }
+  - name: Limit
+    fields:
+      - name: LIMIT.REFERENCE
+        label: Limit Reference
+        linkLabel: LIMIT
+        type: lookup
+        lookup: LIMIT
+        mandatory: true
+        req: REQ-LEN-009
+        hot: true
+        rules:
+          - { check: lending.limitCustomer, error: LIMIT DOES NOT BELONG TO CUSTOMER, req: REQ-LEN-009 }
+          - { check: lending.limitCurrency, error: LIMIT CURRENCY DIFFERS FROM LOAN CURRENCY, req: REQ-LEN-009 }
+          - { check: lending.limitExpired, error: LIMIT EXPIRED, req: REQ-LEN-009 }
+          - { check: lending.limitExcess, override: "LIMIT <id> EXCEEDED BY <CCY> <amount>", senior: true, req: REQ-LEN-010 }
+          - { check: lending.limitMaturity, override: LOAN MATURITY AFTER LIMIT EXPIRY, req: REQ-LEN-011 }
+      - { name: LIMIT.AVAIL, label: Limit Available, type: display }
+rules:
+  - { check: lending.settlementAccount, error: NO SETTLEMENT ACCOUNT FOR CUSTOMER IN <CCY>, req: REQ-LEN-012 }

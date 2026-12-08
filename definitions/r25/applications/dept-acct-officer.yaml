@@ -1,0 +1,9 @@
+application: DEPT.ACCT.OFFICER
+title: Account Officer
+id: { manual: true }
+enrichmentField: NAME
+description: Account officers (relationship managers and desks) that look after customers.
+tabs:
+  - name: Main
+    fields:
+      - { name: NAME, label: Name, type: text, mandatory: true, maxLength: 35 }

@@ -1,0 +1,25 @@
+title: Term loan
+illustrative: true
+intro: How a conventional term loan is arranged and paid out against a customer's limit.
+steps:
+  - role: INPUTTER
+    command: "LIMIT,CORP I"
+    text: Enter the customer's credit limit if one does not exist yet.
+  - role: AUTHORISER
+    command: "ENQ LIMIT.UNAUTH"
+    text: Authorise the limit.
+  - role: INPUTTER
+    command: "AA.ARRANGEMENT.ACTIVITY,LENDING.NEW I F3"
+    text: Create the loan arrangement with customer, product, currency, amount and term.
+  - role: AUTHORISER
+    command: "ENQ LOAN.ACTIVITY.UNAUTH"
+    text: Authorise the new-loan activity.
+  - role: INPUTTER
+    command: "AA.ARRANGEMENT.ACTIVITY,LENDING.DISBURSE I F3"
+    text: Disburse the loan to the customer's account.
+  - role: AUTHORISER
+    command: "ENQ LOAN.ACTIVITY.UNAUTH"
+    text: Authorise the disbursement activity.
+  - role: INPUTTER
+    command: "ENQ LOAN.SCHEDULE"
+    text: Review the repayment schedule.

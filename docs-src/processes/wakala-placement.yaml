@@ -1,0 +1,14 @@
+title: Wakala placement
+intro: How a Wakala deposit is placed. Wakala is booked in the Islamic company, so the user first switches company.
+steps:
+  - role: INPUTTER
+    text: "Tools ▸ change company to ISLAMIC HEAD OFFICE"
+  - role: INPUTTER
+    command: "MM.MONEY.MARKET,WAKALA I F3"
+    text: Enter the Wakala deposit with customer, product, currency, amount, value date and tenor, then commit the deal.
+  - role: AUTHORISER
+    command: "ENQ WAKALA.UNAUTH"
+    text: Open the Wakala deposit awaiting authorisation, review it and authorise it.
+  - role: INPUTTER
+    command: "ENQ WAKALA.LIST"
+    text: List the customer's Wakala deposits to confirm the placement is live.

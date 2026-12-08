@@ -1,0 +1,22 @@
+# Unauthorised Murabaha asset request entered by INPUTTER2 on 02 Dec 2026 for National Construction
+# (100102), waiting in ASSET.REQUEST.UNAUTH. The engine raises no error for this input.
+application: IS.ASSET.REQUEST
+file: NAU
+records:
+  - id: AR/26336/00001
+    CUSTOMER: "100102"
+    PRODUCT: MURABAHA.CORP
+    SHORT.TITLE: Raw materials stock
+    ASSET.TYPE: RAW.MATERIALS
+    ASSET.DESCRIPTION: Five hundred units of raw materials
+    QUANTITY: "500"
+    UNIT.PRICE: "310.000"
+    CURRENCY: BHD
+    ASSET.VALUE: "155000.000"
+    SUPPLIER: V1001
+    REQUESTED.TENOR: "12"
+    PROMISE.SIGNED: Y
+    STAGE: REQUESTED
+    CO.CODE: BH0010002
+    DATE.TIME: "2612021030"
+    INPUTTER: 1_INPUTTER2_BROWSERTC

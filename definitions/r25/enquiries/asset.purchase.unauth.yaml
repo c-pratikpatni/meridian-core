@@ -1,0 +1,20 @@
+# Authorise/Delete screen for Unauthorised Asset Purchase (illustrative). Reached by ENQ ASSET.PURCHASE.UNAUTH, the menu and E on the screen.
+name: ASSET.PURCHASE.UNAUTH
+title: Unauthorised Asset Purchase
+application: IS.ASSET.PURCHASE
+file: NAU
+layout: authorise
+illustrative: true
+illustrativeBasis: Islamic finance (Murabaha) conventions
+columns:
+  - { field: "@ID", label: Purchase }
+  - { field: ASSET.REQUEST, label: Asset Request }
+  - { field: CUSTOMER, label: Customer }
+  - { field: CURRENCY, label: Currency }
+  - { field: COST.PRICE, label: Cost Price }
+  - { field: RECORD.STATUS, label: Status }
+  - { field: INPUTTER, label: Inputter }
+  - { field: DATE.TIME, label: Date Time }
+selection: []
+drilldowns: [Authorise, Delete]
+open: IS.ASSET.PURCHASE,MURABAHA

@@ -1,0 +1,8 @@
+# Customer marketing targets (code table).
+application: TARGET
+records:
+  - { id: "1", DESCRIPTION: Large Corporate }
+  - { id: "2", DESCRIPTION: SME }
+  - { id: "3", DESCRIPTION: Government and GRE }
+  - { id: "4", DESCRIPTION: Financial Institutions }
+  - { id: "5", DESCRIPTION: Mid Corporate }

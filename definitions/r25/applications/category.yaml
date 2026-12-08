@@ -1,0 +1,9 @@
+application: CATEGORY
+title: Category
+id: { manual: true }
+enrichmentField: DESCRIPTION
+description: Product categories for accounts and deals.
+tabs:
+  - name: Main
+    fields:
+      - { name: DESCRIPTION, label: Description, type: text, mandatory: true, maxLength: 35 }

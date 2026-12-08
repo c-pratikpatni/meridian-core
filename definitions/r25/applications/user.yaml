@@ -1,0 +1,18 @@
+application: USER
+title: User
+id: { manual: true }
+enrichmentField: USER.NAME
+reqs: [REQ-GEN-010]
+description: >-
+  Users who sign on to Meridian Core. The id is the sign-on name. ROLE.TYPE decides the
+  functions the user may run; USER.ROLE links to a ROLE record. The sign-on password is secret
+  and is never rendered on any screen or enquiry.
+tabs:
+  - name: Main
+    fields:
+      - { name: USER.NAME, label: User Name, type: text, mandatory: true, maxLength: 35 }
+      - { name: ROLE.TYPE, label: Role Type, type: select, options: [INPUTTER, AUTHORISER, SENIOR, DEALER], mandatory: true }
+      - { name: USER.ROLE, label: User Role, type: lookup, lookup: ROLE }
+      - { name: COMPANY, label: Default Company, type: lookup, lookup: COMPANY, mandatory: true }
+      - { name: COMPANIES, label: Companies, type: lookup, lookup: COMPANY, multi: true }
+      - { name: PASSWORD, label: Password, type: text, secret: true }

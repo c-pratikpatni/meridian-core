@@ -1,0 +1,18 @@
+# Countries (ISO 2-letter codes) for nationality and residence.
+application: COUNTRY
+records:
+  - { id: BH, DESCRIPTION: Bahrain }
+  - { id: SA, DESCRIPTION: Saudi Arabia }
+  - { id: AE, DESCRIPTION: United Arab Emirates }
+  - { id: KW, DESCRIPTION: Kuwait }
+  - { id: QA, DESCRIPTION: Qatar }
+  - { id: OM, DESCRIPTION: Oman }
+  - { id: EG, DESCRIPTION: Egypt }
+  - { id: GB, DESCRIPTION: United Kingdom }
+  - { id: FR, DESCRIPTION: France }
+  - { id: DE, DESCRIPTION: Germany }
+  - { id: IT, DESCRIPTION: Italy }
+  - { id: SG, DESCRIPTION: Singapore }
+  - { id: US, DESCRIPTION: United States }
+  - { id: TR, DESCRIPTION: Turkey }
+  - { id: PK, DESCRIPTION: Pakistan }

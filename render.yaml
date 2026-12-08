@@ -1,0 +1,24 @@
+# Render Blueprint: one free web service running Meridian Core (R27 at /, R25 at /r25).
+# Free plan: sleeps after 15 min without traffic (about a minute to wake) and has no persistent
+# disk, so every sleep, restart or deploy re-seeds the data and signs everyone out.
+services:
+  - type: web
+    name: meridian-core
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /r27/servlet/BrowserServlet
+    autoDeploy: true
+    envVars:
+      # Render's default Node is older; the app needs 26+ (built-in node:sqlite).
+      - key: NODE_VERSION
+        value: "26"
+      # Planted demo defects: all (AI Lens demo) or none (clean walkthrough). Change it in the
+      # Render dashboard (Environment) and the service restarts with the new value.
+      - key: FAULTS
+        value: all
+      # Random token for the admin endpoints (business date, reset, fault switch). Render
+      # generates it; read it in the dashboard. Never commit a value here.
+      - key: ADMIN_TOKEN
+        generateValue: true

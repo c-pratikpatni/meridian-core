@@ -1,0 +1,25 @@
+# Authorise/Delete screen for lending activities (new loans and drawdowns). Each row opens in the
+# version of its activity (openBy). Reached by ENQ LOAN.ACTIVITY.UNAUTH, the menu and E on either version.
+name: LOAN.ACTIVITY.UNAUTH
+title: Unauthorised Loan Activity
+application: AA.ARRANGEMENT.ACTIVITY
+file: NAU
+layout: authorise
+illustrative: true
+columns:
+  - { field: "@ID", label: Activity Id }
+  - { field: ACTIVITY, label: Activity }
+  - { field: ARRANGEMENT, label: Arrangement }
+  - { field: CUSTOMER, label: Customer }
+  - { field: CURRENCY, label: Currency }
+  - { field: AMOUNT, label: Amount }
+  - { field: INPUTTER, label: Inputter }
+  - { field: RECORD.STATUS, label: Status }
+selection: []
+drilldowns: [Authorise, Delete]
+open: AA.ARRANGEMENT.ACTIVITY,LENDING.NEW
+openBy:
+  field: ACTIVITY
+  versions:
+    LENDING-NEW-ARRANGEMENT: "AA.ARRANGEMENT.ACTIVITY,LENDING.NEW"
+    LENDING-DISBURSE-COMMITMENT: "AA.ARRANGEMENT.ACTIVITY,LENDING.DISBURSE"

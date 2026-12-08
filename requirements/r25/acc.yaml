@@ -1,0 +1,79 @@
+module: ACC
+title: Corporate Current Accounts
+order: 30
+illustrative: true
+intro: >-
+  Corporate current accounts are opened for authorised customers and are the settlement accounts
+  for treasury and lending business. An account belongs to the company in which it was opened and
+  carries a check-digit account number, so that keying errors in payment and settlement
+  instructions are caught before posting.
+requirements:
+  - id: REQ-ACC-001
+    title: Account number with check digit
+    statement: >-
+      The system shall allocate each new account a 10-digit account number whose last digit is a
+      modulus-11 check digit of the first nine digits, and shall refuse a typed account number
+      that fails the check.
+    type: Functional
+    priority: High
+    source: BRD-ACC-02 §2.1
+    acceptance:
+      - A new Corporate Account receives a 10-digit number without the user typing one.
+      - The tenth digit of every allocated number equals the modulus-11 check digit of the first nine.
+      - ACCOUNT,CORP I with a typed 10-digit number whose check digit is wrong is refused with INVALID ID.
+  - id: REQ-ACC-002
+    title: Accounts only for authorised customers
+    statement: >-
+      The system shall open an account only for a customer that has been authorised; a customer
+      still awaiting authorisation shall be treated as not on file.
+    type: Validation
+    priority: High
+    source: BRD-ACC-02 §2.2
+    acceptance:
+      - Customer 100115, still awaiting authorisation, is rejected with 100115 MISSING and nothing is saved.
+      - Customer 100100, which is live, is accepted and the account is committed for authorisation.
+  - id: REQ-ACC-003
+    title: Account titles from the customer
+    statement: >-
+      When the customer is entered, the system shall default the account title and short title
+      from the customer's name and short name wherever they are blank.
+    type: Functional
+    priority: Medium
+    source: FSD-ACC-02 §3.1
+    acceptance:
+      - Entering Customer 100100 fills Account Title 1 with Gulf Petrochem Trading WLL and Short Title with Gulf Petrochem Trading.
+      - A title typed by the user before the customer is entered is kept.
+  - id: REQ-ACC-004
+    title: Account category and currency
+    statement: >-
+      Each account shall carry a product category, defaulting to 1001 Current Account, and a
+      currency; both shall be codes on file.
+    type: Validation
+    priority: High
+    source: FSD-ACC-02 §3.2
+    acceptance:
+      - A new account screen shows Category 1001.
+      - Committing without a currency is rejected with CURRENCY INPUT MISSING.
+      - Currency XYZ is rejected with XYZ MISSING; currency BHD is accepted.
+  - id: REQ-ACC-005
+    title: Unique account mnemonic
+    statement: >-
+      An account mnemonic is optional; where entered, it shall not be used by any other account,
+      comparing without regard to upper or lower case.
+    type: Validation
+    priority: Low
+    source: FSD-ACC-02 §3.4
+    acceptance:
+      - With an account holding mnemonic GPTBHD, a second account with mnemonic gptbhd is rejected with MNEMONIC ALREADY EXISTS.
+      - An account with the mnemonic left blank is accepted.
+  - id: REQ-ACC-006
+    title: Account owned by the opening company
+    statement: >-
+      An account shall belong to the company in which it was opened, recorded in its company
+      code.
+    type: Functional
+    priority: Medium
+    source: BRD-ACC-02 §1.3
+    acceptance:
+      - An account opened in HEAD OFFICE carries CO.CODE BH0010001.
+      - An account opened in ISLAMIC HEAD OFFICE carries CO.CODE BH0010002.

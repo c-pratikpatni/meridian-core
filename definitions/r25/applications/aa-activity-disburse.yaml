@@ -1,0 +1,53 @@
+application: AA.ARRANGEMENT.ACTIVITY
+version: LENDING.DISBURSE
+title: Disburse Corporate Loan
+conventional: true
+illustrative: true
+noReverse: true
+id: { format: "AAACT{YYDDD}{SEQ5}" }
+versionField: { field: ACTIVITY, value: LENDING-DISBURSE-COMMITMENT }
+enrichmentField: CUSTOMER
+hooks: lending
+reqs: [REQ-LEN-001, REQ-LEN-014, REQ-LEN-017]
+enquiries: { E: LOAN.ACTIVITY.UNAUTH, L: LOAN.LIST }
+description: >-
+  Drawdown of a LIVE corporate loan arrangement (activity LENDING-DISBURSE-COMMITMENT), entered in
+  a conventional company. Customer, currency, commitment and undrawn amount come from the
+  arrangement, and the payout account defaults to the arrangement's (it must be the customer's
+  account in the arrangement currency). Undrawn is the commitment less the total disbursed and
+  less the other unauthorised drawdowns on the arrangement, so two pending drawdowns cannot
+  overdraw it. Partial drawdowns are allowed. Authorising the activity
+  updates the arrangement: total disbursed, undrawn and status CURRENT.
+tabs:
+  - name: Arrangement
+    fields:
+      - { name: ACTIVITY, label: Activity, type: display }
+      - { name: ARRANGEMENT, label: Arrangement, linkLabel: ARRANGEMENT, type: lookup, lookup: AA.ARRANGEMENT, mandatory: true, hot: true, req: REQ-LEN-014 }
+      - { name: CUSTOMER, label: Customer, type: display, lookup: CUSTOMER }
+      - { name: CURRENCY, label: Currency, type: display, lookup: CURRENCY }
+      - { name: COMMITMENT.AMOUNT, label: Commitment Amount, type: display }
+      - { name: UNDRAWN, label: Undrawn, type: display }
+  - name: Disbursement
+    fields:
+      - name: EFFECTIVE.DATE
+        label: Effective Date
+        type: date
+        mandatory: true
+        rules:
+          - { check: notBeforeToday, error: EFFECTIVE DATE CANNOT BE IN THE PAST, req: REQ-LEN-015 }
+          - { check: lending.notBeforeStart, error: DISBURSEMENT DATE BEFORE ARRANGEMENT START, req: REQ-LEN-015 }
+          - { check: lending.beforeMaturity, error: DISBURSEMENT DATE NOT BEFORE MATURITY DATE, req: REQ-LEN-015 }
+      - name: AMOUNT
+        label: Amount
+        type: amount
+        decimalsFrom: CURRENCY
+        mandatory: true
+        rules:
+          - { check: lending.positive, error: AMOUNT MUST BE GREATER THAN ZERO, req: REQ-LEN-016 }
+          - { check: lending.withinUndrawn, error: AMOUNT EXCEEDS UNDRAWN COMMITMENT, req: REQ-LEN-016 }
+      - name: PAYOUT.ACCOUNT
+        label: Payout Account
+        type: lookup
+        lookup: ACCOUNT
+        mandatory: true
+        rules: [{ check: lending.payoutAccount, req: REQ-LEN-014 }]

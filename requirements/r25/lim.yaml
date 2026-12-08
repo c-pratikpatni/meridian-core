@@ -1,0 +1,113 @@
+module: LIM
+title: Corporate Credit Limits
+order: 50
+illustrative: true
+intro: >-
+  A corporate credit limit records the amount the bank has approved to lend to a customer under a
+  facility, the date of approval and the date the facility expires. Term loans are booked against
+  a limit, and the limit shows at all times how much of it is committed to live loans and how much
+  remains available. Limits are maintained by the credit administration team in a conventional
+  company, under maker-checker, and the controls in this chapter keep each limit consistent with
+  the loans already drawn on it.
+requirements:
+  - id: REQ-LIM-001
+    title: Limit identifier
+    statement: >-
+      Each limit shall be identified by the customer number, the seven-digit limit reference and a
+      two-digit serial, separated by full stops, keyed by the user. Only limit reference 0010000
+      (Term Lending) shall be accepted, and the customer shall be an authorised customer of the
+      bank. The customer shall be shown on the limit from its identifier.
+    type: Validation
+    priority: High
+    source: BRD-CRD-04 §2.1
+    acceptance:
+      - Limit 100106.0010000.01 is accepted and shows Customer 100106.
+      - Limit 100106.0020000.01 is rejected with LIMIT REFERENCE NOT ALLOWED.
+      - Limit 100106.0010000.1 is rejected with INVALID LIMIT ID.
+      - Limit 999999.0010000.01 is rejected with CUSTOMER 999999 MISSING.
+  - id: REQ-LIM-002
+    title: Approval date
+    statement: >-
+      The approval date shall default to the business date and shall not be later than the
+      business date.
+    type: Validation
+    priority: Medium
+    source: FSD-CRD-04 §3.1
+    acceptance:
+      - A new limit opened on business date 03 DEC 2026 shows Approval Date 03 DEC 2026.
+      - An approval date of 04 DEC 2026 is rejected with APPROVAL DATE CANNOT BE IN THE FUTURE.
+  - id: REQ-LIM-003
+    title: Limit validity dates
+    statement: >-
+      The expiry date of a limit shall be later than its approval date, and the date until which
+      the facility is offered to the customer, where entered, shall not be later than the expiry
+      date.
+    type: Validation
+    priority: High
+    source: FSD-CRD-04 §3.2
+    acceptance:
+      - With Approval Date 03 DEC 2026, Expiry Date 03 DEC 2026 is rejected with EXPIRY DATE MUST BE AFTER APPROVAL DATE; 04 DEC 2026 is accepted.
+      - With Expiry Date 31 DEC 2028, Offered Until 01 JAN 2029 is rejected with OFFERED UNTIL CANNOT BE AFTER EXPIRY DATE; 31 DEC 2028 is accepted.
+  - id: REQ-LIM-004
+    title: Internal and advised amounts
+    statement: >-
+      The internal amount (approved by the bank) shall be greater than zero, and the advised amount
+      (communicated to the customer) shall not exceed the internal amount.
+    type: Validation
+    priority: High
+    source: BRD-CRD-04 §3.1
+    acceptance:
+      - A BHD limit with Internal Amount 500,000 and Advised Amount 500,000.001 is rejected with ADVISED AMOUNT CANNOT EXCEED INTERNAL AMOUNT; Advised Amount 400,000 is accepted.
+      - An Internal Amount of 0 is rejected with INTERNAL AMOUNT MUST BE GREATER THAN ZERO.
+  - id: REQ-LIM-005
+    title: Limit not reduced below its commitments
+    statement: >-
+      The system shall refuse an amendment that reduces the internal amount below the total
+      committed to live loans on the limit. The check shall be made on input and again on
+      authorisation, so that loans authorised while the amendment was waiting are taken into
+      account.
+    type: Validation
+    priority: High
+    source: BRD-CRD-04 §4.2
+    acceptance:
+      - Limit 100100.0010000.01, with USD 2,000,000.00 committed, amended to Internal Amount 1,000,000 is rejected with INTERNAL AMOUNT BELOW COMMITTED AMOUNT.
+      - The same limit amended to exactly 2,000,000 is accepted.
+      - An amendment to 2,500,000 entered before a further USD 600,000 loan is authorised on the limit is refused on authorisation with INTERNAL AMOUNT BELOW COMMITTED AMOUNT, and the live limit is unchanged.
+  - id: REQ-LIM-006
+    title: Limit currency fixed while utilised
+    statement: >-
+      The currency of a limit shall not be changed while any live loan is committed against it.
+    type: Validation
+    priority: Medium
+    source: FSD-CRD-04 §3.3
+    acceptance:
+      - Changing limit 100100.0010000.01, with USD 2,000,000.00 committed, from USD to BHD is rejected with CURRENCY CANNOT CHANGE ON A UTILISED LIMIT.
+      - Changing the currency of limit 100103.0010000.01, with nothing committed, is accepted.
+  - id: REQ-LIM-007
+    title: Committed and available amounts
+    statement: >-
+      The system shall show on each limit the total committed, being the sum of the commitment
+      amounts of the live loans booked against it, and the available amount, being the internal
+      amount less the total committed. Both shall be updated whenever a loan on the limit or an
+      amendment of the limit is authorised. Loans awaiting authorisation shall not reduce the
+      available amount.
+    type: Calculation
+    priority: High
+    source: BRD-CRD-04 §4.1
+    acceptance:
+      - Limit 100101.0010000.01 (BHD 2,000,000) with loan AA26288B0002 of BHD 1,500,000.000 shows Total Committed 1500000.000 and Available Amount 500000.000.
+      - Limit 100103.0010000.01 shows Total Committed 0.00 and Available Amount 3000000.00 while the USD 750,000.00 loan entered for customer 100103 awaits authorisation.
+      - After a new USD 500,000 loan on limit 100100.0010000.01 is authorised, the limit shows Total Committed 2500000.00 and Available Amount 2500000.00.
+  - id: REQ-LIM-008
+    title: Limit maintenance restrictions
+    statement: >-
+      Limits shall be input and authorised only in a conventional company; an existing limit may
+      be viewed from any company. A limit may be amended under maker-checker but shall not be
+      reversed.
+    type: Functional
+    priority: Medium
+    source: BRD-CRD-04 §1.3
+    acceptance:
+      - In ISLAMIC HEAD OFFICE, LIMIT,CORP I is refused with APPLICATION NOT ALLOWED IN ISLAMIC COMPANY.
+      - In HEAD OFFICE, Lending ▸ Limit opens the limit screen.
+      - AUTHOR1 reversing limit 100100.0010000.01 is refused with EB-FUNT.NOT.ALLOWED.APP.

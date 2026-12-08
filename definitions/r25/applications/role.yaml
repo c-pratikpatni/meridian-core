@@ -1,0 +1,12 @@
+application: ROLE
+title: User Role
+id: { manual: true }
+enrichmentField: ROLE.NAME
+reqs: [REQ-GEN-010]
+description: User roles and the Conventional and Islamic menus they open.
+tabs:
+  - name: Main
+    fields:
+      - { name: ROLE.NAME, label: Role Name, type: text, mandatory: true, maxLength: 35 }
+      - { name: CONVENTIONAL.MENU, label: Conventional Menu, type: text, maxLength: 50 }
+      - { name: ISLAMIC.MENU, label: Islamic Menu, type: text, maxLength: 50 }

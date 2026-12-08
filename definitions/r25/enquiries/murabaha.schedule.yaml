@@ -1,0 +1,20 @@
+# Instalment schedule of a Murabaha finance, computed by the Murabaha hooks (murabaha.schedule).
+# Outstanding is the deferred sale price still due. Reached by ENQ MURABAHA.SCHEDULE (menu
+# "Murabaha Schedule") and the Schedule drill-down of MURABAHA.LIST.
+name: MURABAHA.SCHEDULE
+title: Murabaha Schedule
+application: ISLAMIC.FINANCE
+file: LIVE
+compute: murabaha.schedule
+illustrative: true
+illustrativeBasis: Islamic finance (Murabaha) conventions
+columns:
+  - { field: NO, label: No }
+  - { field: DUE.DATE, label: Due Date }
+  - { field: PRINCIPAL, label: Principal }
+  - { field: PROFIT, label: Profit }
+  - { field: INSTALMENT, label: Instalment }
+  - { field: OUTSTANDING, label: Outstanding }
+selection: ["@ID"]
+mandatory: ["@ID"]
+drilldowns: []

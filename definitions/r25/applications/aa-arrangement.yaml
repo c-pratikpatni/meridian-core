@@ -1,0 +1,34 @@
+application: AA.ARRANGEMENT
+title: Loan Arrangement Overview
+seeOnly: true
+illustrative: true
+reqs: [REQ-LEN-013, REQ-LEN-017, REQ-LEN-018, REQ-LEN-019]
+id: { format: "AA{YYDDD}{X5}" }
+enrichmentField: CUSTOMER
+enquiries: { L: LOAN.LIST }
+description: >-
+  Corporate loan arrangements. See-only: an arrangement is created when its new-loan activity is
+  authorised (status AUTH) and updated by its disbursement activities (status CURRENT after the
+  first). Undrawn is the commitment less the total disbursed.
+tabs:
+  - name: Arrangement
+    fields:
+      - { name: CUSTOMER, label: Customer, type: display, lookup: CUSTOMER }
+      - { name: PRODUCT, label: Product, type: display, lookup: LENDING.PRODUCT }
+      - { name: CURRENCY, label: Currency, type: display, lookup: CURRENCY }
+      - { name: COMMITMENT.AMOUNT, label: Commitment Amount, type: display }
+      - { name: TOTAL.DISBURSED, label: Total Disbursed, type: display }
+      - { name: UNDRAWN, label: Undrawn, type: display }
+      - { name: EFFECTIVE.DATE, label: Effective Date, type: display, format: date }
+      - { name: TERM, label: Term, type: display }
+      - { name: MATURITY.DATE, label: Maturity Date, type: display, format: date }
+      - { name: FIXED.RATE, label: Fixed Rate, type: display }
+      - { name: DAY.BASIS, label: Day Basis, type: display }
+      - { name: PAYMENT.TYPE, label: Payment Type, type: display }
+      - { name: PAYMENT.FREQ, label: Payment Frequency, type: display }
+      - { name: FIRST.PAYMENT.DATE, label: First Payment Date, type: display, format: date }
+      - { name: LIMIT.REFERENCE, label: Limit Reference, type: display, lookup: LIMIT }
+      - { name: PAYOUT.ACCOUNT, label: Payout Account, type: display, lookup: ACCOUNT }
+      - { name: PAYIN.ACCOUNT, label: Payin Account, type: display, lookup: ACCOUNT }
+      - { name: ARR.STATUS, label: Arr Status, type: display }
+      - { name: ORIG.ACTIVITY, label: Orig Activity, type: display }
